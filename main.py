@@ -394,7 +394,7 @@ def get_config_signature():
     手動設定やロジックバージョンが変更された場合にキャッシュを自動更新するための署名ハッシュ
     """
     sig_obj = {
-        "v": 14,
+        "v": 16,
         "manual": sorted(GLOBAL_MANUAL_ALGO_MAP.items()),
         "avoid": sorted(list(GLOBAL_AVOID_NORTHERN)),
         "buffer": OFFSHORE_BUFFER_DEG
@@ -577,13 +577,26 @@ def is_narrow_strait_zone(p1, p2):
 
 
 def is_archipelago_or_canal_point(lat, lng):
+    # 東南アジア多島海・海峡
     if -12.0 <= lat <= 8.0 and 95.0 <= lng <= 145.0:
         return True
-    if 30.0 <= lat <= 54.5 and 128.0 <= lng <= 147.0:
+    # 日本沿岸・瀬戸内海・サハリン・韓国西岸／南西多島海
+    if 30.0 <= lat <= 54.5 and 124.0 <= lng <= 147.0:
         return True
+    # 西インド（カッチ湾・カンベイ湾）・スリランカ南端
+    if 5.5 <= lat <= 24.0 and 67.0 <= lng <= 83.0:
+        return True
+    # スエズ運河・紅海
     if 12.0 <= lat <= 32.0 and 32.0 <= lng <= 44.0:
         return True
+    # パナマ運河
     if 8.5 <= lat <= 9.8 and -80.2 <= lng <= -79.2:
+        return True
+    # トルコ海峡（ボスポラス・マルマラ海・ダーダネルス海峡）
+    if 39.5 <= lat <= 41.8 and 25.5 <= lng <= 29.8:
+        return True
+    # バルト海入口（デンマーク海峡・キール運河）
+    if 53.5 <= lat <= 58.2 and 8.5 <= lng <= 13.5:
         return True
     return False
 
@@ -1205,6 +1218,47 @@ def get_searoute_path(p1, p2):
     return None
 
 
+def bridge_searoute_endpoints(coords):
+    """
+    深い湾奥や半島の裏にある港（西インド・カッチ湾、韓国・仁川など）において、
+    searoute の最初・最後の接続区間（港〜沖合の幹線ノード間）だけが陸切りしている場合、
+    外洋ルート全体を捨てずに、その端の区間だけを海上メッシュA*（またはタイル水路探索）で
+    湾口を回り込む水路へ自動差し替えする。
+    """
+    if not coords or len(coords) < 3:
+        return coords
+
+    res = [list(c) for c in coords]
+
+    # 始点側（先頭区間）の陸切りチェックと水路ブリッジ補完
+    if route_crosses_land([res[0], res[1]], use_buffer=False, is_searoute_native=True):
+        target_idx = 1
+        while target_idx < len(res) - 1 and is_point_on_land(res[target_idx][0], res[target_idx][1]):
+            target_idx += 1
+        d = geo_dist_deg(res[0], res[target_idx])
+        if d <= 3.5:
+            bridge = get_local_strait_path(res[0], res[target_idx])
+            if not bridge and d <= 1.2:
+                bridge = get_tile_water_path(res[0], res[target_idx])
+            if bridge and len(bridge) >= 2:
+                res = bridge + res[target_idx + 1:]
+
+    # 終点側（末尾区間）の陸切りチェックと水路ブリッジ補完
+    if len(res) >= 3 and route_crosses_land([res[-2], res[-1]], use_buffer=False, is_searoute_native=True):
+        target_idx = len(res) - 2
+        while target_idx > 0 and is_point_on_land(res[target_idx][0], res[target_idx][1]):
+            target_idx -= 1
+        d = geo_dist_deg(res[target_idx], res[-1])
+        if d <= 3.5:
+            bridge = get_local_strait_path(res[target_idx], res[-1])
+            if not bridge and d <= 1.2:
+                bridge = get_tile_water_path(res[target_idx], res[-1])
+            if bridge and len(bridge) >= 2:
+                res = res[:target_idx] + bridge
+
+    return res
+
+
 def get_changi_detour_path(p1, p2):
     p1_north = is_johore_strait_north(p1)
     gates = [JOHORE_EAST_GATE_N, JOHORE_EAST_GATE_S] if p1_north else [JOHORE_EAST_GATE_S, JOHORE_EAST_GATE_N]
@@ -1326,7 +1380,7 @@ def get_sakhalin_main_route(p1, p2):
         leg_to_soya = build_sakhalin_leg(p1)
         main_leg = query_valid_searoute(SOYA_MAIN_GATE, p2)
         if main_leg:
-            main_pulled = string_pull_path(subdivide_long_segments(main_leg, 0.25), max_lookahead=40, use_buffer=True)
+            main_pulled = string_pull_path(subdivide_long_segments(main_leg, 0.25), max_lookahead=40, use_buffer=False)
             combined = leg_to_soya + main_pulled[1:]
             if not intersects_northern_territories(combined):
                 return combined
@@ -1338,7 +1392,7 @@ def get_sakhalin_main_route(p1, p2):
         leg_from_soya = list(reversed(build_sakhalin_leg(p2)))
         main_leg = query_valid_searoute(p1, SOYA_MAIN_GATE)
         if main_leg:
-            main_pulled = string_pull_path(subdivide_long_segments(main_leg, 0.25), max_lookahead=40, use_buffer=True)
+            main_pulled = string_pull_path(subdivide_long_segments(main_leg, 0.25), max_lookahead=40, use_buffer=False)
             combined = main_pulled + leg_from_soya[1:]
             if not intersects_northern_territories(combined):
                 return combined
@@ -1588,13 +1642,17 @@ def query_valid_searoute(p1, p2):
     if intersects_northern_territories(res):
         alt_res = reroute_via_straits(p1, p2)
         if alt_res:
-            return alt_res
-        return None
+            res = alt_res
+        else:
+            return None
+
+    # 湾奥・半島裏の港と沖合幹線ノード間の陸切りを水路探索で自動ブリッジ補完
+    res = bridge_searoute_endpoints(res)
         
     return res
 
 
-def remove_d_spikes(pts, protect_turns=False):
+def remove_d_spikes(pts, protect_turns=False, use_buffer=True):
     if len(pts) < 3 or protect_turns:
         return pts
     
@@ -1613,7 +1671,7 @@ def remove_d_spikes(pts, protect_turns=False):
         if norm1 > 0 and norm2 > 0:
             cos_theta = (v1x * v2x + v1y * v2y) / (norm1 * norm2)
             if cos_theta < SPIKE_COS_THETA and norm1 > SPIKE_LEG_MIN_DEG and norm2 > SPIKE_LEG_MIN_DEG:
-                if not route_crosses_land([prev_p, next_p], use_buffer=True):
+                if not route_crosses_land([prev_p, next_p], use_buffer=use_buffer):
                     continue
                 
         cleaned.append(curr_p)
@@ -1819,8 +1877,8 @@ def _compute_base_geometry(p1, p2, is_port_route=False):
             return [p1, p2]
         sr_res = query_valid_searoute(p1, p2)
         if sr_res and not intersects_northern_territories(sr_res):
-            sr_pulled = string_pull_path(subdivide_long_segments(sr_res, 0.25), max_lookahead=30, use_buffer=True)
-            return remove_d_spikes(sr_pulled, protect_turns=False)
+            sr_pulled = string_pull_path(subdivide_long_segments(sr_res, 0.25), max_lookahead=30, use_buffer=False)
+            return remove_d_spikes(sr_pulled, protect_turns=False, use_buffer=False)
         if manual_algo == "主要航路ベース" or is_strait:
             local_res = get_local_strait_path(p1, p2)
             if local_res and not route_crosses_land(local_res, use_buffer=False):
@@ -1842,7 +1900,7 @@ def _compute_base_geometry(p1, p2, is_port_route=False):
         sr_res = query_valid_searoute(p1, p2)
         if sr_res:
             sr_pulled = string_pull_path(subdivide_long_segments(sr_res, 0.20), max_lookahead=25, use_buffer=False)
-            return remove_d_spikes(sr_pulled, protect_turns=False)
+            return remove_d_spikes(sr_pulled, protect_turns=False, use_buffer=False)
         local_strait = get_local_strait_path(p1, p2)
         if local_strait and score_candidate_route(local_strait, p1, p2, False, 0.5, is_strait_or_manual=True) > -500000:
             return local_strait
@@ -1864,7 +1922,7 @@ def _compute_base_geometry(p1, p2, is_port_route=False):
         if straight_dist <= 12.0:
             cs_res = get_crowd_sourced_path(p1, p2, strict_buffer=True)
             if cs_res:
-                cs_res = remove_d_spikes(cs_res, protect_turns=False)
+                cs_res = remove_d_spikes(cs_res, protect_turns=False, use_buffer=True)
                 if score_candidate_route(cs_res, p1, p2, False, 0.8) > -500000:
                     return cs_res
 
@@ -1879,17 +1937,17 @@ def _compute_base_geometry(p1, p2, is_port_route=False):
     if straight_dist <= 12.0:
         cs_cand = get_crowd_sourced_path(p1, p2, strict_buffer=True)
         if cs_cand:
-            cs_cand = remove_d_spikes(cs_cand, protect_turns=False)
+            cs_cand = remove_d_spikes(cs_cand, protect_turns=False, use_buffer=True)
             sc_a = score_candidate_route(cs_cand, p1, p2, False, corridor_cov, is_strait_or_manual=False)
             if sc_a > -500000:
                 candidates.append((sc_a, cs_cand))
 
-    # 候補B：主要航路（searoute） — 太平洋横断・外洋V字フック引き締め対応
+    # 候補B：主要航路（searoute） — 湾奥水路ブリッジ補完＆V字フック引き締め対応
     sr_cand = query_valid_searoute(p1, p2)
     if sr_cand:
         sr_cand = subdivide_long_segments(sr_cand, max_step_deg=0.25)
-        sr_cand = string_pull_path(sr_cand, max_lookahead=50, use_buffer=True)
-        sr_cand = remove_d_spikes(sr_cand, protect_turns=False)
+        sr_cand = string_pull_path(sr_cand, max_lookahead=50, use_buffer=False)
+        sr_cand = remove_d_spikes(sr_cand, protect_turns=False, use_buffer=False)
         sc_b = score_candidate_route(sr_cand, p1, p2, True, corridor_cov, is_strait_or_manual=False)
         if sc_b > -500000:
             candidates.append((sc_b, sr_cand))
@@ -1902,10 +1960,15 @@ def _compute_base_geometry(p1, p2, is_port_route=False):
     if not direct_crosses_raw and not direct_northern and straight_dist < 1.2:
         return [p1, p2]
 
+    if straight_dist <= 3.5 and not direct_northern:
+        local_fb = get_local_strait_path(p1, p2)
+        if local_fb and score_candidate_route(local_fb, p1, p2, False, corridor_cov, is_strait_or_manual=True) > -500000:
+            return local_fb
+
     fb_res = 0.20 if straight_dist <= 12.0 else 0.50
     cs_relaxed = get_crowd_sourced_path(p1, p2, strict_buffer=False, resolution=fb_res)
     if cs_relaxed:
-        cs_relaxed = remove_d_spikes(cs_relaxed, protect_turns=True)
+        cs_relaxed = remove_d_spikes(cs_relaxed, protect_turns=True, use_buffer=False)
         if score_candidate_route(cs_relaxed, p1, p2, False, corridor_cov, is_strait_or_manual=True) > -500000:
             return cs_relaxed
 
@@ -2301,7 +2364,7 @@ def update_history_and_generate_tracks(live_ships, master_map, existing_latest, 
             else:
                 sub_sampled = raw_coords
                 
-            de_spiked = remove_d_spikes(sub_sampled, protect_turns=protect_turns)
+            de_spiked = remove_d_spikes(sub_sampled, protect_turns=protect_turns, use_buffer=(not has_searoute))
             smoothed = smooth_path_chaikin(de_spiked, iterations=4, max_step_deg=1.5)
             
             if route_crosses_land(smoothed, use_buffer=False, allow_johore_real=has_johore, is_searoute_native=has_searoute) or intersects_northern_territories(smoothed):
