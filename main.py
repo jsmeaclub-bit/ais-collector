@@ -394,7 +394,7 @@ def get_config_signature():
     手動設定やロジックバージョンが変更された場合にキャッシュを自動更新するための署名ハッシュ
     """
     sig_obj = {
-        "v": 16,
+        "v": 17,
         "manual": sorted(GLOBAL_MANUAL_ALGO_MAP.items()),
         "avoid": sorted(list(GLOBAL_AVOID_NORTHERN)),
         "buffer": OFFSHORE_BUFFER_DEG
@@ -1030,6 +1030,7 @@ async def process_message_queue(queue, target_mmsis, received):
 async def collect_ais_data(target_mmsis, bboxes):
     received = {}
     if not AISSTREAM_API_KEY:
+        print("[ERROR] AISSTREAM_API_KEY が設定されていません。", flush=True)
         return received
     
     duration = 360 if os.environ.get("GITHUB_EVENT_NAME") == "schedule" else 30
@@ -1039,20 +1040,23 @@ async def collect_ais_data(target_mmsis, bboxes):
     queue = asyncio.Queue()
     consumer_task = asyncio.create_task(process_message_queue(queue, target_mmsis, received))
 
-    try:
-        async with websockets.connect(url, ping_interval=20, ping_timeout=20, max_size=None) as ws:
-            await ws.send(json.dumps(sub_msg))
-            start = time.time()
-            while time.time() - start < duration:
-                try:
-                    msg = await asyncio.wait_for(ws.recv(), timeout=5.0)
-                    await queue.put(msg)
-                except asyncio.TimeoutError:
-                    continue
-                except websockets.ConnectionClosed:
-                    break
-    except Exception: 
-        pass
+    start = time.time()
+    while time.time() - start < duration:
+        try:
+            async with websockets.connect(url, ping_interval=20, ping_timeout=20, max_size=None) as ws:
+                await ws.send(json.dumps(sub_msg))
+                while time.time() - start < duration:
+                    try:
+                        msg = await asyncio.wait_for(ws.recv(), timeout=5.0)
+                        await queue.put(msg)
+                    except asyncio.TimeoutError:
+                        continue
+                    except websockets.ConnectionClosed as e:
+                        print(f"[WARN] AISStream切断 (code={e.code}, reason={e.reason})。再接続します...", flush=True)
+                        break
+        except Exception as e:
+            print(f"[ERROR] AISStream接続エラー: {type(e).__name__}: {e}", flush=True)
+            await asyncio.sleep(5)
         
     await queue.join()
     consumer_task.cancel()
@@ -1220,40 +1224,70 @@ def get_searoute_path(p1, p2):
 
 def bridge_searoute_endpoints(coords):
     """
-    深い湾奥や半島の裏にある港（西インド・カッチ湾、韓国・仁川など）において、
-    searoute の最初・最後の接続区間（港〜沖合の幹線ノード間）だけが陸切りしている場合、
-    外洋ルート全体を捨てずに、その端の区間だけを海上メッシュA*（またはタイル水路探索）で
-    湾口を回り込む水路へ自動差し替えする。
+    深い湾奥や半島の裏、小島密集地帯にある港（西インド・カッチ湾、韓国・仁川など）において、
+    searoute の先頭・末尾の複数区間（港〜沖合の幹線ノード間）が陸切りしている場合、
+    外洋ルート全体を捨てずに、その端の区間を最寄り海上点への脱出＋海上メッシュA*
+    （またはタイル水路探索）で湾口を回り込む水路へ自動差し替えする。
     """
     if not coords or len(coords) < 3:
         return coords
 
     res = [list(c) for c in coords]
 
-    # 始点側（先頭区間）の陸切りチェックと水路ブリッジ補完
-    if route_crosses_land([res[0], res[1]], use_buffer=False, is_searoute_native=True):
-        target_idx = 1
+    def _build_water_bridge(p_start, p_end):
+        d = geo_dist_deg(p_start, p_end)
+        if d > 3.5:
+            return None
+        s_eff = p_start
+        e_eff = p_end
+        prefix = []
+        suffix = []
+
+        if is_point_on_land(s_eff[0], s_eff[1]):
+            cands = get_offshore_candidates(s_eff)
+            if cands:
+                prefix = [list(s_eff)]
+                s_eff = cands[0]
+        if is_point_on_land(e_eff[0], e_eff[1]):
+            cands = get_offshore_candidates(e_eff)
+            if cands:
+                suffix = [list(e_eff)]
+                e_eff = cands[0]
+
+        bridge = get_local_strait_path(s_eff, e_eff)
+        if not bridge and geo_dist_deg(s_eff, e_eff) <= 1.2:
+            bridge = get_tile_water_path(s_eff, e_eff)
+        if bridge and len(bridge) >= 2:
+            return prefix + bridge + suffix
+        return None
+
+    # 始点側（先頭最大3区間）の陸切りチェックと水路ブリッジ補完
+    max_head_check = min(len(res) - 1, 3)
+    bad_head_idx = -1
+    for i in range(max_head_check):
+        if route_crosses_land([res[i], res[i + 1]], use_buffer=False, is_searoute_native=True):
+            bad_head_idx = i + 1
+    if bad_head_idx != -1:
+        target_idx = bad_head_idx
         while target_idx < len(res) - 1 and is_point_on_land(res[target_idx][0], res[target_idx][1]):
             target_idx += 1
-        d = geo_dist_deg(res[0], res[target_idx])
-        if d <= 3.5:
-            bridge = get_local_strait_path(res[0], res[target_idx])
-            if not bridge and d <= 1.2:
-                bridge = get_tile_water_path(res[0], res[target_idx])
-            if bridge and len(bridge) >= 2:
-                res = bridge + res[target_idx + 1:]
+        bridge = _build_water_bridge(res[0], res[target_idx])
+        if bridge:
+            res = bridge + res[target_idx + 1:]
 
-    # 終点側（末尾区間）の陸切りチェックと水路ブリッジ補完
-    if len(res) >= 3 and route_crosses_land([res[-2], res[-1]], use_buffer=False, is_searoute_native=True):
-        target_idx = len(res) - 2
-        while target_idx > 0 and is_point_on_land(res[target_idx][0], res[target_idx][1]):
-            target_idx -= 1
-        d = geo_dist_deg(res[target_idx], res[-1])
-        if d <= 3.5:
-            bridge = get_local_strait_path(res[target_idx], res[-1])
-            if not bridge and d <= 1.2:
-                bridge = get_tile_water_path(res[target_idx], res[-1])
-            if bridge and len(bridge) >= 2:
+    # 終点側（末尾最大3区間）の陸切りチェックと水路ブリッジ補完
+    if len(res) >= 3:
+        min_tail_check = max(0, len(res) - 4)
+        bad_tail_idx = -1
+        for i in range(len(res) - 1, min_tail_check, -1):
+            if route_crosses_land([res[i - 1], res[i]], use_buffer=False, is_searoute_native=True):
+                bad_tail_idx = i - 1
+        if bad_tail_idx != -1:
+            target_idx = bad_tail_idx
+            while target_idx > 0 and is_point_on_land(res[target_idx][0], res[target_idx][1]):
+                target_idx -= 1
+            bridge = _build_water_bridge(res[target_idx], res[-1])
+            if bridge:
                 res = res[:target_idx] + bridge
 
     return res
@@ -1646,7 +1680,7 @@ def query_valid_searoute(p1, p2):
         else:
             return None
 
-    # 湾奥・半島裏の港と沖合幹線ノード間の陸切りを水路探索で自動ブリッジ補完
+    # 湾奥・半島裏・小島密集港と沖合幹線ノード間の陸切りを水路探索で自動ブリッジ補完
     res = bridge_searoute_endpoints(res)
         
     return res
