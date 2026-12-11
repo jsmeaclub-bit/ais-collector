@@ -2,7 +2,7 @@ name: ais_collector
 
 on:
   schedule:
-    - cron: '12 * * * *'
+    - cron: '37 */4 * * *'   # 4時間おき（1日6回）の37分に実行
   workflow_dispatch:
 
 jobs:
