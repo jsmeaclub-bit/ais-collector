@@ -73,12 +73,18 @@ MIN_TIME_HRS_FOR_SPEED  = 1.0
 SPIKE_COS_THETA         = -0.25
 SPIKE_LEG_MIN_DEG       = 0.15
 
-TSUGARU_STRAIT     = [41.45, 140.55]
-SOYA_STRAIT        = [45.65, 141.95]
-SOYA_MAIN_GATE     = [45.72, 142.05]
-ANIWA_BAY_GATE     = [46.15, 142.75]
-JOHORE_EAST_GATE_N = [1.36, 104.10]  # チャンギ・テコン島北東の海上ゲート
-JOHORE_EAST_GATE_S = [1.28, 104.08]  # チャンギ南東のシンガポール海峡ゲート
+TSUGARU_STRAIT         = [41.45, 140.55]
+TSUGARU_SOUTH_OFFSHORE = [40.50, 144.50]  # 津軽海峡抜港後の道東・三陸沖公海ゲート
+OSUMI_STRAIT           = [30.90, 130.90]  # 大隅海峡（南回り・黒潮ルート）
+BOSO_OFFSHORE          = [34.50, 140.50]  # 房総沖公海ゲート
+SOYA_STRAIT            = [45.65, 141.95]
+SOYA_MAIN_GATE         = [45.72, 142.05]
+ANIWA_BAY_GATE         = [46.15, 142.75]
+JOHORE_EAST_GATE_N     = [1.36, 104.10]  # チャンギ・テコン島北東の海上ゲート
+JOHORE_EAST_GATE_S     = [1.28, 104.08]  # チャンギ南東のシンガポール海峡ゲート
+
+# 北方四島周辺の精密回避エリア（道東沖の北緯42度台公海は開放）
+NORTHERN_TERRITORIES_BOUNDS = (43.2, 45.6, 144.9, 149.0)
 
 OFFSHORE_BUFFER_DEG  = 0.12  # 約13kmの離岸バリア（実測・直線補完側のガードレール）
 PORT_AREA_RADIUS_DEG = 0.45  # 仕向地エリア半径（デフォルト約50km）
@@ -394,7 +400,7 @@ def get_config_signature():
     手動設定やロジックバージョンが変更された場合にキャッシュを自動更新するための署名ハッシュ
     """
     sig_obj = {
-        "v": 17,
+        "v": 18,
         "manual": sorted(GLOBAL_MANUAL_ALGO_MAP.items()),
         "avoid": sorted(list(GLOBAL_AVOID_NORTHERN)),
         "buffer": OFFSHORE_BUFFER_DEG
@@ -499,7 +505,8 @@ def sync_and_load_algorithm_map(client, active_points=None):
             for (lat_b, lng_b) in sorted(all_blocks, key=lambda x: (x[0], x[1])):
                 count = mesh_counts.get((lat_b, lng_b), 0)
                 auto_algo = "測定点ベース" if count >= 3 else "主要航路ベース"
-                auto_avoid = "TRUE" if (42.0 <= lat_b <= 46.0 and 144.0 <= lng_b <= 148.0) else "FALSE"
+                # 2度メッシュの粗い自動回避を廃止（北方四島周辺は精密座標で自動判定）
+                auto_avoid = "FALSE"
                 
                 manual_algo = override_algo_dict.get((lat_b, lng_b), "")
                 manual_avoid = override_avoid_dict.get((lat_b, lng_b), "")
@@ -529,10 +536,9 @@ def sync_and_load_algorithm_map(client, active_points=None):
                 if auto_algo in ("主要航路ベース", "測定点ベース"):
                     GLOBAL_AUTO_ALGO_MAP[k] = auto_algo
                 
-                avoid = str(r.get("Manual_Avoid_Northern", "")).strip().upper()
-                if avoid not in ("TRUE", "FALSE"):
-                    avoid = str(r.get("Auto_Avoid_Northern", "")).strip().upper()
-                if avoid == "TRUE":
+                # 手動で回避指定されたブロックのみ追加回避対象として読み込む
+                manual_avoid = str(r.get("Manual_Avoid_Northern", "")).strip().upper()
+                if manual_avoid == "TRUE":
                     GLOBAL_AVOID_NORTHERN.add(k)
             except Exception:
                 pass
@@ -1146,6 +1152,11 @@ def route_crosses_land(coords, use_buffer=True, allow_johore_real=False, is_sear
 
 
 def intersects_northern_territories(coords):
+    """
+    北方四島周辺の精密回避エリア（43.2~45.6N, 144.9~149.0E）および
+    Algorithm_Map で手動指定された回避ブロックに接触するかを判定する。
+    """
+    lat_min, lat_max, lng_min, lng_max = NORTHERN_TERRITORIES_BOUNDS
     for i in range(len(coords) - 1):
         a = coords[i]
         b = coords[i + 1]
@@ -1159,13 +1170,12 @@ def intersects_northern_territories(coords):
             lat = a[0] + (b[0] - a[0]) * t
             lng = wrap_lng(a[1] + dlng * t)
             
+            if lat_min <= lat <= lat_max and lng_min <= lng <= lng_max:
+                return True
             if GLOBAL_AVOID_NORTHERN:
                 k = (math.floor(lat / MACRO_RESOLUTION) * MACRO_RESOLUTION, 
                      math.floor(lng / MACRO_RESOLUTION) * MACRO_RESOLUTION)
                 if k in GLOBAL_AVOID_NORTHERN:
-                    return True
-            else:
-                if 43.2 <= lat <= 45.6 and 144.9 <= lng <= 149.0:
                     return True
     return False
 
@@ -1650,18 +1660,39 @@ def get_crowd_sourced_path(p1, p2, strict_buffer=True, resolution=0.20):
 
 
 def reroute_via_straits(p1, p2):
+    """
+    最短ルートが北方四島回避エリアに触れた場合、経済性（距離の短さ）を優先しつつ
+    安全な海峡・公海ゲートを経由する代替ルートを探索して最短のものを返す。
+    """
     best_alt = None
     best_alt_dist = float('inf')
-    for via in [TSUGARU_STRAIT, SOYA_STRAIT]:
-        r1 = get_searoute_path(p1, via)
-        r2 = get_searoute_path(via, p2)
-        if r1 and r2:
-            alt_res = r1 + r2[1:]
-            if not intersects_northern_territories(alt_res):
-                d = route_length_deg(alt_res)
-                if d < best_alt_dist:
-                    best_alt_dist = d
-                    best_alt = alt_res
+
+    waypoint_candidates = [
+        [TSUGARU_STRAIT],
+        [TSUGARU_STRAIT, TSUGARU_SOUTH_OFFSHORE],
+        [OSUMI_STRAIT, BOSO_OFFSHORE],
+        [SOYA_STRAIT],
+    ]
+
+    for wps in waypoint_candidates:
+        points = [p1] + wps + [p2]
+        combined = []
+        failed = False
+        for i in range(len(points) - 1):
+            leg = get_searoute_path(points[i], points[i + 1])
+            if not leg:
+                failed = True
+                break
+            if combined:
+                combined.extend(leg[1:])
+            else:
+                combined.extend(leg)
+        if not failed and combined and not intersects_northern_territories(combined):
+            d = route_length_deg(combined)
+            if d < best_alt_dist:
+                best_alt_dist = d
+                best_alt = combined
+
     return best_alt
 
 
