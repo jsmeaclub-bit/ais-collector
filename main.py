@@ -1,476 +1,575 @@
-"""
-route_tracker.py
-船舶軌跡計算・エラーコード出力・Webアプリ（GAS）連携用モジュール
-
-ログで確認された状況（例：対象 1,819 隻中 1,581 隻完了、所要時間 4,298.6 秒）を踏まえ、
-1. 1隻ごとの失敗理由をエラーコード（E_INPUT_*, E_LAND_*, E_TIME_*, E_OUT_*）付きで記録・出力
-2. 例外が起きてもループ全体が途中で止まらず残りの船舶も処理
-3. 完了隻数と対象隻数の不一致や、ルート描画不可の理由をログ・JSON・CSVへ出力
-"""
-
-from __future__ import annotations
-
-from collections import Counter
-from dataclasses import dataclass, field
+import os
+import io
 import json
-import math
 import time
-from typing import Any, Callable, Dict, Iterable, List, Optional, Tuple
+import math
+import heapq
+import hashlib
+import statistics
+import asyncio
+import subprocess
+import sys
+import websockets
+import gzip
+import csv
+from collections import defaultdict
+from datetime import datetime, timezone
+import gspread
+from google.oauth2.service_account import Credentials
 
+try:
+    import searoute as sr
+    from shapely.geometry import Point, mapping
+    from shapely.ops import unary_union
+except ImportError:
+    subprocess.check_call([sys.executable, "-m", "pip", "install", "searoute", "shapely"])
+    import searoute as sr
+    from shapely.geometry import Point, mapping
+    from shapely.ops import unary_union
 
-# =====================================================================
-# エラーコード定義
-# =====================================================================
-class ErrorCodes:
-    # 入力データ不備
-    E_INPUT_NO_POINTS = "E_INPUT_NO_POINTS"           # 座標点が0または1点のみ
-    E_INPUT_INVALID_COORD = "E_INPUT_INVALID_COORD"   # 緯度・経度が不正、NaN、範囲外
-    E_INPUT_BAD_TIME = "E_INPUT_BAD_TIME"             # タイムスタンプの形式不正・順序逆転
-
-    # 陸地・障害物・経路探索失敗
-    E_LAND_START_ON_LAND = "E_LAND_START_ON_LAND"     # 出発点が陸地（land mask）上
-    E_LAND_END_ON_LAND = "E_LAND_END_ON_LAND"         # 到着点・経由点が陸地（land mask）上
-    E_LAND_NO_PATH = "E_LAND_NO_PATH"                 # 探索上限到達・海路ルート未発見
-
-    # タイムアウト・処理中断
-    E_TIME_STEP_TIMEOUT = "E_TIME_STEP_TIMEOUT"       # 1隻あたりの経路計算時間超過
-    E_TIME_JOB_LIMIT = "E_TIME_JOB_LIMIT"             # 全体実行時間の上限到達による中断
-
-    # 出力・描画データ生成失敗
-    E_OUT_EMPTY_GEOM = "E_OUT_EMPTY_GEOM"             # 軌跡座標配列が空・描画不能
-    E_OUT_WRITE_FAIL = "E_OUT_WRITE_FAIL"             # 出力データ保存失敗
-
-    # 想定外例外
-    E_UNEXPECTED = "E_UNEXPECTED"                     # 未分類の例外
-
-
-class RouteCalculationError(Exception):
-    """ルート計算失敗時にエラーコードを保持する例外"""
-
-    def __init__(self, code: str, message: str, detail: Optional[Dict[str, Any]] = None):
-        super().__init__(f"[{code}] {message}")
-        self.code = code
-        self.message = message
-        self.detail = detail or {}
-
-
-@dataclass
-class RouteResult:
-    vessel_id: str
-    ok: bool
-    error_code: Optional[str] = None
-    error_message: Optional[str] = None
-    coords: List[Tuple[float, float]] = field(default_factory=list)
-    elapsed_sec: float = 0.0
-
-    def to_dict(self) -> Dict[str, Any]:
-        return {
-            "vessel_id": self.vessel_id,
-            "ok": self.ok,
-            "error_code": self.error_code,
-            "error_message": self.error_message,
-            "point_count": len(self.coords),
-            "coords": [[round(lat, 6), round(lon, 6)] for lat, lon in self.coords],
-            "elapsed_sec": round(self.elapsed_sec, 3),
-        }
-
-
-# =====================================================================
-# バリデーション・陸地判定・経路探索
-# =====================================================================
-def is_valid_lat_lon(lat: Any, lon: Any) -> bool:
+try:
+    from global_land_mask import globe
+    import numpy as np
+    HAS_LAND_MASK = True
+except ImportError:
     try:
-        lat_f = float(lat)
-        lon_f = float(lon)
-    except (TypeError, ValueError):
-        return False
-    if math.isnan(lat_f) or math.isnan(lon_f) or math.isinf(lat_f) or math.isinf(lon_f):
-        return False
-    return -90.0 <= lat_f <= 90.0 and -180.0 <= lon_f <= 180.0
-
-
-def default_is_on_land(lat: float, lon: float) -> bool:
-    """
-    陸地判定フックのデフォルト実装。
-    global-land-mask がある場合はそちらを利用するよう差し替えてください。
-    例:
+        subprocess.check_call([sys.executable, "-m", "pip", "install", "global-land-mask", "numpy"])
         from global_land_mask import globe
-        return bool(globe.is_land(lat, lon))
-    """
-    return False
+        import numpy as np
+        HAS_LAND_MASK = True
+    except Exception:
+        HAS_LAND_MASK = False
 
-
-def normalize_points(raw_points: Iterable[Any], vessel_id: str) -> List[Tuple[float, float, Optional[float]]]:
-    """
-    入力ポイントを (lat, lon, timestamp_epoch_or_None) に正規化し、
-    入力不備があれば適切なエラーコードを投げる。
-    """
-    if raw_points is None:
-        raise RouteCalculationError(ErrorCodes.E_INPUT_NO_POINTS, f"{vessel_id}: points が None")
-
-    pts_list = list(raw_points)
-    if len(pts_list) < 2:
-        raise RouteCalculationError(
-            ErrorCodes.E_INPUT_NO_POINTS,
-            f"{vessel_id}: 有効な軌跡ポイント数が不足（{len(pts_list)}点）",
-            {"count": len(pts_list)},
-        )
-
-    normalized: List[Tuple[float, float, Optional[float]]] = []
-    prev_ts: Optional[float] = None
-
-    for idx, p in enumerate(pts_list):
-        if isinstance(p, dict):
-            lat = p.get("lat", p.get("latitude"))
-            lon = p.get("lon", p.get("lng", p.get("longitude")))
-            ts = p.get("ts", p.get("timestamp"))
-        elif isinstance(p, (list, tuple)) and len(p) >= 2:
-            lat, lon = p[0], p[1]
-            ts = p[2] if len(p) >= 3 else None
-        else:
-            raise RouteCalculationError(
-                ErrorCodes.E_INPUT_INVALID_COORD,
-                f"{vessel_id}: index={idx} の座標形式が不正",
-            )
-
-        if not is_valid_lat_lon(lat, lon):
-            raise RouteCalculationError(
-                ErrorCodes.E_INPUT_INVALID_COORD,
-                f"{vessel_id}: index={idx} の緯度経度が不正 (lat={lat}, lon={lon})",
-            )
-
-        lat_f = float(lat)
-        lon_f = float(lon)
-
-        ts_f: Optional[float] = None
-        if ts is not None:
-            try:
-                ts_f = float(ts)
-                if math.isnan(ts_f) or math.isinf(ts_f):
-                    raise ValueError("non-finite timestamp")
-            except (TypeError, ValueError):
-                raise RouteCalculationError(
-                    ErrorCodes.E_INPUT_BAD_TIME,
-                    f"{vessel_id}: index={idx} のタイムスタンプが不正 (ts={ts})",
-                )
-            if prev_ts is not None and ts_f < prev_ts:
-                raise RouteCalculationError(
-                    ErrorCodes.E_INPUT_BAD_TIME,
-                    f"{vessel_id}: index={idx} で時刻が逆転 (prev={prev_ts}, curr={ts_f})",
-                )
-            prev_ts = ts_f
-
-        normalized.append((lat_f, lon_f, ts_f))
-
-    return normalized
-
-
-def segment_route_avoiding_land(
-    start: Tuple[float, float],
-    end: Tuple[float, float],
-    is_on_land_fn: Callable[[float, float], bool],
-    max_steps: int = 200,
-    step_timeout_sec: float = 10.0,
-) -> List[Tuple[float, float]]:
-    """
-    2点間の航路（簡易補間＋陸地回避ステップ）。
-    実際のグリッド探索/A*等に置き換える場合も、同様のエラーコードを投げられるようにしています。
-    """
-    t0 = time.monotonic()
-    lat1, lon1 = start
-    lat2, lon2 = end
-
-    if is_on_land_fn(lat1, lon1):
-        raise RouteCalculationError(
-            ErrorCodes.E_LAND_START_ON_LAND,
-            f"出発点が陸地上: ({lat1:.5f}, {lon1:.5f})",
-        )
-    if is_on_land_fn(lat2, lon2):
-        raise RouteCalculationError(
-            ErrorCodes.E_LAND_END_ON_LAND,
-            f"到着点が陸地上: ({lat2:.5f}, {lon2:.5f})",
-        )
-
-    dist = math.hypot(lat2 - lat1, lon2 - lon1)
-    steps = max(1, min(max_steps, int(math.ceil(dist / 0.25))))
-    if steps >= max_steps and dist > max_steps * 0.25:
-        raise RouteCalculationError(
-            ErrorCodes.E_LAND_NO_PATH,
-            f"探索ステップ上限({max_steps})を超える距離/複雑さ: dist={dist:.3f}",
-        )
-
-    path: List[Tuple[float, float]] = [(lat1, lon1)]
-    for s in range(1, steps + 1):
-        if time.monotonic() - t0 > step_timeout_sec:
-            raise RouteCalculationError(
-                ErrorCodes.E_TIME_STEP_TIMEOUT,
-                f"セグメント経路計算がタイムアウト ({step_timeout_sec}秒超過)",
-            )
-        ratio = s / steps
-        cur_lat = lat1 + (lat2 - lat1) * ratio
-        cur_lon = lon1 + (lon2 - lon1) * ratio
-
-        if is_on_land_fn(cur_lat, cur_lon):
-            # 緯度・経度方向に簡易回避を試行
-            candidates = [
-                (cur_lat + 0.25, cur_lon),
-                (cur_lat - 0.25, cur_lon),
-                (cur_lat, cur_lon + 0.25),
-                (cur_lat, cur_lon - 0.25),
-            ]
-            found = False
-            for c_lat, c_lon in candidates:
-                if is_valid_lat_lon(c_lat, c_lon) and not is_on_land_fn(c_lat, c_lon):
-                    cur_lat, cur_lon = c_lat, c_lon
-                    found = True
-                    break
-            if not found:
-                raise RouteCalculationError(
-                    ErrorCodes.E_LAND_NO_PATH,
-                    f"陸地回避ルートが見つからず: ({cur_lat:.5f}, {cur_lon:.5f})",
-                )
-
-        path.append((cur_lat, cur_lon))
-
-    return path
-
-
-def compute_single_vessel_route(
-    vessel: Dict[str, Any],
-    is_on_land_fn: Callable[[float, float], bool] = default_is_on_land,
-    step_timeout_sec: float = 10.0,
-) -> RouteResult:
-    """1隻分の軌跡を計算し、RouteResult を返す"""
-    start_time = time.monotonic()
-    vessel_id = str(
-        vessel.get("id")
-        or vessel.get("mmsi")
-        or vessel.get("imo")
-        or vessel.get("name")
-        or "UNKNOWN"
-    )
-
+try:
+    import requests
+    from PIL import Image
+    HAS_TILE_VISION = True
+except ImportError:
     try:
-        norm_pts = normalize_points(vessel.get("points"), vessel_id)
-        merged_coords: List[Tuple[float, float]] = [(norm_pts[0][0], norm_pts[0][1])]
+        subprocess.check_call([sys.executable, "-m", "pip", "install", "requests", "Pillow"])
+        import requests
+        from PIL import Image
+        HAS_TILE_VISION = True
+    except Exception:
+        HAS_TILE_VISION = False
 
-        for i in range(len(norm_pts) - 1):
-            if time.monotonic() - start_time > step_timeout_sec:
-                raise RouteCalculationError(
-                    ErrorCodes.E_TIME_STEP_TIMEOUT,
-                    f"{vessel_id}: 1隻あたりの計算制限時間({step_timeout_sec}秒)を超過",
-                )
-            p_start = (norm_pts[i][0], norm_pts[i][1])
-            p_end = (norm_pts[i + 1][0], norm_pts[i + 1][1])
-            seg = segment_route_avoiding_land(
-                p_start,
-                p_end,
-                is_on_land_fn=is_on_land_fn,
-                step_timeout_sec=step_timeout_sec,
-            )
-            merged_coords.extend(seg[1:])
+AISSTREAM_API_KEY = os.environ.get("AISSTREAM_API_KEY")
+GCP_SA_KEY = os.environ.get("GCP_SA_KEY")
+SPREADSHEET_ID = os.environ.get("SPREADSHEET_ID")
 
-        # 重複連続座標を除去
-        deduped: List[Tuple[float, float]] = []
-        for lat, lon in merged_coords:
-            if not deduped or (deduped[-1][0] != lat or deduped[-1][1] != lon):
-                deduped.append((lat, lon))
+DATA_DIR = "data"
+os.makedirs(DATA_DIR, exist_ok=True)
 
-        if len(deduped) < 2:
-            raise RouteCalculationError(
-                ErrorCodes.E_OUT_EMPTY_GEOM,
-                f"{vessel_id}: 描画可能な軌跡座標が2点未満（{len(deduped)}点）",
-            )
+CURRENT_YEAR = datetime.now(timezone.utc).year
+LATEST_FILE = os.path.join(DATA_DIR, f"latest_{CURRENT_YEAR}.json")
+ROUTES_FILE = os.path.join(DATA_DIR, f"routes_{CURRENT_YEAR}.json")
+ROUTE_CACHE_FILE = os.path.join(DATA_DIR, "route_cache.json.gz")
+COVERAGE_POINTS_FILE = os.path.join(DATA_DIR, "coverage_points.json")
+COVERAGE_FILE = os.path.join(DATA_DIR, "coverage.json")
+EXPIRATION_SECONDS = 180 * 24 * 3600
 
-        return RouteResult(
-            vessel_id=vessel_id,
-            ok=True,
-            coords=deduped,
-            elapsed_sec=time.monotonic() - start_time,
+MAX_GENERAL_SPEED_KNOTS = 26.0
+MIN_TIME_HRS_FOR_SPEED  = 1.0
+SPIKE_COS_THETA         = -0.25
+SPIKE_LEG_MIN_DEG       = 0.15
+
+TSUGARU_STRAIT     = [41.45, 140.55]
+SOYA_STRAIT        = [45.65, 141.95]
+SOYA_MAIN_GATE     = [45.72, 142.05]
+ANIWA_BAY_GATE     = [46.15, 142.75]
+OSUMI_STRAIT       = [30.90, 130.90]
+BOSO_OFFSHORE      = [34.50, 140.50]
+JOHORE_EAST_GATE_N = [1.36, 104.10]  # チャンギ・テコン島北東の海上ゲート
+JOHORE_EAST_GATE_S = [1.28, 104.08]  # チャンギ南東のシンガポール海峡ゲート
+
+OFFSHORE_BUFFER_DEG  = 0.12  # 約13kmの離岸バリア（実測・直線補完側のガードレール）
+PORT_AREA_RADIUS_DEG = 0.45  # 仕向地エリア半径（デフォルト約50km）
+
+# 北方四島周辺の精密回避エリア（道東沖の北緯42°台公海は開放）
+NORTHERN_TERRITORIES_BOUNDS = (43.2, 45.6, 144.9, 149.0)
+
+GLOBAL_SAFE_GRIDS = set()
+GLOBAL_FINE_REAL_GRIDS = set()  # 画像認識A*用の高解像度実測グリッド（約1km単位）
+JOHORE_REAL_POINTS = []
+GLOBAL_MANUAL_ALGO_MAP = {}
+GLOBAL_AUTO_ALGO_MAP = {}
+GLOBAL_AVOID_NORTHERN = set()
+MACRO_RESOLUTION = 2.0
+
+# ルートエラー集計・詳細ログ用
+ROUTE_ERROR_COUNTS = defaultdict(int)
+ROUTE_ERROR_DETAILS = []
+MAX_ERROR_LOG_DETAILS = 50
+
+# 高速化用メモリキャッシュ
+_LAND_CACHE = {}
+_BUFFER_CACHE = {}
+_DEEP_INLAND_CACHE = {}
+_TILE_CACHE = {}
+_PERSISTENT_ROUTE_CACHE = {}
+_ROUTE_CACHE_DIRTY = False
+
+
+def record_route_error(code, mmsi, p1, p2, detail=""):
+    """ルート計算失敗の原因を集計し、先頭50件まで詳細をログ出力する"""
+    ROUTE_ERROR_COUNTS[code] += 1
+    if len(ROUTE_ERROR_DETAILS) < MAX_ERROR_LOG_DETAILS:
+        msg = (
+            f"[ROUTE_ERR][{code}] MMSI={mmsi} | "
+            f"({p1[0]:.4f},{p1[1]:.4f})->({p2[0]:.4f},{p2[1]:.4f})"
+            + (f" | {detail}" if detail else "")
         )
-
-    except RouteCalculationError as e:
-        return RouteResult(
-            vessel_id=vessel_id,
-            ok=False,
-            error_code=e.code,
-            error_message=e.message,
-            coords=[],
-            elapsed_sec=time.monotonic() - start_time,
-        )
-    except Exception as e:
-        return RouteResult(
-            vessel_id=vessel_id,
-            ok=False,
-            error_code=ErrorCodes.E_UNEXPECTED,
-            error_message=f"{type(e).__name__}: {e}",
-            coords=[],
-            elapsed_sec=time.monotonic() - start_time,
-        )
+        ROUTE_ERROR_DETAILS.append(msg)
+        print(msg, flush=True)
 
 
-# =====================================================================
-# 全船舶バッチ実行・ログ出力・ファイル保存
-# =====================================================================
-def run_route_batch(
-    vessels: List[Dict[str, Any]],
-    is_on_land_fn: Callable[[float, float], bool] = default_is_on_land,
-    max_job_seconds: Optional[float] = None,
-    step_timeout_sec: float = 10.0,
-    output_json_path: Optional[str] = "routes_output.json",
-    fail_on_incomplete: bool = False,
-) -> Dict[str, Any]:
+def wrap_lng(lng):
+    """経度を [-180, 180] に正規化する"""
+    if lng > 180.0 or lng < -180.0:
+        lng = ((lng + 180.0) % 360.0) - 180.0
+    return lng
+
+
+def wrapped_lng_diff(lng1, lng2):
+    """日付変更線（±180度）を考慮した最短経度差（[-180, 180)）"""
+    return ((lng2 - lng1 + 180.0) % 360.0) - 180.0
+
+
+def geo_dist_deg(p1, p2):
+    """日付変更線を考慮した2点間の角度距離"""
+    return math.hypot(p2[0] - p1[0], wrapped_lng_diff(p1[1], p2[1]))
+
+
+def route_length_deg(coords):
+    """日付変更線を考慮したルート全長"""
+    if not coords or len(coords) < 2:
+        return 0.0
+    return sum(geo_dist_deg(coords[i], coords[i + 1]) for i in range(len(coords) - 1))
+
+
+def unwrap_coords(coords):
+    """日付変更線をまたぐ座標列を連続した経度値へ展開する（平滑化・細分化用）"""
+    if not coords:
+        return []
+    unwrapped = [[coords[0][0], coords[0][1]]]
+    for i in range(1, len(coords)):
+        prev_lng = unwrapped[-1][1]
+        dlng = wrapped_lng_diff(wrap_lng(prev_lng), wrap_lng(coords[i][1]))
+        unwrapped.append([coords[i][0], prev_lng + dlng])
+    return unwrapped
+
+
+def split_coords_at_dateline(coords):
     """
-    全船舶の軌跡計算を実行する。
-    途中で止まった場合もエラーコードを出力し、件数不一致を検知する。
+    連続展開された（または±180度をまたぐ）座標列を、
+    経度±180度の境界で正確に分割し、[-180, 180]に収まる複数セグメントのリストを返す。
     """
-    job_start = time.monotonic()
-    total = len(vessels)
-    results: List[RouteResult] = []
-    error_counts: Counter = Counter()
-    processed_count = 0
-    aborted_by_limit = False
+    if not coords or len(coords) < 2:
+        return []
 
-    print(f"[INFO] 軌跡計算開始: 対象 {total} 隻...")
+    unwrapped = unwrap_coords(coords)
+    parts = []
+    curr = [[round(unwrapped[0][0], 5), round(wrap_lng(unwrapped[0][1]), 5)]]
 
-    for idx, vessel in enumerate(vessels):
-        if max_job_seconds is not None and (time.monotonic() - job_start) >= max_job_seconds:
-            aborted_by_limit = True
-            remaining = total - idx
-            print(
-                f"[WARN][{ErrorCodes.E_TIME_JOB_LIMIT}] "
-                f"全体制限時間({max_job_seconds}秒)に到達したため残 {remaining} 隻を中断"
-            )
-            for rem_v in vessels[idx:]:
-                rem_id = str(rem_v.get("id") or rem_v.get("mmsi") or rem_v.get("imo") or "UNKNOWN")
-                error_counts[ErrorCodes.E_TIME_JOB_LIMIT] += 1
-                results.append(
-                    RouteResult(
-                        vessel_id=rem_id,
-                        ok=False,
-                        error_code=ErrorCodes.E_TIME_JOB_LIMIT,
-                        error_message="全体制限時間到達のため未計算",
+    for i in range(1, len(unwrapped)):
+        a_lat, a_lng = unwrapped[i - 1]
+        b_lat, b_lng = unwrapped[i]
+
+        k_a = math.floor((a_lng + 180.0) / 360.0)
+        k_b = math.floor((b_lng + 180.0) / 360.0)
+
+        if k_a == k_b:
+            curr.append([round(b_lat, 5), round(wrap_lng(b_lng), 5)])
+        else:
+            step = 1 if k_b > k_a else -1
+            curr_k = k_a
+            while curr_k != k_b:
+                boundary_lng = (curr_k + 1) * 360.0 - 180.0 if step > 0 else curr_k * 360.0 - 180.0
+                if abs(b_lng - a_lng) > 1e-9:
+                    t = (boundary_lng - a_lng) / (b_lng - a_lng)
+                    cross_lat = a_lat + (b_lat - a_lat) * t
+                else:
+                    cross_lat = (a_lat + b_lat) * 0.5
+
+                exit_lng = 180.0 if step > 0 else -180.0
+                enter_lng = -180.0 if step > 0 else 180.0
+
+                curr.append([round(cross_lat, 5), exit_lng])
+                if len(curr) >= 2:
+                    parts.append(curr)
+                curr = [[round(cross_lat, 5), enter_lng]]
+                curr_k += step
+
+            curr.append([round(b_lat, 5), round(wrap_lng(b_lng), 5)])
+
+    if len(curr) >= 2:
+        parts.append(curr)
+
+    return parts
+
+
+def latlng_to_pixel(lat, lng, zoom):
+    """緯度経度をWebメルカトルのピクセル座標(x, y)に変換"""
+    lat = max(-85.0511, min(85.0511, lat))
+    sin_lat = math.sin(math.radians(lat))
+    scale = 256 * (2 ** zoom)
+    x = ((lng + 180.0) / 360.0) * scale
+    y = (0.5 - math.log((1.0 + sin_lat) / (1.0 - sin_lat)) / (4.0 * math.pi)) * scale
+    return x, y
+
+
+def pixel_to_latlng(px, py, zoom):
+    """Webメルカトルのピクセル座標(x, y)を緯度経度に変換"""
+    scale = 256 * (2 ** zoom)
+    lng = (px / scale) * 360.0 - 180.0
+    n = math.pi - 2.0 * math.pi * (py / scale)
+    lat = math.degrees(math.atan(0.5 * (math.exp(n) - math.exp(-n))))
+    return round(lat, 5), round(wrap_lng(lng), 5)
+
+
+def fetch_esri_tile(z, tx, ty):
+    """Esri World_Light_Gray_Base タイルを取得（メモリキャッシュ付き）"""
+    if not HAS_TILE_VISION:
+        return None
+    key = (z, tx, ty)
+    if key in _TILE_CACHE:
+        return _TILE_CACHE[key]
+    url = f"https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{ty}/{tx}"
+    try:
+        resp = requests.get(url, timeout=4.0, headers={"User-Agent": "AIS-Monitor/1.0"})
+        if resp.status_code == 200:
+            img = Image.open(io.BytesIO(resp.content)).convert("RGB")
+            _TILE_CACHE[key] = img
+            time.sleep(0.03)
+            return img
+    except Exception:
+        pass
+    _TILE_CACHE[key] = None
+    return None
+
+
+def get_tile_water_path(p1, p2):
+    """
+    Esri地図タイルの画像認識（水域抽出）とAIS実測値を組み合わせたA*探索。
+    ヨーロッパ内陸の河川、米国東海岸の湾奥・河口港、ボルネオなどの小島・湾内エリアで、
+    1kmメッシュの陸地判定では描けない水路沿いの正確な軌跡を自動生成する。
+    """
+    if not HAS_TILE_VISION:
+        return None
+    straight_dist = geo_dist_deg(p1, p2)
+    if straight_dist > 1.2 or abs(p2[1] - p1[1]) > 10.0:
+        return None
+
+    zoom = 12 if straight_dist <= 0.35 else 11
+    x1, y1 = latlng_to_pixel(p1[0], p1[1], zoom)
+    x2, y2 = latlng_to_pixel(p2[0], p2[1], zoom)
+
+    min_tx = int(min(x1, x2) // 256)
+    max_tx = int(max(x1, x2) // 256)
+    min_ty = int(min(y1, y2) // 256)
+    max_ty = int(max(y1, y2) // 256)
+
+    if (max_tx - min_tx + 1) * (max_ty - min_ty + 1) > 25:
+        zoom = 10
+        x1, y1 = latlng_to_pixel(p1[0], p1[1], zoom)
+        x2, y2 = latlng_to_pixel(p2[0], p2[1], zoom)
+        min_tx = int(min(x1, x2) // 256)
+        max_tx = int(max(x1, x2) // 256)
+        min_ty = int(min(y1, y2) // 256)
+        max_ty = int(max(y1, y2) // 256)
+        if (max_tx - min_tx + 1) * (max_ty - min_ty + 1) > 25:
+            return None
+
+    w_tiles = max_tx - min_tx + 1
+    h_tiles = max_ty - min_ty + 1
+    canvas = Image.new("RGB", (w_tiles * 256, h_tiles * 256), (242, 242, 242))
+
+    loaded_any = False
+    for tx in range(min_tx, max_tx + 1):
+        for ty in range(min_ty, max_ty + 1):
+            tile_img = fetch_esri_tile(zoom, tx, ty)
+            if tile_img is not None:
+                canvas.paste(tile_img, ((tx - min_tx) * 256, (ty - min_ty) * 256))
+                loaded_any = True
+
+    if not loaded_any:
+        return None
+
+    cell_px = 4
+    gw = canvas.width // cell_px
+    gh = canvas.height // cell_px
+    small = canvas.resize((gw, gh), Image.BILINEAR)
+    px_data = small.load()
+
+    origin_px = min_tx * 256
+    origin_py = min_ty * 256
+
+    sx = max(0, min(gw - 1, int((x1 - origin_px) // cell_px)))
+    sy = max(0, min(gh - 1, int((y1 - origin_py) // cell_px)))
+    ex = max(0, min(gw - 1, int((x2 - origin_px) // cell_px)))
+    ey = max(0, min(gh - 1, int((y2 - origin_py) // cell_px)))
+
+    if math.hypot(sx - ex, sy - ey) <= 1.5:
+        return [list(p1), list(p2)]
+
+    water_grid = [[False] * gw for _ in range(gh)]
+    label_grid = [[False] * gw for _ in range(gh)]
+    for gy in range(gh):
+        for gx in range(gw):
+            r, g, b = px_data[gx, gy]
+            if 145 <= r <= 226 and 145 <= g <= 228 and 145 <= b <= 232 and (b - r) >= -3:
+                water_grid[gy][gx] = True
+            elif r < 145:
+                label_grid[gy][gx] = True
+
+    passable_bridge = [[False] * gw for _ in range(gh)]
+    for gy in range(1, gh - 1):
+        for gx in range(1, gw - 1):
+            if label_grid[gy][gx]:
+                if water_grid[gy-1][gx] or water_grid[gy+1][gx] or water_grid[gy][gx-1] or water_grid[gy][gx+1]:
+                    passable_bridge[gy][gx] = True
+
+    def heuristic(node):
+        return math.hypot(node[0] - ex, node[1] - ey) * 0.9
+
+    start_node = (sx, sy)
+    end_node = (ex, ey)
+    open_heap = [(heuristic(start_node), 0.0, start_node)]
+    came_from = {}
+    g_score = {start_node: 0.0}
+    closed_set = set()
+
+    iterations = 0
+    max_iter = 30000
+    while open_heap and iterations < max_iter:
+        iterations += 1
+        _, curr_g, current = heapq.heappop(open_heap)
+        if current in closed_set:
+            continue
+        closed_set.add(current)
+
+        if current == end_node:
+            path = [list(p2)]
+            curr_n = current
+            while curr_n in came_from:
+                curr_n = came_from[curr_n]
+                if curr_n != start_node:
+                    lat_v, lng_v = pixel_to_latlng(
+                        origin_px + (curr_n[0] + 0.5) * cell_px,
+                        origin_py + (curr_n[1] + 0.5) * cell_px,
+                        zoom
                     )
-                )
-            break
+                    path.append([lat_v, lng_v])
+            path.append(list(p1))
+            path.reverse()
 
-        res = compute_single_vessel_route(
-            vessel,
-            is_on_land_fn=is_on_land_fn,
-            step_timeout_sec=step_timeout_sec,
-        )
-        results.append(res)
-        processed_count += 1
+            if curr_g > math.hypot(sx - ex, sy - ey) * 35.0:
+                return None
 
-        if not res.ok:
-            error_counts[res.error_code or ErrorCodes.E_UNEXPECTED] += 1
-            print(f"[ERROR][{res.error_code}] vessel={res.vessel_id} - {res.error_message}")
+            smoothed = moving_average_smooth(path, window_size=5)
+            if len(smoothed) > 40:
+                step = max(1, len(smoothed) // 35)
+                reduced = [smoothed[0]] + smoothed[step:-1:step] + [smoothed[-1]]
+                return reduced
+            return smoothed
 
-    total_elapsed = time.monotonic() - job_start
-    success_count = sum(1 for r in results if r.ok)
-    fail_count = total - success_count
+        cx, cy = current
+        for dx, dy in ((0,1),(1,0),(0,-1),(-1,0),(1,1),(1,-1),(-1,1),(-1,-1)):
+            nx, ny = cx + dx, cy + dy
+            if not (0 <= nx < gw and 0 <= ny < gh):
+                continue
+            neighbor = (nx, ny)
+            if neighbor in closed_set:
+                continue
 
-    print(f"[INFO] 軌跡計算完了: 成功 {success_count} / 対象 {total} 隻 (所要時間: {total_elapsed:.1f}秒)")
-    if processed_count < total:
-        print(f"[WARN] ループ処理隻数({processed_count})が対象隻数({total})に達していません（未処理: {total - processed_count} 隻）")
+            step_dist = 1.4142 if (dx != 0 and dy != 0) else 1.0
 
-    if error_counts:
-        print("[WARN] エラーコード別集計:", dict(error_counts))
+            if water_grid[ny][nx]:
+                lat_n, lng_n = pixel_to_latlng(origin_px + (nx + 0.5) * cell_px, origin_py + (ny + 0.5) * cell_px, zoom)
+                fgk = (int(round(lat_n * 100)), int(round(lng_n * 100)))
+                cost = 0.7 if fgk in GLOBAL_FINE_REAL_GRIDS else 1.0
+            elif passable_bridge[ny][nx]:
+                cost = 2.5
+            elif math.hypot(nx - sx, ny - sy) <= 3 or math.hypot(nx - ex, ny - ey) <= 3:
+                cost = 5.0
+            else:
+                cost = 120.0
 
-    summary = {
-        "total_vessels": total,
-        "processed_vessels": processed_count,
-        "success_vessels": success_count,
-        "failed_vessels": fail_count,
-        "aborted_by_time_limit": aborted_by_limit,
-        "elapsed_sec": round(total_elapsed, 2),
-        "error_counts": dict(error_counts),
-        "routes": [r.to_dict() for r in results if r.ok],
-        "errors": [
-            {
-                "vessel_id": r.vessel_id,
-                "error_code": r.error_code,
-                "error_message": r.error_message,
-            }
-            for r in results
-            if not r.ok
-        ],
+            tentative_g = curr_g + step_dist * cost
+            if tentative_g < g_score.get(neighbor, float('inf')):
+                came_from[neighbor] = current
+                g_score[neighbor] = tentative_g
+                heapq.heappush(open_heap, (tentative_g + heuristic(neighbor), tentative_g, neighbor))
+
+    return None
+
+
+def get_spreadsheet_client():
+    if not GCP_SA_KEY:
+        return None
+    sa_info = json.loads(GCP_SA_KEY)
+    scopes = ["https://www.googleapis.com/auth/spreadsheets", "https://www.googleapis.com/auth/drive"]
+    return gspread.authorize(Credentials.from_service_account_info(sa_info, scopes=scopes))
+
+
+def get_config_signature():
+    """
+    手動設定やロジックバージョンが変更された場合にキャッシュを自動更新するための署名ハッシュ
+    """
+    sig_obj = {
+        "v": 18,
+        "manual": sorted(GLOBAL_MANUAL_ALGO_MAP.items()),
+        "avoid": sorted(list(GLOBAL_AVOID_NORTHERN)),
+        "buffer": OFFSHORE_BUFFER_DEG
     }
+    raw = json.dumps(sig_obj, sort_keys=True)
+    return hashlib.md5(raw.encode("utf-8")).hexdigest()
 
-    if output_json_path:
+
+def load_persistent_route_cache():
+    global _PERSISTENT_ROUTE_CACHE
+    _PERSISTENT_ROUTE_CACHE.clear()
+    if not os.path.exists(ROUTE_CACHE_FILE):
+        return
+    try:
+        with gzip.open(ROUTE_CACHE_FILE, "rt", encoding="utf-8") as f:
+            payload = json.load(f)
+            if payload.get("sig") == get_config_signature():
+                _PERSISTENT_ROUTE_CACHE = payload.get("routes", {})
+                print(f"[INFO] ルートキャッシュを読み込みました: {len(_PERSISTENT_ROUTE_CACHE)} 件", flush=True)
+            else:
+                print("[INFO] ルール更新を検知したため、ルートキャッシュをリフレッシュします。", flush=True)
+    except Exception:
+        _PERSISTENT_ROUTE_CACHE = {}
+
+
+def save_persistent_route_cache():
+    global _ROUTE_CACHE_DIRTY
+    if not _ROUTE_CACHE_DIRTY:
+        return
+    try:
+        if len(_PERSISTENT_ROUTE_CACHE) > 50000:
+            keys_to_keep = list(_PERSISTENT_ROUTE_CACHE.keys())[-50000:]
+            trimmed = {k: _PERSISTENT_ROUTE_CACHE[k] for k in keys_to_keep}
+        else:
+            trimmed = _PERSISTENT_ROUTE_CACHE
+
+        payload = {
+            "sig": get_config_signature(),
+            "routes": trimmed
+        }
+        with gzip.open(ROUTE_CACHE_FILE, "wt", encoding="utf-8") as f:
+            json.dump(payload, f, ensure_ascii=False)
+        _ROUTE_CACHE_DIRTY = False
+    except Exception:
+        pass
+
+
+def sync_and_load_algorithm_map(client, active_points=None):
+    global GLOBAL_MANUAL_ALGO_MAP, GLOBAL_AUTO_ALGO_MAP, GLOBAL_AVOID_NORTHERN
+    GLOBAL_MANUAL_ALGO_MAP.clear()
+    GLOBAL_AUTO_ALGO_MAP.clear()
+    GLOBAL_AVOID_NORTHERN.clear()
+    
+    if not client or not SPREADSHEET_ID:
+        return
+        
+    try:
+        wb = client.open_by_key(SPREADSHEET_ID)
         try:
-            with open(output_json_path, "w", encoding="utf-8") as f:
-                json.dump(summary, f, ensure_ascii=False, indent=2)
-            print(f"[INFO] 軌跡データを保存しました: {output_json_path}")
-        except Exception as e:
-            print(f"[ERROR][{ErrorCodes.E_OUT_WRITE_FAIL}] JSON保存失敗: {e}")
+            ws_algo = wb.worksheet("Algorithm_Map")
+        except Exception:
+            ws_algo = wb.add_worksheet("Algorithm_Map", 5000, 10)
+            
+        existing_data = ws_algo.get_all_records()
+        
+        if active_points:
+            mesh_counts = defaultdict(int)
+            for (lat, lng) in active_points:
+                lat_b = math.floor(lat / MACRO_RESOLUTION) * MACRO_RESOLUTION
+                lng_b = math.floor(lng / MACRO_RESOLUTION) * MACRO_RESOLUTION
+                mesh_counts[(lat_b, lng_b)] += 1
+                
+            override_algo_dict = {}
+            override_avoid_dict = {}
+            remarks_dict = {}
+            
+            for row in existing_data:
+                try:
+                    k = (float(row.get("Lat_Block", 0)), float(row.get("Lng_Block", 0)))
+                    algo_val = str(row.get("Manual_Algorithm", "")).strip()
+                    if not algo_val and "Manual_Override" in row:
+                        algo_val = str(row.get("Manual_Override", "")).strip()
+                    if algo_val:
+                        override_algo_dict[k] = algo_val
+                        
+                    avoid_val = str(row.get("Manual_Avoid_Northern", "")).strip().upper()
+                    if avoid_val in ("TRUE", "FALSE"):
+                        override_avoid_dict[k] = avoid_val
+                        
+                    remark_val = str(row.get("備考", "")).strip()
+                    if remark_val:
+                        remarks_dict[k] = remark_val
+                except Exception:
+                    pass
+                    
+            ws_algo.clear()
+            headers = ["Lat_Block", "Lng_Block", "Point_Count", "Auto_Algorithm", "Auto_Avoid_Northern", "Manual_Algorithm", "Manual_Avoid_Northern", "備考"]
+            rows = [headers]
+            
+            all_blocks = set(mesh_counts.keys()).union(set(override_algo_dict.keys())).union(set(override_avoid_dict.keys())).union(set(remarks_dict.keys()))
+            
+            for (lat_b, lng_b) in sorted(all_blocks, key=lambda x: (x[0], x[1])):
+                count = mesh_counts.get((lat_b, lng_b), 0)
+                auto_algo = "測定点ベース" if count >= 3 else "主要航路ベース"
+                # 2度メッシュの広域自動回避は廃止し、北方四島は精密座標(43.2~45.6N, 144.9~149.0E)で判定
+                auto_avoid = "FALSE"
+                
+                manual_algo = override_algo_dict.get((lat_b, lng_b), "")
+                manual_avoid = override_avoid_dict.get((lat_b, lng_b), "")
+                remark_text = remarks_dict.get((lat_b, lng_b), "")
+                
+                rows.append([lat_b, lng_b, count, auto_algo, auto_avoid, manual_algo, manual_avoid, remark_text])
+                
+            ws_algo.append_rows(rows)
+            print(f"[INFO] Algorithm_Map シートを {len(rows)-1} エリアで更新しました。", flush=True)
+            records = ws_algo.get_all_records()
+        else:
+            records = existing_data
 
-    if fail_on_incomplete and (success_count < total or aborted_by_limit):
-        raise RouteCalculationError(
-            ErrorCodes.E_OUT_EMPTY_GEOM,
-            f"全隻数の軌跡生成が完了しませんでした（成功 {success_count}/{total} 隻、エラー内訳: {dict(error_counts)}）",
-        )
-
-    return summary
-
-
-# =====================================================================
-# Google Apps Script (webapp.gs / index.html) 向け描画ヘルパー（参考）
-# =====================================================================
-GAS_WEBAPP_SNIPPET = r"""
-/**
- * GAS Webアプリ側で軌跡配列を検証し、描画不可時にエラーコードを返す関数
- * @param {Array} routeCoords - [[lat, lng], ...]
- * @param {string} vesselId
- * @return {{ok: boolean, code: ?string, coords: Array}}
- */
-function SN_validateRouteForMap(routeCoords, vesselId) {
-  if (!Array.isArray(routeCoords) || routeCoords.length < 2) {
-    console.warn('[E_OUT_EMPTY_GEOM] 軌跡座標不足: vessel=' + vesselId);
-    return { ok: false, code: 'E_OUT_EMPTY_GEOM', coords: [] };
-  }
-  const valid = [];
-  for (let i = 0; i < routeCoords.length; i++) {
-    const pt = routeCoords[i];
-    const lat = Array.isArray(pt) ? Number(pt[0]) : Number(pt && pt.lat);
-    const lng = Array.isArray(pt) ? Number(pt[1]) : Number(pt && (pt.lng || pt.lon));
-    if (Number.isFinite(lat) && Number.isFinite(lng) && lat >= -90 && lat <= 90 && lng >= -180 && lng <= 180) {
-      valid.push([lat, lng]);
-    }
-  }
-  if (valid.length < 2) {
-    console.warn('[E_INPUT_INVALID_COORD] 有効座標不足: vessel=' + vesselId);
-    return { ok: false, code: 'E_INPUT_INVALID_COORD', coords: [] };
-  }
-  return { ok: true, code: null, coords: valid };
-}
-"""
+        for r in records:
+            try:
+                lat_b = float(r.get("Lat_Block", 0))
+                lng_b = float(r.get("Lng_Block", 0))
+                k = (lat_b, lng_b)
+                
+                manual_algo = str(r.get("Manual_Algorithm", "")).strip()
+                if not manual_algo and "Manual_Override" in r:
+                    manual_algo = str(r.get("Manual_Override", "")).strip()
+                if manual_algo in ("主要航路ベース", "測定点ベース"):
+                    GLOBAL_MANUAL_ALGO_MAP[k] = manual_algo
+                    
+                auto_algo = str(r.get("Auto_Algorithm", "")).strip()
+                if auto_algo in ("主要航路ベース", "測定点ベース"):
+                    GLOBAL_AUTO_ALGO_MAP[k] = auto_algo
+                
+                # 手動で明示指定された回避ブロックのみ尊重する
+                manual_avoid = str(r.get("Manual_Avoid_Northern", "")).strip().upper()
+                if manual_avoid == "TRUE":
+                    GLOBAL_AVOID_NORTHERN.add(k)
+            except Exception:
+                pass
+                
+        print(f"[INFO] Algorithm_Map 読み込み完了: 手動固定 {len(GLOBAL_MANUAL_ALGO_MAP)} 件 / 自動エリア {len(GLOBAL_AUTO_ALGO_MAP)} 件 / 手動回避 {len(GLOBAL_AVOID_NORTHERN)} 件", flush=True)
+    except Exception as e:
+        print(f"[WARN] Algorithm_Map の処理中にエラーが発生しました: {e}", flush=True)
 
 
-# =====================================================================
-# 動作確認用サンプル実行
-# =====================================================================
-if __name__ == "__main__":
-    sample_vessels = [
-        {
-            "id": "V001",
-            "points": [
-                {"lat": 1.2644, "lon": 103.8223, "ts": 1700000000},
-                {"lat": 10.7626, "lon": 106.6602, "ts": 1700086400},
-            ],
-        },
-        {
-            "id": "V002_SINGLE_POINT",
-            "points": [
-                {"lat": 35.6528, "lon": 139.8394, "ts": 1700000000},
-            ],
-        },
-        {
-            "id": "V003_BAD_COORD",
-            "points": [
-                {"lat": None, "lon": 139.8, "ts": 1700000000},
-                {"lat": 34.0, "lon": 135.0, "ts": 1700010000},
-            ],
-        },
-    ]
-    run_route_batch(sample_vessels, output_json_path=None)
+def is_johore_singapore_zone(p1, p2):
+    in1 = (0.9 <= p1[0] <= 2.1 and 103.2 <= p1[1] <= 104.6)
+    in2 = (0.9 <= p2[0] <= 2.1 and 103.2 <= p2[1] <= 104.6)
+    return in1 and in2
+
+
+def is_johore_strait_north(pt):
+    """
