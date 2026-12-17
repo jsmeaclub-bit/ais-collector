@@ -1,6 +1,7 @@
 import os
 import io
 import json
+import re
 import time
 import math
 import heapq
@@ -79,6 +80,7 @@ SOYA_MAIN_GATE     = [45.72, 142.05]
 ANIWA_BAY_GATE     = [46.15, 142.75]
 OSUMI_STRAIT       = [30.90, 130.90]
 BOSO_OFFSHORE      = [34.50, 140.50]
+CAPE_GOOD_HOPE     = [-34.95, 19.00]
 JOHORE_EAST_GATE_N = [1.36, 104.10]  # チャンギ・テコン島北東の海上ゲート
 JOHORE_EAST_GATE_S = [1.28, 104.08]  # チャンギ南東のシンガポール海峡ゲート
 
@@ -87,6 +89,52 @@ PORT_AREA_RADIUS_DEG = 0.45  # 仕向地エリア半径（デフォルト約50km
 
 # 北方四島周辺の精密回避エリア（道東沖の北緯42°台公海は開放）
 NORTHERN_TERRITORIES_BOUNDS = (43.2, 45.6, 144.9, 149.0)
+
+# 主要中国港の内蔵座標辞書（地上AIS空白地帯の寄港推測用）
+BUILTIN_CHINA_PORTS = {
+    "CNCFD": [38.92, 118.50],  # 曹妃甸 (Caofeidian)
+    "CNTXG": [38.98, 117.78],  # 天津新港 (Tianjin / Xingang)
+    "CNTJN": [38.98, 117.78],  # 天津 (Tianjin)
+    "CNQHD": [39.91, 119.62],  # 秦皇島 (Qinhuangdao)
+    "CNJTG": [39.20, 119.01],  # 京唐 (Jingtang)
+    "CNDLC": [38.93, 121.68],  # 大連 (Dalian)
+    "CNYKG": [40.29, 122.10],  # 営口・鮁魚圏 (Yingkou / Bayuquan)
+    "CNYNT": [37.56, 121.40],  # 煙台 (Yantai)
+    "CNQDG": [36.02, 120.32],  # 青島 (Qingdao)
+    "CNTAO": [36.02, 120.32],  # 青島 (Qingdao)
+    "CNRZH": [35.35, 119.55],  # 日照 (Rizhao)
+    "CNLSN": [35.10, 119.38],  # 嵐山 (Lanshan)
+    "CNLYG": [34.76, 119.45],  # 連雲港 (Lianyungang)
+    "CNRUG": [32.02, 120.52],  # 如皋 (Rugao)
+    "CNNTG": [31.98, 120.82],  # 南通 (Nantong)
+    "CNZJG": [31.97, 120.54],  # 張家港 (Zhangjiagang)
+    "CNZHE": [32.22, 119.42],  # 鎮江 (Zhenjiang)
+    "CNTAC": [31.65, 121.22],  # 太倉 (Taicang)
+    "CNSHA": [31.38, 121.65],  # 上海 (Shanghai)
+    "CNYSN": [30.62, 122.06],  # 洋山 (Yangshan)
+    "CNMJS": [30.68, 122.42],  # 馬迹山 (Majishan)
+    "MAJISHAN": [30.68, 122.42],
+    "CNZOS": [29.96, 122.12],  # 舟山 (Zhoushan)
+    "CNNGB": [29.93, 121.88],  # 寧波 (Ningbo)
+    "CNNBG": [29.93, 121.88],  # 寧波 (Ningbo)
+    "CNWNZ": [27.96, 120.85],  # 温州 (Wenzhou)
+    "CNFOC": [25.98, 119.48],  # 福州 (Fuzhou)
+    "CNXMN": [24.44, 118.06],  # 廈門 (Xiamen)
+    "CNXMG": [24.44, 118.06],  # 廈門 (Xiamen)
+    "CNZZU": [24.39, 118.06],  # 漳州 (Zhangzhou)
+    "CNSWA": [23.32, 116.75],  # 汕頭 (Shantou)
+    "CNYTN": [22.57, 114.28],  # 塩田 (Yantian)
+    "CNSHK": [22.47, 113.88],  # 蛇口 (Shekou)
+    "CNSHEKOU": [22.47, 113.88],
+    "CNSZX": [22.47, 113.88],  # 深圳 (Shenzhen)
+    "CNNSA": [22.66, 113.66],  # 南沙 (Nansha)
+    "CNCAN": [22.85, 113.56],  # 広州 (Guangzhou)
+    "CNZHA": [21.18, 110.42],  # 湛江 (Zhanjiang)
+    "CNQZH": [21.70, 108.62],  # 欽州 (Qinzhou)
+    "CNfang": [21.60, 108.35], # 防城港 (Fangcheng)
+}
+
+INVALID_DEST_LABELS = {"-", "NONE", "", "日本支配船", "日本籍船", "日本船社運航船", "外国籍船"}
 
 GLOBAL_SAFE_GRIDS = set()
 GLOBAL_FINE_REAL_GRIDS = set()  # 画像認識A*用の高解像度実測グリッド（約1km単位）
@@ -136,30 +184,33 @@ def wrapped_lng_diff(lng1, lng2):
 
 
 def geo_dist_deg(p1, p2):
-    """日付変更線を考慮した2点間の角度距離（メッシュ・閾値判定用）"""
+    """日付変更線を考慮した2点間の角度距離（近傍判定用）"""
     return math.hypot(p2[0] - p1[0], wrapped_lng_diff(p1[1], p2[1]))
 
 
-def geo_dist_nm(p1, p2):
-    """緯度補正（cos(緯度)）を考慮した2点間の正確な海里距離（NM）"""
-    dlat = p2[0] - p1[0]
-    dlng = wrapped_lng_diff(p1[1], p2[1])
-    mid_lat_rad = math.radians((p1[0] + p2[0]) * 0.5)
-    return math.hypot(dlat, dlng * math.cos(mid_lat_rad)) * 60.0
+def haversine_nm(p1, p2):
+    """地球曲率・高緯度補正を正確に反映した2点間の海里（nautical miles）距離"""
+    r_nm = 3440.065
+    lat1 = math.radians(p1[0])
+    lat2 = math.radians(p2[0])
+    dlat = lat2 - lat1
+    dlng = math.radians(wrapped_lng_diff(p1[1], p2[1]))
+    a = math.sin(dlat * 0.5) ** 2 + math.cos(lat1) * math.cos(lat2) * (math.sin(dlng * 0.5) ** 2)
+    return 2.0 * r_nm * math.asin(min(1.0, math.sqrt(a)))
 
 
 def route_length_deg(coords):
-    """日付変更線を考慮したルート全長（度）"""
+    """日付変更線を考慮したルート全長（角度単位）"""
     if not coords or len(coords) < 2:
         return 0.0
     return sum(geo_dist_deg(coords[i], coords[i + 1]) for i in range(len(coords) - 1))
 
 
 def route_length_nm(coords):
-    """緯度補正を考慮したルート全長（海里: NM）"""
+    """日付変更線および緯度補正を考慮したルート全長（海里単位）"""
     if not coords or len(coords) < 2:
         return 0.0
-    return sum(geo_dist_nm(coords[i], coords[i + 1]) for i in range(len(coords) - 1))
+    return sum(haversine_nm(coords[i], coords[i + 1]) for i in range(len(coords) - 1))
 
 
 def unwrap_coords(coords):
@@ -266,16 +317,14 @@ def fetch_esri_tile(z, tx, ty):
 def get_tile_water_path(p1, p2):
     """
     Esri地図タイルの画像認識（水域抽出）とAIS実測値を組み合わせたA*探索。
-    ヨーロッパ内陸の河川、米国東海岸の湾奥・河口港、ボルネオなどの小島・湾内エリアで、
-    1kmメッシュの陸地判定では描けない水路沿いの正確な軌跡を自動生成する。
     """
     if not HAS_TILE_VISION:
         return None
     straight_dist = geo_dist_deg(p1, p2)
-    if straight_dist > 1.8 or abs(p2[1] - p1[1]) > 10.0:
+    if straight_dist > 1.2 or abs(p2[1] - p1[1]) > 10.0:
         return None
 
-    zoom = 12 if straight_dist <= 0.35 else (11 if straight_dist <= 1.2 else 10)
+    zoom = 12 if straight_dist <= 0.35 else 11
     x1, y1 = latlng_to_pixel(p1[0], p1[1], zoom)
     x2, y2 = latlng_to_pixel(p2[0], p2[1], zoom)
 
@@ -284,15 +333,15 @@ def get_tile_water_path(p1, p2):
     min_ty = int(min(y1, y2) // 256)
     max_ty = int(max(y1, y2) // 256)
 
-    if (max_tx - min_tx + 1) * (max_ty - min_ty + 1) > 36:
-        zoom = max(9, zoom - 1)
+    if (max_tx - min_tx + 1) * (max_ty - min_ty + 1) > 25:
+        zoom = 10
         x1, y1 = latlng_to_pixel(p1[0], p1[1], zoom)
         x2, y2 = latlng_to_pixel(p2[0], p2[1], zoom)
         min_tx = int(min(x1, x2) // 256)
         max_tx = int(max(x1, x2) // 256)
         min_ty = int(min(y1, y2) // 256)
         max_ty = int(max(y1, y2) // 256)
-        if (max_tx - min_tx + 1) * (max_ty - min_ty + 1) > 36:
+        if (max_tx - min_tx + 1) * (max_ty - min_ty + 1) > 25:
             return None
 
     w_tiles = max_tx - min_tx + 1
@@ -355,7 +404,7 @@ def get_tile_water_path(p1, p2):
     closed_set = set()
 
     iterations = 0
-    max_iter = 35000
+    max_iter = 30000
     while open_heap and iterations < max_iter:
         iterations += 1
         _, curr_g, current = heapq.heappop(open_heap)
@@ -405,7 +454,7 @@ def get_tile_water_path(p1, p2):
                 cost = 0.7 if fgk in GLOBAL_FINE_REAL_GRIDS else 1.0
             elif passable_bridge[ny][nx]:
                 cost = 2.5
-            elif math.hypot(nx - sx, ny - sy) <= 4 or math.hypot(nx - ex, ny - ey) <= 4:
+            elif math.hypot(nx - sx, ny - sy) <= 3 or math.hypot(nx - ex, ny - ey) <= 3:
                 cost = 5.0
             else:
                 cost = 120.0
@@ -432,7 +481,7 @@ def get_config_signature():
     手動設定やロジックバージョンが変更された場合にキャッシュを自動更新するための署名ハッシュ
     """
     sig_obj = {
-        "v": 19,
+        "v": 20,
         "manual": sorted(GLOBAL_MANUAL_ALGO_MAP.items()),
         "avoid": sorted(list(GLOBAL_AVOID_NORTHERN)),
         "buffer": OFFSHORE_BUFFER_DEG
@@ -453,7 +502,7 @@ def load_persistent_route_cache():
                 _PERSISTENT_ROUTE_CACHE = payload.get("routes", {})
                 print(f"[INFO] ルートキャッシュを読み込みました: {len(_PERSISTENT_ROUTE_CACHE)} 件", flush=True)
             else:
-                print("[INFO] ルール更新を検知したため、ルートキャッシュをリフレッシュします。", flush=True)
+                print("[INFO] ルール更新(v20)を検知したため、ルートキャッシュをリフレッシュします。", flush=True)
     except Exception:
         _PERSISTENT_ROUTE_CACHE = {}
 
@@ -585,12 +634,10 @@ def is_johore_singapore_zone(p1, p2):
 
 
 def is_johore_strait_north(pt):
-    """ジョホール海峡側（チャンギ半島の北側・北西側）かどうか"""
     return (1.35 <= pt[0] <= 1.65 and 103.65 <= pt[1] <= 104.06)
 
 
 def is_changi_crossing(p1, p2):
-    """ジョホール海峡側とシンガポール海峡・南側をまたぎ、チャンギ半島を陸切りする恐れがあるか"""
     p1_j = is_johore_strait_north(p1)
     p2_j = is_johore_strait_north(p2)
     p1_s = (p1[0] <= 1.34)
@@ -613,11 +660,11 @@ def is_narrow_strait_zone(p1, p2):
 
 
 def is_archipelago_or_canal_point(lat, lng):
-    # 東南アジア多島海・海峡
-    if -12.0 <= lat <= 8.0 and 95.0 <= lng <= 145.0:
+    # 東南アジア多島海・海峡・中国沿岸多島海
+    if -12.0 <= lat <= 41.0 and 95.0 <= lng <= 147.0:
         return True
-    # 日本沿岸・瀬戸内海・サハリン・韓国西岸／南西多島海
-    if 30.0 <= lat <= 54.5 and 124.0 <= lng <= 147.0:
+    # サハリン・オホーツク南部
+    if 41.0 <= lat <= 54.5 and 124.0 <= lng <= 147.0:
         return True
     # 西インド（カッチ湾・カンベイ湾）・スリランカ南端
     if 5.5 <= lat <= 24.0 and 67.0 <= lng <= 83.0:
@@ -625,26 +672,23 @@ def is_archipelago_or_canal_point(lat, lng):
     # スエズ運河・紅海
     if 12.0 <= lat <= 32.0 and 32.0 <= lng <= 44.0:
         return True
-    # パナマ運河・カリブ海・パナマ湾周辺（運河全区間カバー）
+    # パナマ運河およびアプローチ海域
     if 7.5 <= lat <= 10.5 and -81.0 <= lng <= -78.5:
         return True
-    # エーゲ海・ギリシャ多島海・イオニア海
-    if 34.5 <= lat <= 41.0 and 19.0 <= lng <= 28.5:
+    # 地中海・エーゲ海・ギリシャ多島海・トルコ海峡
+    if 34.5 <= lat <= 42.5 and -6.5 <= lng <= 30.5:
         return True
-    # トルコ海峡（ボスポラス・マルマラ海・ダーダネルス海峡）
-    if 39.5 <= lat <= 41.8 and 25.5 <= lng <= 29.8:
+    # 欧州北西岸・バルト海入口（英仏海峡・アントワープ・キール運河）
+    if 48.5 <= lat <= 60.5 and -6.0 <= lng <= 25.0:
         return True
-    # バルト海入口（デンマーク海峡・キール運河）・北海河川口（アントワープ・ロッテルダム等）
-    if 50.8 <= lat <= 58.2 and 2.5 <= lng <= 13.5:
+    # 北米西岸（サンディエゴ・SF湾・ピュージェット湾・バンクーバー〜アラスカ内水路）
+    if 32.0 <= lat <= 56.0 and -133.0 <= lng <= -117.0:
         return True
-    # 米国東岸・チェサピーク湾・ジョージア／フロリダ沿岸・メキシコ湾（ヒューストン・ガルベストン等）
-    if 25.0 <= lat <= 43.0 and -98.0 <= lng <= -69.5:
+    # 北米東岸・メキシコ湾（ヒューストン・ブランズウィック・チェサピーク湾・NY）
+    if 25.0 <= lat <= 45.0 and -98.5 <= lng <= -69.0:
         return True
-    # 北米西岸（サンフランシスコ湾・ピュージェット湾・バンクーバー・ブリティッシュコロンビア多島海）
-    if 36.5 <= lat <= 55.0 and -133.0 <= lng <= -121.5:
-        return True
-    # 南米ラプラタ川河口（ブエノスアイレス・モンテビデオ）
-    if -36.5 <= lat <= -33.5 and -59.0 <= lng <= -54.5:
+    # 南米ラプラタ川・マゼラン海峡周辺
+    if -55.0 <= lat <= -23.0 and -76.0 <= lng <= -45.0:
         return True
     return False
 
@@ -741,7 +785,7 @@ def get_port_dictionary(client):
         records = sheet.get_all_records()
         for r in records:
             ais_name = str(r.get("変換元(AIS表記)", "")).strip().upper()
-            if ais_name:
+            if ais_name and ais_name not in INVALID_DEST_LABELS:
                 existing_ais_names.add(ais_name)
                 lat = r.get("Lat")
                 lng = r.get("Lng")
@@ -781,12 +825,39 @@ def get_port_dictionary(client):
     return port_dict, existing_ais_names
 
 
+def extract_china_port_coord(dest_str, effective_port_dict):
+    """
+    複合表記（例: 'CAVAN>CNCFD', 'AU BNE > CN NSA', 'CN SHEKOU', 'MAJISHAN'）から
+    目標港（最終仕向港）が中国港である場合にその正確な座標を返す。
+    ※ 'CN ZOS>CA VAN' のように中国が出発地で到着地が他国の場合は誤補完しないよう末尾トークンを優先判定する。
+    """
+    s = str(dest_str).strip().upper()
+    if not s or s in INVALID_DEST_LABELS:
+        return None
+    if any(fp in s for fp in ("BCN", "PCN", "EGSCN", "IN NSA", "INNSA", "HKG OFF")):
+        return None
+
+    # Port_Dictionary に手動登録されており中国本土範囲内であればそれを最優先
+    p_manual = effective_port_dict.get(s)
+    if p_manual and p_manual.get("source") == "manual" and p_manual.get("lat") is not None:
+        la, ln = p_manual["lat"], p_manual["lng"]
+        if 18.0 <= la <= 41.5 and 108.0 <= ln <= 124.5:
+            return [la, ln]
+
+    # '>' や '-' で区切られた複合表記では、最終目的地（末尾側トークン）を対象にする
+    parts = [p.strip() for p in re.split(r"[>\-]+", s) if p.strip()]
+    target_token = parts[-1] if parts else s
+    compact = re.sub(r"[^A-Z0-9]", "", target_token)
+
+    if compact in BUILTIN_CHINA_PORTS:
+        return list(BUILTIN_CHINA_PORTS[compact])
+    for code, coord in BUILTIN_CHINA_PORTS.items():
+        if compact.startswith(code) or (len(code) >= 5 and code in compact):
+            return list(coord)
+    return None
+
+
 def sync_port_dictionary_to_sheet(client, existing_latest, effective_port_dict):
-    """
-    Port_Dictionary シートを自動更新する：
-    1. 寄港地名(標準)が空欄の行は、実績から再計算した最新の代表位置（Lat/Lng）で継続更新する（標準名ありの手動行は保護）
-    2. 新規の仕向地コードは、推定座標があれば [コード, "", Lat, Lng]、未推定なら [コード, "", "", ""] で追加する
-    """
     if not client or not SPREADSHEET_ID:
         return
     try:
@@ -810,7 +881,7 @@ def sync_port_dictionary_to_sheet(client, existing_latest, effective_port_dict):
 
         for row_idx, row in enumerate(all_values[1:], start=2):
             ais_name = row[col_ais].strip().upper() if len(row) > col_ais else ""
-            if not ais_name:
+            if not ais_name or ais_name in INVALID_DEST_LABELS:
                 continue
             existing_ais_names.add(ais_name)
 
@@ -819,7 +890,7 @@ def sync_port_dictionary_to_sheet(client, existing_latest, effective_port_dict):
                 continue
 
             info = effective_port_dict.get(ais_name)
-            if not info or info.get("source") != "inferred":
+            if not info or info.get("source") not in ("inferred", "builtin"):
                 continue
 
             cur_lat = row[col_lat].strip() if len(row) > col_lat else ""
@@ -839,12 +910,12 @@ def sync_port_dictionary_to_sheet(client, existing_latest, effective_port_dict):
 
         if cell_updates:
             sheet.batch_update(cell_updates)
-            print(f"[INFO] Port_Dictionary の自動推定座標を {len(cell_updates) // 2} 件更新しました。", flush=True)
+            print(f"[INFO] Port_Dictionary の座標を {len(cell_updates) // 2} 件更新しました。", flush=True)
 
         seen_dests = set()
         for ship in existing_latest.values():
             d = str(ship.get("destination", "")).strip().upper()
-            if d and d not in ("-", "NONE"):
+            if d and d not in INVALID_DEST_LABELS:
                 seen_dests.add(d)
 
         new_dests = sorted(list(seen_dests - existing_ais_names))
@@ -852,7 +923,7 @@ def sync_port_dictionary_to_sheet(client, existing_latest, effective_port_dict):
             append_data = []
             for d in new_dests:
                 info = effective_port_dict.get(d)
-                if info and info.get("source") == "inferred":
+                if info and info.get("lat") is not None:
                     append_data.append([d, "", info["lat"], info["lng"]])
                 else:
                     append_data.append([d, "", "", ""])
@@ -915,8 +986,56 @@ def is_deep_inland(lat, lng, max_inland_deg=0.22):
     return True
 
 
+def is_coord_plausible_for_dest_country(dest_code, lat, lng):
+    """
+    出港地で次港コード（例: CN NBG, CNCFD）を早期入力した停泊船によって、
+    東京湾やシンガポールが中国港として誤学習されるのを防ぐ国別バウンディング検証。
+    """
+    s = str(dest_code).strip().upper()
+    parts = [p.strip() for p in re.split(r"[>\-]+", s) if p.strip()]
+    target = re.sub(r"^[^A-Z]+", "", parts[-1] if parts else s)
+
+    country_boxes = {
+        "CN": (18.0, 41.5, 107.5, 124.5),
+        "JP": (24.0, 46.0, 122.5, 146.5),
+        "KR": (33.0, 39.0, 124.0, 130.5),
+        "TW": (21.5, 26.0, 119.5, 122.5),
+        "HK": (21.8, 22.6, 113.7, 114.6),
+        "SG": (1.0,  1.6,  103.5, 104.3),
+        "AU": (-44.5, -10.0, 112.0, 155.0),
+        "NZ": (-47.5, -34.0, 166.0, 179.5),
+    }
+    for prefix, (la1, la2, ln1, ln2) in country_boxes.items():
+        if target.startswith(prefix + " ") or (len(target) >= 5 and target[:2] == prefix and target[2:5].isalpha()):
+            if prefix == "CN" and any(fp in s for fp in ("BCN", "PCN", "EGSCN")):
+                return True
+            return (la1 <= lat <= la2) and (ln1 <= lng <= ln2)
+    return True
+
+
 def infer_port_areas_from_fleet(tracks_map, base_port_dict):
-    effective_dict = dict(base_port_dict)
+    effective_dict = {}
+    for k, v in base_port_dict.items():
+        if k in INVALID_DEST_LABELS:
+            continue
+        if v.get("source") != "manual" and v.get("lat") is not None:
+            if not is_coord_plausible_for_dest_country(k, v["lat"], v["lng"]):
+                continue
+        effective_dict[k] = dict(v)
+
+    # 内蔵の主要中国港辞書を初期登録（手動登録があれば手動を優先）
+    for cn_code, cn_coord in BUILTIN_CHINA_PORTS.items():
+        for variant in (cn_code, f"{cn_code[:2]} {cn_code[2:]}" if cn_code.startswith("CN") and len(cn_code) == 5 else cn_code):
+            existing = effective_dict.get(variant)
+            if not existing or existing.get("source") != "manual":
+                effective_dict[variant] = {
+                    "name": existing.get("name", "") if existing else "",
+                    "lat": cn_coord[0],
+                    "lng": cn_coord[1],
+                    "radius_deg": existing.get("radius_deg", PORT_AREA_RADIUS_DEG) if existing else PORT_AREA_RADIUS_DEG,
+                    "source": "builtin"
+                }
+
     dest_lats = defaultdict(list)
     dest_lngs = defaultdict(list)
 
@@ -931,20 +1050,23 @@ def infer_port_areas_from_fleet(tracks_map, base_port_dict):
             if is_deep_inland(pt[0], pt[1]):
                 continue
             d_clean = str(r_dest).strip().upper()
-            if d_clean in ("-", "NONE", ""):
+            if d_clean in INVALID_DEST_LABELS:
                 d_clean = prev_dest
 
-            if d_clean and d_clean not in ("-", "NONE", ""):
-                if r_spd is not None and r_spd <= 1.5:
-                    dest_lats[d_clean].extend([pt[0], pt[0]])
-                    dest_lngs[d_clean].extend([pt[1], pt[1]])
+            if d_clean and d_clean not in INVALID_DEST_LABELS:
+                # 出港前（直前まで別仕向地だった直後）の誤学習を防ぐため、国コード整合チェックを通す
+                if is_coord_plausible_for_dest_country(d_clean, pt[0], pt[1]):
+                    if r_spd is not None and r_spd <= 1.5:
+                        dest_lats[d_clean].extend([pt[0], pt[0]])
+                        dest_lngs[d_clean].extend([pt[1], pt[1]])
 
                 if prev_dest and d_clean != prev_dest:
-                    if prev_pt is not None:
+                    if prev_pt is not None and is_coord_plausible_for_dest_country(prev_dest, prev_pt[0], prev_pt[1]):
                         dest_lats[prev_dest].append(prev_pt[0])
                         dest_lngs[prev_dest].append(prev_pt[1])
-                    dest_lats[prev_dest].append(pt[0])
-                    dest_lngs[prev_dest].append(pt[1])
+                    if is_coord_plausible_for_dest_country(prev_dest, pt[0], pt[1]):
+                        dest_lats[prev_dest].append(pt[0])
+                        dest_lngs[prev_dest].append(pt[1])
 
             if d_clean:
                 prev_dest = d_clean
@@ -953,12 +1075,14 @@ def infer_port_areas_from_fleet(tracks_map, base_port_dict):
     inferred_count = 0
     for dest_code, lats in dest_lats.items():
         existing = effective_dict.get(dest_code)
-        if existing and existing.get("source") == "manual":
+        if existing and existing.get("source") in ("manual", "builtin"):
             continue
         if len(lats) >= 3:
             med_lat = round(statistics.median(lats), 4)
             med_lng = round(statistics.median(dest_lngs[dest_code]), 4)
             if is_deep_inland(med_lat, med_lng):
+                continue
+            if not is_coord_plausible_for_dest_country(dest_code, med_lat, med_lng):
                 continue
             radius_deg = existing.get("radius_deg", PORT_AREA_RADIUS_DEG) if existing else PORT_AREA_RADIUS_DEG
             effective_dict[dest_code] = {
@@ -969,6 +1093,18 @@ def infer_port_areas_from_fleet(tracks_map, base_port_dict):
                 "source": "inferred"
             }
             inferred_count += 1
+
+    for d_key in list(effective_dict.keys()):
+        if effective_dict[d_key].get("source") != "manual":
+            cn_c = extract_china_port_coord(d_key, effective_dict)
+            if cn_c:
+                effective_dict[d_key] = {
+                    "name": effective_dict[d_key].get("name", ""),
+                    "lat": cn_c[0],
+                    "lng": cn_c[1],
+                    "radius_deg": PORT_AREA_RADIUS_DEG,
+                    "source": "builtin"
+                }
 
     if inferred_count > 0:
         print(f"[INFO] 他船実績から {inferred_count} 件の想定寄港エリアを算出・更新しました。", flush=True)
@@ -984,9 +1120,10 @@ def robust_parse_timestamp(ts_str):
         "%Y/%m/%d %H:%M:%S", "%Y-%m-%d %H:%M:%S",
         "%Y/%m/%d %H:%M", "%Y-%m-%d %H:%M",
         "%m/%d/%Y %H:%M:%S", "%m/%d/%Y %H:%M",
-        "%d/%m/%Y %H:%M:%S"
+        "%d/%m/%Y %H:%M:%S",
+        "%Y/%m/%d", "%Y-%m-%d", "%m/%d/%Y", "%d/%m/%Y"
     ]
-    clean_ts = ts_str.split(".")[0].replace(" +0000 UTC", "").replace(" UTC", "").replace("Z", "").replace("T", " ")
+    clean_ts = ts_str.split(".")[0].replace(" +0000 UTC", "").replace(" UTC", "").replace("Z", "").replace("T", " ").strip()
     for fmt in formats:
         try:
             return datetime.strptime(clean_ts, fmt)
@@ -1144,8 +1281,8 @@ def route_crosses_land(coords, use_buffer=True, allow_johore_real=False, is_sear
     start_in_buffer     = is_point_on_land_with_buffer(p_start[0], p_start[1])
     end_in_buffer       = is_point_on_land_with_buffer(p_end[0], p_end[1])
 
-    start_exempt_rad = 0.04 if start_on_coast_mesh else 0.015
-    end_exempt_rad   = 0.04 if end_on_coast_mesh else 0.015
+    start_exempt_rad = 0.05 if (is_searoute_native or start_on_coast_mesh) else 0.015
+    end_exempt_rad   = 0.05 if (is_searoute_native or end_on_coast_mesh) else 0.015
 
     consecutive_land_deg = 0.0
 
@@ -1154,7 +1291,8 @@ def route_crosses_land(coords, use_buffer=True, allow_johore_real=False, is_sear
         b = coords[i + 1]
         dlng = wrapped_lng_diff(a[1], b[1])
         dist = math.hypot(b[0] - a[0], dlng)
-        if dist == 0: continue
+        if dist == 0:
+            continue
         
         step_size = 0.005
         steps = max(2, int(math.ceil(dist / step_size)))
@@ -1174,8 +1312,9 @@ def route_crosses_land(coords, use_buffer=True, allow_johore_real=False, is_sear
                         consecutive_land_deg = 0.0
                     elif is_searoute_native:
                         consecutive_land_deg += actual_step_deg
-                        # パナマ運河は陸地マスク上で最大約0.65度連続するため専用緩和
-                        if 8.8 <= lat <= 9.6 and -80.1 <= lng <= -79.4:
+                        if 8.5 <= lat <= 9.6 and -80.2 <= lng <= -79.4:
+                            limit_deg = 0.85
+                        elif 29.8 <= lat <= 31.4 and 32.1 <= lng <= 32.7:
                             limit_deg = 0.85
                         elif is_archipelago_or_canal_point(lat, lng):
                             limit_deg = 0.28
@@ -1200,10 +1339,6 @@ def route_crosses_land(coords, use_buffer=True, allow_johore_real=False, is_sear
 
 
 def intersects_northern_territories(coords):
-    """
-    北方四島周辺（北緯43.2〜45.6・東経144.9〜149.0）のみを精密に回避する。
-    Algorithm_Map で手動指定された回避ブロックがある場合はそれも尊重する。
-    """
     lat_min, lat_max, lng_min, lng_max = NORTHERN_TERRITORIES_BOUNDS
     for i in range(len(coords) - 1):
         a = coords[i]
@@ -1229,6 +1364,21 @@ def intersects_northern_territories(coords):
     return False
 
 
+def route_transits_suez_or_red_sea(coords):
+    """経路がスエズ運河または紅海・バブ・エル・マンデブ海峡（12~31.3N, 32.1~43.6E）を通過するか判定"""
+    if not coords:
+        return False
+    for pt in coords:
+        if 12.2 <= pt[0] <= 31.3 and 32.1 <= pt[1] <= 43.6:
+            return True
+    return False
+
+
+def is_in_red_sea_or_suez_endpoint(pt):
+    """始点または終点自体が紅海・スエズ運河内（実測点あり）かどうか"""
+    return (11.5 <= pt[0] <= 31.6 and 32.0 <= pt[1] <= 44.2)
+
+
 def get_offshore_candidates(pt):
     candidates = []
     dirs = [(-1, 0), (0, 1), (0, -1), (1, 0), (-0.707, 0.707), (-0.707, -0.707), (0.707, 0.707), (0.707, -0.707)]
@@ -1242,7 +1392,8 @@ def get_offshore_candidates(pt):
 
 def get_port_approach_point(port_pos):
     if is_deep_inland(port_pos[0], port_pos[1]):
-        return None
+        cands = get_offshore_candidates(port_pos)
+        return cands[0] if cands else None
     if not is_point_on_land(port_pos[0], port_pos[1]):
         return port_pos
     cands = get_offshore_candidates(port_pos)
@@ -1282,12 +1433,6 @@ def get_searoute_path(p1, p2):
 
 
 def bridge_searoute_endpoints(coords):
-    """
-    深い湾奥や河川港・半島の裏・小島密集地帯にある港（ブランズウィック、アントワープ、カッチ湾、仁川など）において、
-    searoute の先頭・末尾の複数区間（港〜沖合の幹線ノード間）が陸切りしている場合、
-    外洋ルート全体を捨てずに、その端の区間を最寄り海上点への脱出＋海上メッシュA*
-    （またはタイル水路探索）で湾口・河口を回り込む水路へ自動差し替えする。
-    """
     if not coords or len(coords) < 3:
         return coords
 
@@ -1295,7 +1440,7 @@ def bridge_searoute_endpoints(coords):
 
     def _build_water_bridge(p_start, p_end):
         d = geo_dist_deg(p_start, p_end)
-        if d > 4.0:
+        if d > 4.5:
             return None
         s_eff = p_start
         e_eff = p_end
@@ -1314,13 +1459,12 @@ def bridge_searoute_endpoints(coords):
                 e_eff = cands[0]
 
         bridge = get_local_strait_path(s_eff, e_eff)
-        if not bridge and geo_dist_deg(s_eff, e_eff) <= 1.8:
+        if not bridge and geo_dist_deg(s_eff, e_eff) <= 1.2:
             bridge = get_tile_water_path(s_eff, e_eff)
         if bridge and len(bridge) >= 2:
             return prefix + bridge + suffix
         return None
 
-    # 始点側（先頭最大5区間）の陸切りチェックと水路ブリッジ補完
     max_head_check = min(len(res) - 1, 5)
     bad_head_idx = -1
     for i in range(max_head_check):
@@ -1334,7 +1478,6 @@ def bridge_searoute_endpoints(coords):
         if bridge:
             res = bridge + res[target_idx + 1:]
 
-    # 終点側（末尾最大5区間）の陸切りチェックと水路ブリッジ補完
     if len(res) >= 3:
         min_tail_check = max(0, len(res) - 6)
         bad_tail_idx = -1
@@ -1506,7 +1649,7 @@ def get_sakhalin_main_route(p1, p2):
 
 def get_local_strait_path(p1, p2):
     straight_dist = geo_dist_deg(p1, p2)
-    if straight_dist > 4.0:
+    if straight_dist > 4.5:
         return None
 
     resolution = max(0.008, min(0.025, round(straight_dist / 110.0, 4)))
@@ -1709,10 +1852,6 @@ def get_crowd_sourced_path(p1, p2, strict_buffer=True, resolution=0.20):
 
 
 def reroute_via_straits(p1, p2):
-    """
-    最短ルートが北方四島回避エリアに触れた場合、津軽海峡→道東沖南回り、
-    大隅海峡→房総沖、宗谷海峡などの代替候補から最短かつ安全なルートを選ぶ。
-    """
     best_alt = None
     best_alt_dist = float('inf')
 
@@ -1748,6 +1887,52 @@ def reroute_via_straits(p1, p2):
     return best_alt
 
 
+def reroute_via_cape_of_good_hope(p1, p2):
+    """スエズ運河を通らずに喜望峰（南アフリカ沖 [-34.95, 19.00]）を経由するルートを算出する"""
+    leg1 = query_valid_searoute(p1, CAPE_GOOD_HOPE)
+    leg2 = query_valid_searoute(CAPE_GOOD_HOPE, p2)
+    if leg1 and leg2:
+        return leg1 + leg2[1:]
+    return None
+
+
+def should_divert_suez_to_cape(suez_coords, p1, p2, time_diff_hrs=None, prev_vec=None, next_vec=None):
+    """
+    紅海・スエズ運河内に実測点がない長距離区間（欧州・地中海 ⇄ アジア）で searoute がスエズ経由を返した際、
+    ① 直前・直後の進行方向（例: ジブラルタルを西へ大西洋側へ抜けている等）、および
+    ② 実際の経過時間（所要日数）と航行距離の整合性
+    から、実際は喜望峰迂回であるケースを判定して True を返す。
+    """
+    if is_in_red_sea_or_suez_endpoint(p1) or is_in_red_sea_or_suez_endpoint(p2):
+        return False
+    if not route_transits_suez_or_red_sea(suez_coords):
+        return False
+
+    # 1. 進行方向チェック：欧州・地中海側（経度30度以西）からアジア（東）へ向かう区間で、
+    #    直前の実測移動ベクトルが明確に西向き（ジブラルタル・大西洋方面 dlng < -0.5°）なら喜望峰経由確定
+    if p1[1] < 30.0 and p2[1] > 60.0 and prev_vec is not None:
+        if prev_vec[1] < -0.4:
+            return True
+    # 逆にアジアから欧州へ向かう区間で、到着直後の移動が東向き（大西洋から地中海へ東進）または大西洋岸北上なら喜望峰経由
+    if p1[1] > 60.0 and p2[1] < 30.0 and next_vec is not None:
+        if p2[0] < 37.5 and p2[1] < 0.0 and next_vec[1] > 0.4:
+            return True
+
+    # 2. 所要時間（平均船速）チェック：
+    #    スエズ経由だと平均11.8kt未満になってしまうほど日数がかかっており、
+    #    かつ喜望峰経由（+約3,500~4,000海里）で計算すると現実的な商船速度（11.5〜21.5kt）に収まる場合は喜望峰迂回と判定
+    if time_diff_hrs and time_diff_hrs > 240.0:  # 10日以上の長距離ギャップ
+        suez_nm = route_length_nm(suez_coords)
+        suez_spd = suez_nm / time_diff_hrs
+        cape_est_nm = haversine_nm(p1, CAPE_GOOD_HOPE) + haversine_nm(CAPE_GOOD_HOPE, p2)
+        # 沿岸迂回係数(~1.12)を加味した喜望峰経由の推定距離
+        cape_spd = (cape_est_nm * 1.12) / time_diff_hrs
+        if suez_spd < 11.8 and 11.0 <= cape_spd <= 22.0:
+            return True
+
+    return False
+
+
 def query_valid_searoute(p1, p2):
     res = get_searoute_path(p1, p2)
     if not res:
@@ -1763,9 +1948,7 @@ def query_valid_searoute(p1, p2):
         else:
             return None
 
-    # 湾奥・河川港・半島裏・小島密集港と沖合幹線ノード間の陸切りを水路探索で自動ブリッジ補完
     res = bridge_searoute_endpoints(res)
-        
     return res
 
 
@@ -1892,17 +2075,17 @@ def score_candidate_route(coords, p1, p2, is_main_candidate, corridor_cov, is_st
     if intersects_northern_territories(coords):
         return -999999.0
 
-    straight_dist = geo_dist_nm(p1, p2)
-    route_dist = route_length_nm(coords)
+    straight_nm = max(haversine_nm(p1, p2), 1.0)
+    route_nm = route_length_nm(coords)
 
     if is_strait_or_manual:
         max_detour = 30.0
-        max_excess = 240.0
+        max_excess_nm = 300.0
     else:
-        max_detour = 10.0 if is_main_candidate else 3.5
-        max_excess = 240.0 if is_main_candidate else 60.0
+        max_detour = 14.0 if is_main_candidate else 3.5
+        max_excess_nm = 250.0 if is_main_candidate else 60.0
 
-    if route_dist > (straight_dist * max_detour) and (route_dist - straight_dist) > max_excess:
+    if route_nm > (straight_nm * max_detour) and (route_nm - straight_nm) > max_excess_nm:
         return -999999.0
 
     score = 100.0
@@ -1911,7 +2094,7 @@ def score_candidate_route(coords, p1, p2, is_main_candidate, corridor_cov, is_st
         if route_crosses_land(coords, use_buffer=True):
             score -= 50.0
 
-    detour_ratio = route_dist / max(straight_dist, 3.0)
+    detour_ratio = route_nm / max(straight_nm, 3.0)
     if detour_ratio > 1.0:
         penalty_weight = 2.0 if (is_strait_or_manual or is_main_candidate) else 12.0
         score -= (detour_ratio - 1.0) * penalty_weight
@@ -1932,16 +2115,16 @@ def score_candidate_route(coords, p1, p2, is_main_candidate, corridor_cov, is_st
         hits = sum(1 for c in coords if (int(round(c[0]/resolution)), int(round(c[1]/resolution))) in GLOBAL_SAFE_GRIDS)
         score += (hits / float(len(coords))) * 18.0
 
-    straight_deg = geo_dist_deg(p1, p2)
+    straight_dist_deg = geo_dist_deg(p1, p2)
     if not is_strait_or_manual:
         crosses_shore_buffer = route_crosses_land([p1, p2], use_buffer=True)
         if not is_main_candidate:
-            if corridor_cov >= 0.30 and straight_deg <= 8.0 and not crosses_shore_buffer:
+            if corridor_cov >= 0.30 and straight_dist_deg <= 8.0 and not crosses_shore_buffer:
                 score += 35.0
         else:
             if crosses_shore_buffer:
                 score += 45.0
-            elif straight_deg > 6.0:
+            elif straight_dist_deg > 6.0:
                 score += 30.0
             elif corridor_cov >= 0.30:
                 score -= 15.0
@@ -1970,13 +2153,11 @@ def _compute_base_geometry(p1, p2, is_port_route=False):
     manual_algo = get_manual_override_algorithm(p1, p2)
     is_strait = is_narrow_strait_zone(p1, p2)
 
-    # A0. チャンギ半島横断（エリア内外問わず東側2段階海上ゲートを強制経由）
     if is_changi_crossing(p1, p2):
         changi_detour = get_changi_detour_path(p1, p2)
         if changi_detour and len(changi_detour) >= 2:
             return changi_detour
 
-    # A. ジョホールバル・シンガポール周辺：他船の実測値による補完を最優先
     if is_johore_singapore_zone(p1, p2):
         johore_path = get_johore_crowd_path(p1, p2)
         if johore_path and len(johore_path) >= 2:
@@ -1984,7 +2165,6 @@ def _compute_base_geometry(p1, p2, is_port_route=False):
         if not route_crosses_land([p1, p2], use_buffer=False, allow_johore_real=True):
             return [p1, p2]
 
-    # B. 樺太（サハリン）発着：宗谷海峡経由で主要航路と接続
     if is_sakhalin_point(p1) or is_sakhalin_point(p2):
         sak_route = get_sakhalin_main_route(p1, p2)
         if sak_route and len(sak_route) >= 2:
@@ -1997,7 +2177,7 @@ def _compute_base_geometry(p1, p2, is_port_route=False):
         if sr_res and not intersects_northern_territories(sr_res):
             sr_pulled = string_pull_path(subdivide_long_segments(sr_res, 0.25), max_lookahead=30, use_buffer=False)
             return remove_d_spikes(sr_pulled, protect_turns=False, use_buffer=False)
-        if manual_algo == "主要航路ベース" or is_strait:
+        if straight_dist <= 4.5:
             local_res = get_local_strait_path(p1, p2)
             if local_res and not route_crosses_land(local_res, use_buffer=False):
                 return local_res
@@ -2011,14 +2191,14 @@ def _compute_base_geometry(p1, p2, is_port_route=False):
     direct_crosses_raw = route_crosses_land([p1, p2], use_buffer=False)
     direct_northern    = intersects_northern_territories([p1, p2])
 
-    # C. 東京湾・瀬戸内海・マラッカ海峡などの手動固定＆狭水道エリア：主要航路を最優先
     if manual_algo == "主要航路ベース" or is_strait:
         if straight_dist < 0.20 and not direct_crosses_raw and not direct_northern:
             return [p1, p2]
         sr_res = query_valid_searoute(p1, p2)
         if sr_res:
             sr_pulled = string_pull_path(subdivide_long_segments(sr_res, 0.20), max_lookahead=25, use_buffer=False)
-            return remove_d_spikes(sr_pulled, protect_turns=False, use_buffer=False)
+            if not route_crosses_land(sr_pulled, use_buffer=False, is_searoute_native=True):
+                return remove_d_spikes(sr_pulled, protect_turns=False, use_buffer=False)
         local_strait = get_local_strait_path(p1, p2)
         if local_strait and score_candidate_route(local_strait, p1, p2, False, 0.5, is_strait_or_manual=True) > -500000:
             return local_strait
@@ -2028,7 +2208,7 @@ def _compute_base_geometry(p1, p2, is_port_route=False):
             cs_fb = get_crowd_sourced_path(p1, p2, strict_buffer=False)
             if cs_fb and score_candidate_route(cs_fb, p1, p2, False, 0.5, is_strait_or_manual=True) > -500000:
                 return cs_fb
-        if straight_dist <= 1.8 and not direct_northern:
+        if straight_dist <= 1.2 and not direct_northern:
             tile_path = get_tile_water_path(p1, p2)
             if tile_path:
                 return tile_path
@@ -2044,14 +2224,12 @@ def _compute_base_geometry(p1, p2, is_port_route=False):
                 if score_candidate_route(cs_res, p1, p2, False, 0.8) > -500000:
                     return cs_res
 
-    # 障害物・海岸線バリアに触れない外洋近〜中距離（約220km以内）は円滑直線を即決
     if straight_dist < 2.0 and not direct_crosses_buf and not direct_northern:
         return [p1, p2]
 
     corridor_cov = compute_corridor_coverage(p1, p2)
     candidates = []
 
-    # 候補A：他船実測点ベース（13km離岸バリア遵守）
     if straight_dist <= 12.0:
         cs_cand = get_crowd_sourced_path(p1, p2, strict_buffer=True)
         if cs_cand:
@@ -2060,25 +2238,27 @@ def _compute_base_geometry(p1, p2, is_port_route=False):
             if sc_a > -500000:
                 candidates.append((sc_a, cs_cand))
 
-    # 候補B：主要航路（searoute） — 湾奥水路ブリッジ補完＆V字フック引き締め対応
-    sr_cand = query_valid_searoute(p1, p2)
-    if sr_cand:
-        sr_cand = subdivide_long_segments(sr_cand, max_step_deg=0.25)
+    sr_cand_raw = query_valid_searoute(p1, p2)
+    if sr_cand_raw:
+        sr_cand = subdivide_long_segments(sr_cand_raw, max_step_deg=0.25)
         sr_cand = string_pull_path(sr_cand, max_lookahead=50, use_buffer=False)
         sr_cand = remove_d_spikes(sr_cand, protect_turns=False, use_buffer=False)
         sc_b = score_candidate_route(sr_cand, p1, p2, True, corridor_cov, is_strait_or_manual=False)
         if sc_b > -500000:
             candidates.append((sc_b, sr_cand))
+        else:
+            sc_raw = score_candidate_route(sr_cand_raw, p1, p2, True, corridor_cov, is_strait_or_manual=True)
+            if sc_raw > -500000:
+                candidates.append((sc_raw, sr_cand_raw))
 
     if candidates:
         candidates.sort(key=lambda x: x[0], reverse=True)
         return candidates[0][1]
 
-    # D. 断続化防止フォールバック
     if not direct_crosses_raw and not direct_northern and straight_dist < 1.2:
         return [p1, p2]
 
-    if straight_dist <= 4.0 and not direct_northern:
+    if straight_dist <= 4.5 and not direct_northern:
         local_fb = get_local_strait_path(p1, p2)
         if local_fb and score_candidate_route(local_fb, p1, p2, False, corridor_cov, is_strait_or_manual=True) > -500000:
             return local_fb
@@ -2090,8 +2270,7 @@ def _compute_base_geometry(p1, p2, is_port_route=False):
         if score_candidate_route(cs_relaxed, p1, p2, False, corridor_cov, is_strait_or_manual=True) > -500000:
             return cs_relaxed
 
-    # E. 最終フォールバック：地図タイル画像認識 × AIS実測値（河川・河口港・ボルネオ等の小島・湾内）
-    if straight_dist <= 1.8 and not direct_northern:
+    if straight_dist <= 1.2 and not direct_northern:
         tile_path = get_tile_water_path(p1, p2)
         if tile_path and len(tile_path) >= 2:
             return tile_path
@@ -2100,7 +2279,6 @@ def _compute_base_geometry(p1, p2, is_port_route=False):
 
 
 def diagnose_route_failure(p1, p2):
-    """ルート計算が None になった際の原因コードを特定する"""
     if is_deep_inland(p1[0], p1[1]) or is_deep_inland(p2[0], p2[1]):
         return "E_DEEP_INLAND", "始点または終点が内陸判定"
     sr_raw = get_searoute_path(p1, p2)
@@ -2108,16 +2286,17 @@ def diagnose_route_failure(p1, p2):
         return "E_SEAROUTE_EMPTY", "searouteが経路を返さず"
     if intersects_northern_territories(sr_raw):
         return "E_NORTHERN_AVOID", "北方領土回避エリアに接触（迂回も失敗）"
-    if route_crosses_land(sr_raw, use_buffer=False, is_searoute_native=True):
+    sr_bridged = bridge_searoute_endpoints(sr_raw)
+    if route_crosses_land(sr_bridged, use_buffer=False, is_searoute_native=True):
         return "E_LAND_CROSS", "searoute経路が陸切り判定で失格"
-    straight_nm = geo_dist_nm(p1, p2)
-    route_nm = route_length_nm(sr_raw)
-    if straight_nm > 0 and (route_nm / straight_nm) > 10.0:
+    straight_nm = max(haversine_nm(p1, p2), 1.0)
+    route_nm = route_length_nm(sr_bridged)
+    if (route_nm / straight_nm) > 14.0 and (route_nm - straight_nm) > 250.0:
         return "E_DETOUR_LIMIT", f"迂回倍率超過 ({route_nm / straight_nm:.1f}倍)"
     return "E_NO_VALID_ROUTE", "全候補ルートがスコア条件未満"
 
 
-def interpolate_sea_route_linear(p1, p2, time_diff_hrs=None, is_port_route=False, prev_speed=0.0, mmsi="UNKNOWN"):
+def interpolate_sea_route_linear(p1, p2, time_diff_hrs=None, is_port_route=False, prev_speed=0.0, mmsi="UNKNOWN", prev_vec=None, next_vec=None):
     global _ROUTE_CACHE_DIRTY
     cache_key = f"{round(p1[0], 3)},{round(p1[1], 3)}->{round(p2[0], 3)},{round(p2[1], 3)}|{'P' if is_port_route else 'S'}"
     
@@ -2128,12 +2307,24 @@ def interpolate_sea_route_linear(p1, p2, time_diff_hrs=None, is_port_route=False
         _PERSISTENT_ROUTE_CACHE[cache_key] = base_res
         _ROUTE_CACHE_DIRTY = True
 
+    # スエズ運河誤通過チェック：進行方向（ジブラルタル西進等）または所要日数が喜望峰迂回と一致する場合は喜望峰経由に差し替える
+    if base_res and not is_port_route and should_divert_suez_to_cape(base_res, p1, p2, time_diff_hrs=time_diff_hrs, prev_vec=prev_vec, next_vec=next_vec):
+        cape_key = f"{round(p1[0], 3)},{round(p1[1], 3)}->{round(p2[0], 3)},{round(p2[1], 3)}|CAPE"
+        if cape_key in _PERSISTENT_ROUTE_CACHE:
+            cape_res = _PERSISTENT_ROUTE_CACHE[cape_key]
+        else:
+            cape_res = reroute_via_cape_of_good_hope(p1, p2)
+            _PERSISTENT_ROUTE_CACHE[cape_key] = cape_res
+            _ROUTE_CACHE_DIRTY = True
+        if cape_res and len(cape_res) >= 2:
+            print(f"[INFO] 喜望峰迂回ルートを適用: MMSI={mmsi} | ({p1[0]:.2f},{p1[1]:.2f})->({p2[0]:.2f},{p2[1]:.2f}) ({round((time_diff_hrs or 0)/24.0, 1)}日)", flush=True)
+            base_res = cape_res
+
     if not base_res or len(base_res) < 2:
         if not is_port_route and not is_johore_singapore_zone(p1, p2) and not is_changi_crossing(p1, p2):
-            d_deg = geo_dist_deg(p1, p2)
-            d_nm = geo_dist_nm(p1, p2)
-            if d_deg <= 0.14 and not intersects_northern_territories([p1, p2]):
-                if not time_diff_hrs or time_diff_hrs <= 0 or (d_nm / time_diff_hrs) <= 20.0:
+            d_nm = haversine_nm(p1, p2)
+            if d_nm <= 8.5 and not intersects_northern_territories([p1, p2]):
+                if not time_diff_hrs or time_diff_hrs <= 0 or (d_nm / time_diff_hrs) <= 22.0:
                     return [list(p1), list(p2)]
         if not is_port_route:
             err_code, err_detail = diagnose_route_failure(p1, p2)
@@ -2148,56 +2339,92 @@ def interpolate_sea_route_linear(p1, p2, time_diff_hrs=None, is_port_route=False
         if speed_knots > MAX_GENERAL_SPEED_KNOTS:
             record_route_error(
                 "E_SPEED_EXCEEDED", mmsi, p1, p2,
-                f"算出速度={speed_knots:.1f}kt (上限{MAX_GENERAL_SPEED_KNOTS}kt, 距離={route_nm:.1f}NM, 経過={time_diff_hrs:.1f}h)"
+                f"算出速度={speed_knots:.1f}kt (上限{MAX_GENERAL_SPEED_KNOTS}kt, 距離={route_nm:.1f}nm, 経過={time_diff_hrs:.1f}h)"
             )
             return None
 
     return res
 
 
-def try_infer_segment_via_port(prev_p, curr_p, prev_dest, curr_dest, time_diff_hrs, effective_port_dict):
+def try_infer_segment_via_port(prev_p, curr_p, prev_dest, curr_dest, curr_raw_dest, time_diff_hrs, effective_port_dict):
+    """
+    ① 仕向地が A -> B に切り替わった場合に加え、
+    ② 中国港（地上AIS空白地帯）を仕向地に宣言したまま長時間（48時間以上）経過し、
+       再捕捉時に Destination が空欄のまま別海域・帰路で受信された場合（例: 351089000 曹妃甸、352898766 蛇口）も、
+       経過時間と「出港地→中国港→再捕捉点」の距離・船速が整合すれば寄港ルートを補完する。
+    """
     p_dest = str(prev_dest).strip().upper()
     c_dest = str(curr_dest).strip().upper()
-    
-    if not p_dest or p_dest in ("-", "", "NONE"):
+    c_raw  = str(curr_raw_dest).strip().upper()
+
+    if not p_dest or p_dest in INVALID_DEST_LABELS:
         return None
-    if not c_dest or c_dest in ("-", "", "NONE"):
-        return None
+
+    cn_coord = extract_china_port_coord(p_dest, effective_port_dict)
+    is_china_gap_call = False
+
     if p_dest == c_dest:
-        return None
-        
-    port_info = effective_port_dict.get(p_dest)
-    if not port_info or port_info.get("lat") is None or port_info.get("lng") is None:
-        return None
-        
-    raw_port_pos = [port_info["lat"], port_info["lng"]]
-    port_radius_deg = port_info.get("radius_deg", PORT_AREA_RADIUS_DEG)
-    
+        # 再捕捉時の生Destinationが空欄かつ中国港向け宣言後に十分な往復・寄港時間（48h以上）がある場合のみ判定
+        if cn_coord and (not c_raw or c_raw in INVALID_DEST_LABELS) and time_diff_hrs and time_diff_hrs >= 48.0:
+            is_china_gap_call = True
+        else:
+            return None
+    else:
+        if not c_dest or c_dest in INVALID_DEST_LABELS:
+            if cn_coord and time_diff_hrs and time_diff_hrs >= 48.0:
+                is_china_gap_call = True
+            else:
+                return None
+
+    if cn_coord:
+        raw_port_pos = cn_coord
+        port_radius_deg = PORT_AREA_RADIUS_DEG
+    else:
+        port_info = effective_port_dict.get(p_dest)
+        if not port_info or port_info.get("lat") is None or port_info.get("lng") is None:
+            return None
+        raw_port_pos = [port_info["lat"], port_info["lng"]]
+        port_radius_deg = port_info.get("radius_deg", PORT_AREA_RADIUS_DEG)
+
     if geo_dist_deg(prev_p, raw_port_pos) <= port_radius_deg or \
        geo_dist_deg(curr_p, raw_port_pos) <= port_radius_deg:
         return None
-        
+
     port_approach = get_port_approach_point(raw_port_pos)
     if not port_approach:
         return None
-    
+
     dist_deg = geo_dist_deg(prev_p, port_approach) + geo_dist_deg(port_approach, curr_p)
-    if dist_deg > 25.0:
+    max_deg_limit = 95.0 if cn_coord else 25.0
+    if dist_deg > max_deg_limit:
         return None
-        
-    dist_nm = geo_dist_nm(prev_p, port_approach) + geo_dist_nm(port_approach, curr_p)
+
+    leg1_nm = haversine_nm(prev_p, port_approach)
+    leg2_nm = haversine_nm(port_approach, curr_p)
+    direct_nm = haversine_nm(prev_p, curr_p)
+    total_nm_est = (leg1_nm + leg2_nm) * 1.12
+
     if time_diff_hrs and time_diff_hrs > 0:
-        req_speed = dist_nm / time_diff_hrs
-        if req_speed > 24.0:
+        req_speed = total_nm_est / time_diff_hrs
+        if req_speed > 23.5:
             return None
-            
+        # 空欄再捕捉での中国寄港推測では、単なる途中通過と誤認しないよう最低航海時間を検証
+        if is_china_gap_call:
+            # 荷役時間（最低12時間）を除いても21kt以下で到達可能、かつ直線移動では遅すぎる（または折り返している）ことを確認
+            steaming_hrs = max(time_diff_hrs - 12.0, 1.0)
+            if (total_nm_est / steaming_hrs) > 21.0:
+                return None
+            # まだ中国港へ向かっている途中の点（prev->currが単調接近中で経過時間も片道未満）なら経由挿入しない
+            if leg2_nm < leg1_nm and (direct_nm / time_diff_hrs) >= 8.5 and time_diff_hrs < (leg1_nm / 9.0):
+                return None
+
     c1_list = interpolate_sea_route_linear(prev_p, port_approach, is_port_route=True)
     if not c1_list:
         return None
     c2_list = interpolate_sea_route_linear(port_approach, curr_p, is_port_route=True)
     if not c2_list:
         return None
-        
+
     return c1_list + c2_list[1:]
 
 
@@ -2264,7 +2491,7 @@ def update_history_and_generate_tracks(live_ships, master_map, existing_latest, 
                     header = next(reader, None)
                     if not header:
                         continue
-                    c_ts, c_mmsi, c_lat, c_lng, c_spd = 0, 1, 2, 3, 4
+                    c_ts, c_mmsi, c_lat, c_lng, c_spd, c_dest = 0, 1, 2, 3, 4, -1
                     for i, col_name in enumerate(header):
                         c_name = col_name.strip().lower()
                         if "lat" in c_name or "緯度" in c_name:
@@ -2277,6 +2504,8 @@ def update_history_and_generate_tracks(live_ships, master_map, existing_latest, 
                             c_ts = i
                         elif "speed" in c_name or "sog" in c_name or "速力" in c_name:
                             c_spd = i
+                        elif "dest" in c_name or "仕向" in c_name or "行先" in c_name:
+                            c_dest = i
 
                     for idx, row in enumerate(reader):
                         if len(row) < 4:
@@ -2298,10 +2527,14 @@ def update_history_and_generate_tracks(live_ships, master_map, existing_latest, 
                                     r_spd = float(row[c_spd])
                             except Exception:
                                 pass
-                            if len(row) > 6:
-                                r_dest = str(row[6]).strip().upper()
+                            # 旧13列フォーマットの row[6]（船籍・支配区分）を仕向地として誤読しない
+                            if c_dest >= 0 and len(row) > c_dest:
+                                r_dest = str(row[c_dest]).strip().upper()
                         else:
                             continue
+
+                        if r_dest in INVALID_DEST_LABELS:
+                            r_dest = ""
 
                         mmsi_str = str(r_mmsi).strip().split(".")[0]
                         if mmsi_str not in master_map:
@@ -2360,6 +2593,7 @@ def update_history_and_generate_tracks(live_ships, master_map, existing_latest, 
     calculated_headings = {}
     grid_all_map = defaultdict(set)
     GRID_SIZE = 0.08
+    inferred_china_calls = 0
 
     print(f"[INFO] 軌跡計算開始: 対象 {len(tracks_map)} 隻...", flush=True)
 
@@ -2368,31 +2602,34 @@ def update_history_and_generate_tracks(live_ships, master_map, existing_latest, 
             continue
         data_list.sort(key=lambda x: (x[0], x[2]))
         
+        # [ts, pt, spd, eff_dest, raw_dest]
         cleaned_list = []
         for item in data_list:
             ts, pt, idx, r_dest, r_spd = item
             if is_deep_inland(pt[0], pt[1]):
                 continue
+            clean_raw_d = r_dest if (r_dest and r_dest not in INVALID_DEST_LABELS) else ""
             if not cleaned_list:
-                cleaned_list.append([ts, pt, r_spd, r_dest])
+                cleaned_list.append([ts, pt, r_spd, clean_raw_d, clean_raw_d])
                 continue
             
-            last_ts, last_pt, last_s, last_d = cleaned_list[-1]
+            last_ts, last_pt, last_s, last_d, _ = cleaned_list[-1]
             
             if pt == last_pt:
-                if r_dest and r_dest not in ("-", "NONE"):
-                    cleaned_list[-1][3] = r_dest
+                if clean_raw_d:
+                    cleaned_list[-1][3] = clean_raw_d
+                    cleaned_list[-1][4] = clean_raw_d
                 continue
                 
             time_diff_hrs = (ts - last_ts).total_seconds() / 3600.0
             if time_diff_hrs > 0:
-                dist_nm = geo_dist_nm(last_pt, pt)
+                dist_nm = haversine_nm(last_pt, pt)
                 speed = dist_nm / time_diff_hrs
                 if dist_nm > 3.0 and speed > 50.0:
                     continue
             
-            eff_dest = r_dest if (r_dest and r_dest not in ("-", "NONE")) else last_d
-            cleaned_list.append([ts, pt, r_spd, eff_dest])
+            eff_dest = clean_raw_d if clean_raw_d else last_d
+            cleaned_list.append([ts, pt, r_spd, eff_dest, clean_raw_d])
                 
         latest_coord = None
         if mmsi in existing_latest and existing_latest[mmsi].get("lat") is not None and existing_latest[mmsi].get("lng") is not None:
@@ -2401,6 +2638,8 @@ def update_history_and_generate_tracks(live_ships, master_map, existing_latest, 
             if not is_deep_inland(curr_lat, curr_lng):
                 curr_spd = existing_latest[mmsi].get("speed", 0.0)
                 curr_dest = str(existing_latest[mmsi].get("destination", "")).strip().upper()
+                if curr_dest in INVALID_DEST_LABELS:
+                    curr_dest = ""
                 latest_coord = [round(curr_lat, 4), round(curr_lng, 4)]
                 latest_ts_str = existing_latest[mmsi].get("timestamp", "")
                 latest_ts = robust_parse_timestamp(latest_ts_str)
@@ -2408,21 +2647,22 @@ def update_history_and_generate_tracks(live_ships, master_map, existing_latest, 
                     latest_ts = datetime.now(timezone.utc).replace(tzinfo=None)
 
                 if not cleaned_list:
-                    cleaned_list.append([latest_ts, latest_coord, curr_spd, curr_dest])
+                    cleaned_list.append([latest_ts, latest_coord, curr_spd, curr_dest, curr_dest])
                 elif cleaned_list[-1][1] != latest_coord:
-                    last_ts, last_pt, last_s, last_d = cleaned_list[-1]
+                    last_ts, last_pt, last_s, last_d, _ = cleaned_list[-1]
                     time_diff_hrs = (latest_ts - last_ts).total_seconds() / 3600.0
                     if time_diff_hrs > 0:
-                        dist_nm = geo_dist_nm(last_pt, latest_coord)
+                        dist_nm = haversine_nm(last_pt, latest_coord)
                         if not (dist_nm > 3.0 and (dist_nm / time_diff_hrs) > 50.0):
-                            eff_dest = curr_dest if (curr_dest and curr_dest not in ("-", "NONE")) else last_d
-                            cleaned_list.append([latest_ts, latest_coord, curr_spd, eff_dest])
+                            eff_dest = curr_dest if curr_dest else last_d
+                            cleaned_list.append([latest_ts, latest_coord, curr_spd, eff_dest, curr_dest])
                 else:
-                    if curr_dest and curr_dest not in ("-", "NONE"):
+                    if curr_dest:
                         cleaned_list[-1][3] = curr_dest
+                        cleaned_list[-1][4] = curr_dest
 
         if cleaned_list and mmsi not in existing_latest:
-            last_t, last_p, last_s, last_d = cleaned_list[-1]
+            last_t, last_p, last_s, last_d, _ = cleaned_list[-1]
             m_info = master_map.get(mmsi, {})
             existing_latest[mmsi] = {
                 "mmsi": mmsi,
@@ -2446,7 +2686,7 @@ def update_history_and_generate_tracks(live_ships, master_map, existing_latest, 
             latest_coord = last_p
             
         raw_points = []
-        for ts, pt, spd, dest in cleaned_list:
+        for ts, pt, spd, dest, _ in cleaned_list:
             if ts != datetime.min:
                 raw_points.append({"lat": pt[0], "lng": pt[1], "ts": ts.strftime("%m/%d %H:%M"), "mmsi": mmsi})
 
@@ -2463,18 +2703,40 @@ def update_history_and_generate_tracks(live_ships, master_map, existing_latest, 
         curr_searoute = False
 
         for i in range(1, len(cleaned_list)):
-            prev_t, prev_p, prev_s, prev_d = cleaned_list[i-1]
-            curr_t, curr_p, curr_s, curr_d = cleaned_list[i]
+            prev_t, prev_p, prev_s, prev_d, _ = cleaned_list[i-1]
+            curr_t, curr_p, curr_s, curr_d, curr_raw_d = cleaned_list[i]
             time_diff_hrs = (curr_t - prev_t).total_seconds() / 3600.0 if prev_t != datetime.min else 0
+
+            # 前後の実測移動ベクトル（スエズvs喜望峰の進行方向判定用）
+            prev_vec = None
+            if i >= 2:
+                p_before = cleaned_list[i-2][1]
+                prev_vec = (prev_p[0] - p_before[0], wrapped_lng_diff(p_before[1], prev_p[1]))
+            next_vec = None
+            if i + 1 < len(cleaned_list):
+                p_after = cleaned_list[i+1][1]
+                next_vec = (p_after[0] - curr_p[0], wrapped_lng_diff(curr_p[1], p_after[1]))
             
-            port_interpolated = try_infer_segment_via_port(prev_p, curr_p, prev_d, curr_d, time_diff_hrs, effective_port_dict)
+            port_interpolated = try_infer_segment_via_port(
+                prev_p, curr_p, prev_d, curr_d, curr_raw_d, time_diff_hrs, effective_port_dict
+            )
             if port_interpolated:
                 interpolated = port_interpolated
                 curr_protect = True
                 curr_searoute = True
+                if extract_china_port_coord(prev_d, effective_port_dict):
+                    inferred_china_calls += 1
+                    # 一度中国港寄港を補完したら、以降の空欄点に同じ中国港コードを二重適用しないようクリア
+                    if not curr_raw_d and cleaned_list[i][3] == prev_d:
+                        for k_idx in range(i, len(cleaned_list)):
+                            if not cleaned_list[k_idx][4] and cleaned_list[k_idx][3] == prev_d:
+                                cleaned_list[k_idx][3] = ""
+                            else:
+                                break
             else:
                 interpolated = interpolate_sea_route_linear(
-                    prev_p, curr_p, time_diff_hrs=time_diff_hrs, prev_speed=prev_s, mmsi=mmsi
+                    prev_p, curr_p, time_diff_hrs=time_diff_hrs, prev_speed=prev_s,
+                    mmsi=mmsi, prev_vec=prev_vec, next_vec=next_vec
                 )
                 if is_johore_singapore_zone(prev_p, curr_p) or is_changi_crossing(prev_p, curr_p):
                     curr_protect = True
@@ -2598,7 +2860,7 @@ def update_history_and_generate_tracks(live_ships, master_map, existing_latest, 
         json.dump(routes_output, f, ensure_ascii=False)
 
     save_persistent_route_cache()
-    print(f"[INFO] 軌跡計算完了: {len(routes_output)} 隻 (所要時間: {round(time.time() - t_start, 1)}秒)", flush=True)
+    print(f"[INFO] 軌跡計算完了: {len(routes_output)} 隻 / 中国港推定補完: {inferred_china_calls} 区間 (所要時間: {round(time.time() - t_start, 1)}秒)", flush=True)
     if ROUTE_ERROR_COUNTS:
         summary = ", ".join(f"{k}: {v}件" for k, v in sorted(ROUTE_ERROR_COUNTS.items(), key=lambda x: -x[1]))
         print(f"[WARN] ルートエラー集計: {summary}", flush=True)
