@@ -543,3 +543,92 @@ def build_route_from_gemini_guidance(
                 return None
         return candidate
     return None
+
+
+# ==============================================================================
+# ② 運河・狭水路ショートカット（E_SPEED_EXCEEDED 誤判定対策）
+# ==============================================================================
+KNOWN_CANALS = [
+    {
+        "name": "KIEL_CANAL",
+        "west": [53.8880, 9.1360],   # Brunsbuettel (Elbe)
+        "east": [54.3660, 10.1450],  # Kiel-Holtenau (Baltic)
+        "waypoints": [
+            [53.8880, 9.1360],
+            [54.0200, 9.3100],
+            [54.1850, 9.5400],
+            [54.3100, 9.6900],
+            [54.3660, 10.1450],
+        ],
+        "radius_nm": 45.0,
+    },
+    {
+        "name": "CD_CANAL",
+        "west": [39.5050, -75.9200], # Chesapeake Bay side
+        "east": [39.5500, -75.5450], # Delaware River side
+        "waypoints": [
+            [39.5050, -75.9200],
+            [39.5280, -75.8150],
+            [39.5480, -75.6700],
+            [39.5500, -75.5450],
+        ],
+        "radius_nm": 35.0,
+    },
+]
+
+def try_known_canal_shortcut(p1, p2, subdivide_fn=None):
+    """
+    キール運河・C&D運河など searoute が大回りしてしまう既知運河の通過経路を生成する。
+    該当しない場合は None を返す。
+    """
+    for canal in KNOWN_CANALS:
+        r = canal["radius_nm"]
+        w_pt = canal["west"]
+        e_pt = canal["east"]
+        wps = canal["waypoints"]
+        d1_w = haversine_nm(p1, w_pt)
+        d2_e = haversine_nm(p2, e_pt)
+        d1_e = haversine_nm(p1, e_pt)
+        d2_w = haversine_nm(p2, w_pt)
+        we_ok = (d1_w <= r and d2_e <= r)
+        ew_ok = (d1_e <= r and d2_w <= r)
+        if not (we_ok or ew_ok):
+            continue
+        # 両方向が半径内の場合は進行方向（距離合計が短い側）を選択し、逆走ジグザグを防止
+        if we_ok and (not ew_ok or (d1_w + d2_e) <= (d1_e + d2_w)):
+            ordered = [list(pt) for pt in wps]
+        else:
+            ordered = [list(pt) for pt in reversed(wps)]
+        # 始点・終点に近すぎる中継点を間引いて折り返しを防止
+        mid = [pt for pt in ordered if haversine_nm(p1, pt) > 1.5 and haversine_nm(pt, p2) > 1.5]
+        path = [list(p1)] + mid + [list(p2)]
+        return subdivide_fn(path, 0.25) if subdivide_fn else path
+    return None
+
+# ==============================================================================
+# ① 長距離ルートエラー（E_LAND_CROSS / E_NO_VALID_ROUTE）時の Gemini フォールバック
+# ==============================================================================
+def query_gemini_route_error_fallback(
+    mmsi, ship_info, t1, p1, t2, p2, error_code,
+    prev_dest="", curr_dest="", min_distance_nm=500.0
+):
+    """
+    通常ルート計算が E_LAND_CROSS / E_NO_VALID_ROUTE で失敗した長距離区間に対し、
+    Gemini Search Grounding で中継港・通過海峡を取得して補完する。
+    """
+    if error_code not in ("E_LAND_CROSS", "E_NO_VALID_ROUTE"):
+        return None
+    if haversine_nm(p1, p2) < min_distance_nm:
+        return None
+    zones = [f"ERR_{error_code}"]
+    return query_gemini_sparse_waypoints(
+        mmsi=mmsi,
+        ship_info=ship_info,
+        t1=t1,
+        p1=p1,
+        t2=t2,
+        p2=p2,
+        prev_dest=prev_dest,
+        curr_dest=curr_dest,
+        sparse_zones=zones,
+    )
