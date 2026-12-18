@@ -145,7 +145,7 @@ def save_gemini_caches():
         try:
             os.makedirs(os.path.dirname(GEMINI_UNSEEN_CACHE_FILE), exist_ok=True)
             with open(GEMINI_UNSEEN_CACHE_FILE, "w", encoding="utf-8") as f:
-                json.dump(_UNSEEN_CACHE, f, ensure_ascii=False, indent=2)
+                json.dump(_GEMINI_UNSEEN_CACHE, f, ensure_ascii=False, indent=2)
             _UNSEEN_CACHE_DIRTY = False
         except Exception as e:
             print(f"[WARN] Gemini未測定船キャッシュ保存失敗: {e}", flush=True)
@@ -338,7 +338,7 @@ def search_unseen_vessels_fixed(
     cooldown_delta = timedelta(days=max(1, cooldown_days))
     eligible = []
     for mmsi in unseen_mmsis:
-        rec = _UNSEEN_CACHE.get(mmsi)
+        rec = _GEMINI_UNSEEN_CACHE.get(mmsi)
         last_q_str = (rec or {}).get("queried_at")
         if last_q_str:
             try:
