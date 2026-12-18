@@ -1,0 +1,325 @@
+{
+  "352003048|2026-11-16|-31.86,115.51->2026-12-15|33.84,136.72": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Philippine Sea / East of Okinawa",
+        "lat": 25.7348,
+        "lng": 127.9386,
+        "timestamp": "2026-12-01 06:21"
+      }
+    ],
+    "features": [
+      "direct_transoceanic",
+      "western_australia_to_japan",
+      "philippine_sea_transit"
+    ],
+    "route_summary": "Following departure from Western Australia (Fremantle / Kwinana area) in mid-November 2026 bound for Kagoshima, Japan, AQUAPRIDE proceeded north across the eastern Indian Ocean and western Pacific/Philippine Sea, recorded southeast of Okina",
+    "queried_at": "2026-12-18 21:32:01"
+  },
+  "352003983|2026-12-06|32.8,-79.93->2026-12-14|39.35,-27.85": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Charleston Departure",
+        "lat": 32.7951,
+        "lng": -79.9266,
+        "timestamp": "2026-12-07 23:04"
+      },
+      {
+        "name": "North Atlantic Ocean (Mid-Atlantic)",
+        "lat": 34.96,
+        "lng": -59.0333,
+        "timestamp": "2026-12-10 14:28"
+      }
+    ],
+    "features": [
+      "transatlantic_crossing",
+      "direct_passage",
+      "charleston_to_southampton"
+    ],
+    "route_summary": "Following departure from Charleston, SC on December 7, 2026, the vessel completed a direct transatlantic crossing towards the English Channel and Southampton, passing through the mid-North Atlantic and by the Azores without intermediate por",
+    "queried_at": "2026-12-18 21:32:10"
+  },
+  "431640000|2026-11-05|25.21,121.17->2026-11-14|1.27,104.07": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Port of Laem Chabang (Arrival)",
+        "lat": 13.0815,
+        "lng": 100.8741,
+        "timestamp": "2026-11-10 10:01"
+      },
+      {
+        "name": "Port of Laem Chabang (Departure)",
+        "lat": 13.0815,
+        "lng": 100.8741,
+        "timestamp": "2026-11-11 10:17"
+      }
+    ],
+    "features": [
+      "taiwan_strait",
+      "south_china_sea",
+      "gulf_of_thailand",
+      "port_call_laem_chabang",
+      "malacca_singapore_strait"
+    ],
+    "route_summary": "Following departure from northern Taiwan (Taipei area) on 2026-11-05, MONOCEROS LEADER sailed south through the South China Sea into the Gulf of Thailand, calling at Port of Laem Chabang, Thailand from 2026-11-10 to 2026-11-11, before proce",
+    "queried_at": "2026-12-18 21:32:32"
+  },
+  "256267000|2026-11-06|35.43,139.71->2026-11-15|1.27,104.07": {
+    "corridor": "CHINA_COAST",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Ningbo Meishan Island International Container Terminal (MSIC",
+        "lat": 29.9265,
+        "lng": 121.8525,
+        "timestamp": "2026-11-08 21:19"
+      }
+    ],
+    "features": [
+      "japan_express_service",
+      "china_coast",
+      "ningbo_port_call",
+      "southbound"
+    ],
+    "route_summary": "CNC JAGUAR sailed on CNC/CMA CGM's Japan Express Service (JPX) from Yokohama, Japan, making an intermediate port call at Ningbo Meishan Island International Container Terminal (MSICT), China from 2026-11-08 21:19 UTC to 2026-11-09 before tr",
+    "queried_at": "2026-12-18 21:32:45"
+  },
+  "256267000|2026-11-22|14.54,120.89->2026-12-07|33.43,136.04": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Manila South Harbor",
+        "lat": 14.582,
+        "lng": 120.963,
+        "timestamp": "2026-11-25 07:38"
+      },
+      {
+        "name": "Kobe Port",
+        "lat": 34.685,
+        "lng": 135.228,
+        "timestamp": "2026-12-04 22:24"
+      },
+      {
+        "name": "Kobe Departure",
+        "lat": 34.675,
+        "lng": 135.25,
+        "timestamp": "2026-12-06 16:03"
+      }
+    ],
+    "features": [
+      "manila_call",
+      "philippine_sea_transit",
+      "kobe_call",
+      "japan_express_service"
+    ],
+    "route_summary": "CNC JAGUAR was berthed at Manila South Harbor through November 25, then departed Manila and transited the Philippine Sea directly to Kobe, Japan, arriving on December 4. Following cargo operations in Kobe, the vessel departed on December 6 ",
+    "queried_at": "2026-12-18 21:32:54"
+  },
+  "370678000|2026-11-06|35.32,139.72->2026-11-19|-23.78,151.51": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [],
+    "features": [
+      "direct_transpacific_voyage",
+      "japan_to_australia",
+      "nonstop_transit"
+    ],
+    "route_summary": "The vessel PACIFIC POWER departed Chiba/Tokyo Bay, Japan on 2026-11-06 and conducted a direct non-stop Western Pacific open-ocean transit to Gladstone Anchorage, Queensland, Australia, arriving around 2026-11-19 with no intermediate port ca",
+    "queried_at": "2026-12-18 21:33:02"
+  },
+  "431542000|2026-11-06|40.89,-71.34->2026-11-14|49.82,-8.48": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [],
+    "features": [
+      "transatlantic_transit",
+      "open_ocean_crossing",
+      "us_east_coast_to_northwest_europe"
+    ],
+    "route_summary": "Following departure from the US East Coast (off Davisville/Narragansett Bay), DRIVE GREEN HIGHWAY performed a non-stop open-ocean North Atlantic crossing directly towards the Western Approaches and the English Channel en route to Northern E",
+    "queried_at": "2026-12-18 21:33:11"
+  },
+  "431542000|2026-11-23|50.83,-1.32->2026-12-08|31.13,-81.54": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Southampton, United Kingdom (departure)",
+        "lat": 50.8339,
+        "lng": -1.3167,
+        "timestamp": "2026-11-23 22:03"
+      },
+      {
+        "name": "Port of Brunswick / St. Simons Sound, United States (arrival",
+        "lat": 31.1341,
+        "lng": -81.5382,
+        "timestamp": "2026-12-07 17:00"
+      }
+    ],
+    "features": [
+      "transatlantic",
+      "direct_transit",
+      "north_atlantic"
+    ],
+    "route_summary": "Following departure from Southampton, UK on 2026-11-23, DRIVE GREEN HIGHWAY completed a direct standard North Atlantic westbound crossing to Brunswick (US SSI), arriving on 2026-12-07 before departing toward Galveston (US GLS) on 2026-12-08",
+    "queried_at": "2026-12-18 21:33:16"
+  },
+  "431780000|2026-11-06|39.79,139.83->2026-11-15|1.29,104.18": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Departure Akita / Oga offing, Japan",
+        "lat": 39.7921,
+        "lng": 139.8269,
+        "timestamp": "2026-11-06 00:00"
+      },
+      {
+        "name": "Underway off Akita / Sea of Japan",
+        "lat": 39.715,
+        "lng": 139.6683,
+        "timestamp": "2026-11-06 02:45"
+      },
+      {
+        "name": "Singapore Eastern Anchorage / Approaches",
+        "lat": 1.286,
+        "lng": 104.1762,
+        "timestamp": "2026-11-15 21:22"
+      }
+    ],
+    "features": [
+      "japan_to_singapore",
+      "southbound_transit",
+      "direct_voyage"
+    ],
+    "route_summary": "DYNAGREEN departed Akita, Japan on 2026-11-06, transiting standard East Asian shipping lanes toward Singapore, arriving at Singapore anchorage on 2026-11-15 without intermediate port calls.",
+    "queried_at": "2026-12-18 21:33:24"
+  },
+  "352300000|2026-11-08|33.3,136.16->2026-11-29|-33.05,152.13": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Oita Port, Japan",
+        "lat": 33.27,
+        "lng": 131.68,
+        "timestamp": "2026-11-10 05:55"
+      },
+      {
+        "name": "Oita Port Departure, Japan",
+        "lat": 33.27,
+        "lng": 131.68,
+        "timestamp": "2026-11-14 07:27"
+      },
+      {
+        "name": "Off Newcastle Approach, Australia",
+        "lat": -33.0228,
+        "lng": 152.1482,
+        "timestamp": "2026-11-28 23:00"
+      }
+    ],
+    "features": [
+      "japan-australia",
+      "port-call-oita",
+      "direct-pacific-transit",
+      "newcastle-approach"
+    ],
+    "route_summary": "After departing Tokyo Bay/Kimitsu and navigating off central Japan on 2026-11-08, TSUKUBA MARU called at Oita, Japan from 2026-11-10 05:55 UTC to 2026-11-14 07:27 UTC. The vessel then sailed directly south across the western Pacific to Newc",
+    "queried_at": "2026-12-18 21:33:29"
+  },
+  "357694000|2026-11-16|33.28,136.12->2026-11-22|1.28,104.16": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [],
+    "features": [
+      "direct_transit",
+      "japan_to_singapore",
+      "south_china_sea_corridor",
+      "non_stop"
+    ],
+    "route_summary": "DALIAN HIGHWAY departed Nagoya, Japan on 2026-11-16 and proceeded on a direct, non-stop voyage across the East China Sea and South China Sea to Singapore, arriving in the Singapore anchorage area late on 2026-11-22 without intermediate port",
+    "queried_at": "2026-12-18 21:33:37"
+  },
+  "357694000|2026-11-23|1.28,103.95->2026-12-10|-35.01,19.55": {
+    "corridor": "CAPE",
+    "confidence": "high",
+    "waypoints": [],
+    "features": [
+      "indian_ocean_transit",
+      "cape_of_good_hope_route",
+      "singapore_to_sagunto"
+    ],
+    "route_summary": "Departed Singapore Anchorage on 2026-11-23 after a short port call and sailed nonstop across the southern Indian Ocean toward the Cape of Good Hope en route to Sagunto, Spain, rounding off Cape Agulhas / southern South Africa on 2026-12-10 ",
+    "queried_at": "2026-12-18 21:33:42"
+  },
+  "352002170|2026-11-13|36.88,-76.33->2026-11-29|54.15,6.57": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "English Channel",
+        "lat": 49.8719,
+        "lng": -2.541,
+        "timestamp": "2026-11-28 15:00"
+      }
+    ],
+    "features": [
+      "transatlantic_crossing",
+      "english_channel_transit"
+    ],
+    "route_summary": "Departed Norfolk area on 2026-11-13 across the North Atlantic Ocean directly to Europe, transiting through the English Channel on 2026-11-28 before arriving in the German Bight approaching Wilhelmshaven on 2026-11-29.",
+    "queried_at": "2026-12-18 21:33:48"
+  },
+  "352004091|2026-11-11|6.0,116.08->2026-11-28|25.44,121.28": {
+    "corridor": "STANDARD",
+    "confidence": "low",
+    "waypoints": [],
+    "features": [
+      "sabah_departure",
+      "south_china_sea_transit",
+      "taiwan_strait",
+      "destination_jp_yat"
+    ],
+    "route_summary": "Vessel departed offshore Sabah, Malaysia (5.9999°N, 116.0812°E) on 2026-11-11 bound for Yatsushiro, Japan (JP YAT), transiting northwards across the South China Sea / Taiwan Strait to waters off northern Taiwan (25.4441°N, 121.2796°E) on 20",
+    "queried_at": "2026-12-18 21:33:54"
+  },
+  "636023896|2026-11-08|43.67,-4.36->2026-12-12|-23.93,-46.34": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Santander Departure",
+        "lat": 43.46,
+        "lng": -3.8,
+        "timestamp": "2026-11-08 12:29"
+      },
+      {
+        "name": "Santos Anchorage Arrival",
+        "lat": -24.05,
+        "lng": -46.33,
+        "timestamp": "2026-11-28 04:08"
+      },
+      {
+        "name": "Santos Port Arrival",
+        "lat": -23.93,
+        "lng": -46.34,
+        "timestamp": "2026-12-11 22:12"
+      }
+    ],
+    "features": [
+      "transatlantic_voyage",
+      "spain_to_brazil",
+      "direct_ocean_transit",
+      "santos_anchorage_wait"
+    ],
+    "route_summary": "Following departure from Santander, Spain on 2026-11-08, CYTA performed a standard direct trans-Atlantic crossing south-southwest to Brazil, arriving at the Santos outer anchorage on 2026-11-28 before berthing/mooring at Santos on 2026-12-1",
+    "queried_at": "2026-12-18 21:34:00"
+  }
+}

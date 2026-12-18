@@ -1,0 +1,409 @@
+{
+  "209277000": {
+    "found": true,
+    "lat": -21.2101,
+    "lng": 149.753,
+    "location": "Hay Point Anchorage, Queensland, Australia",
+    "date": "2026-12-16",
+    "destination": "Hay Point Anch., Australia",
+    "corridor": "REGIONAL",
+    "features": [
+      "china_port_call",
+      "pacific_bulk_trade",
+      "australia_coal_terminal"
+    ],
+    "waypoints": [
+      {
+        "name": "Java Sea Transit",
+        "lat": -3.9811,
+        "lng": 115.7171,
+        "timestamp": "2026-10-27"
+      },
+      {
+        "name": "Xiamen Pt, China",
+        "lat": 24.4798,
+        "lng": 118.0894,
+        "timestamp": "2026-11-12"
+      },
+      {
+        "name": "Hay Point Anchorage, Australia",
+        "lat": -21.2101,
+        "lng": 149.753,
+        "timestamp": "2026-12-16"
+      }
+    ],
+    "route_summary": "The Kamsarmax bulk carrier operates standard trans-Pacific/Asia-Pacific bulk cargo routes, primarily shuttling between Chinese discharge ports (such as Putian and Xiamen) and Australian bulk export terminals (Hay Point coal terminal), trans",
+    "queried_at": "2026-12-18 21:30:51"
+  },
+  "215533000": {
+    "found": true,
+    "lat": 9.9198,
+    "lng": 76.0209,
+    "location": "Cochin Anchorage, Laccadive Sea / Arabian Sea, India",
+    "date": "2026-12-18",
+    "destination": "COCHIN ANCH / HIGH SEAS",
+    "corridor": "INDIA_ME",
+    "features": [
+      "india_coast",
+      "middle_east_transit",
+      "qatar_india_shuttle"
+    ],
+    "waypoints": [
+      {
+        "name": "Ras Laffan, Qatar",
+        "lat": 25.92,
+        "lng": 51.58,
+        "timestamp": "2026-06-14"
+      },
+      {
+        "name": "Dahej, India",
+        "lat": 21.7,
+        "lng": 72.53,
+        "timestamp": "2026-06-20"
+      },
+      {
+        "name": "Cochin Anchorage, India",
+        "lat": 9.92,
+        "lng": 76.02,
+        "timestamp": "2026-10-16"
+      }
+    ],
+    "route_summary": "Operated by Shipping Corporation of India / India LNG Transport Co., DISHA functions primarily as a dedicated LNG shuttle carrier between Middle Eastern loading terminals (notably Ras Laffan, Qatar) and Indian LNG regasification hubs (Dahej",
+    "queried_at": "2026-12-18 21:30:51"
+  },
+  "215718000": {
+    "found": true,
+    "lat": 22.7599,
+    "lng": 70.0765,
+    "location": "Gulf of Kutch / Kandla Anchorage, India",
+    "date": "2026-12-18",
+    "destination": "Kandla Anch, INDIA",
+    "corridor": "INDIA_ME",
+    "features": [
+      "india_coast",
+      "middle_east_transit",
+      "gulf_of_kandla_anchorage"
+    ],
+    "waypoints": [
+      {
+        "name": "Ras Laffan",
+        "lat": 25.92,
+        "lng": 51.58,
+        "timestamp": "2026-11-17"
+      },
+      {
+        "name": "Dahej",
+        "lat": 21.7,
+        "lng": 72.53,
+        "timestamp": "2026-12-02"
+      },
+      {
+        "name": "Kandla Anchorage",
+        "lat": 22.76,
+        "lng": 70.08,
+        "timestamp": "2026-12-03"
+      }
+    ],
+    "route_summary": "Operated by India LNG Transport Co / Shipping Corp of India, RAAHI runs a dedicated Middle East–India shuttle corridor transporting LNG from export terminals in Qatar (Ras Laffan) to import receiving terminals along the western coast of Ind",
+    "queried_at": "2026-12-18 21:30:51"
+  },
+  "232018783": {
+    "found": true,
+    "lat": -26.7537,
+    "lng": 41.5941,
+    "location": "South Indian Ocean off South Africa / Madagascar",
+    "date": "2026-12-13",
+    "destination": "SINGAPORE",
+    "corridor": "CAPE",
+    "features": [
+      "cape_route",
+      "south_africa_port_call",
+      "india_port_call",
+      "transoceanic_bulk"
+    ],
+    "waypoints": [
+      {
+        "name": "Cape of Good Hope transit",
+        "lat": -34.9836,
+        "lng": 19.7538,
+        "timestamp": "2026-10-26"
+      },
+      {
+        "name": "Haldia, India",
+        "lat": 22.02,
+        "lng": 88.06,
+        "timestamp": "2026-11-18"
+      },
+      {
+        "name": "Richards Bay, South Africa",
+        "lat": -28.8122,
+        "lng": 32.4341,
+        "timestamp": "2026-12-11"
+      },
+      {
+        "name": "South Indian Ocean underway to Singapore",
+        "lat": -26.7537,
+        "lng": 41.5941,
+        "timestamp": "2026-12-13"
+      }
+    ],
+    "route_summary": "LAURENCE FRANCOISE operates on long-haul bulk carrier trade lanes between the Indian Ocean basin and the Atlantic/Southern Africa. Recent operations show transits around the Cape of Good Hope, a discharge call at Haldia (India) in mid-Novem",
+    "queried_at": "2026-12-18 21:30:51"
+  },
+  "232047535": {
+    "found": false,
+    "lat": null,
+    "lng": null,
+    "location": "North Pacific Ocean",
+    "date": "2026-12-14",
+    "destination": "Acajutla (SV AQJ)",
+    "corridor": "REGIONAL",
+    "features": [
+      "china_port_call",
+      "transpacific_transit"
+    ],
+    "waypoints": [
+      {
+        "name": "Singapore Anchorage",
+        "lat": 1.25,
+        "lng": 103.85,
+        "timestamp": "2026-10-17"
+      },
+      {
+        "name": "South China Sea",
+        "lat": 10.75,
+        "lng": 110.41,
+        "timestamp": "2026-10-20"
+      },
+      {
+        "name": "Qinzhou",
+        "lat": 21.72,
+        "lng": 108.61,
+        "timestamp": "2026-10-25"
+      },
+      {
+        "name": "South China Sea",
+        "lat": 22.5,
+        "lng": 116.8,
+        "timestamp": "2026-10-28"
+      },
+      {
+        "name": "Tianjin",
+        "lat": 38.98,
+        "lng": 117.75,
+        "timestamp": "2026-11-02"
+      },
+      {
+        "name": "Tsukumi",
+        "lat": 33.07,
+        "lng": 131.87,
+        "timestamp": "2026-12-02"
+      }
+    ],
+    "route_summary": "Operates standard transpacific and intra-Asian bulk trades. Recent routes show calls at Singapore, multiple Chinese ports (Qinzhou, Tianjin), and Japanese ports (Saiki, Tsukumi), followed by a transpacific voyage en route to Acajutla, El Sa",
+    "queried_at": "2026-12-18 21:30:51"
+  },
+  "308031000": {
+    "found": true,
+    "lat": 22.8936,
+    "lng": 65.1799,
+    "location": "Arabian Sea",
+    "date": "2026-12-13",
+    "destination": "KARACHI",
+    "corridor": "INDIA_ME",
+    "features": [
+      "middle_east_transit",
+      "india_coast"
+    ],
+    "waypoints": [
+      {
+        "name": "Mumbai Anchorage",
+        "lat": 18.922,
+        "lng": 72.834,
+        "timestamp": "2026-12-07"
+      },
+      {
+        "name": "Arabian Sea transit",
+        "lat": 19.9196,
+        "lng": 71.3505,
+        "timestamp": "2026-12-07"
+      },
+      {
+        "name": "Northern Arabian Sea",
+        "lat": 22.8936,
+        "lng": 65.1799,
+        "timestamp": "2026-12-13"
+      }
+    ],
+    "route_summary": "Operates primarily in the Middle East and South Asia shuttle trade, regularly hauling LNG between Persian Gulf export hubs (such as Ras Laffan, Qatar) and regional import terminals in India (e.g., Dahej, Mumbai anchorage) and Pakistan (Kara",
+    "queried_at": "2026-12-18 21:30:51"
+  },
+  "308078000": {
+    "found": true,
+    "lat": -20.9572,
+    "lng": 115.0891,
+    "location": "Ashburton / West Australia",
+    "date": "2026-12-17",
+    "destination": "Kagoshima, Japan",
+    "corridor": "REGIONAL",
+    "features": [
+      "australia_lng_export",
+      "japan_import_shuttle",
+      "china_port_call"
+    ],
+    "waypoints": [
+      {
+        "name": "Xiuyu",
+        "lat": 25.13,
+        "lng": 119.01,
+        "timestamp": "2026-11-01"
+      },
+      {
+        "name": "Dampier",
+        "lat": -20.655,
+        "lng": 116.711,
+        "timestamp": "2026-11-14"
+      },
+      {
+        "name": "Oita",
+        "lat": 33.264,
+        "lng": 131.671,
+        "timestamp": "2026-12-05"
+      },
+      {
+        "name": "Ashburton",
+        "lat": -21.687,
+        "lng": 115.023,
+        "timestamp": "2026-12-17"
+      }
+    ],
+    "route_summary": "PACIFIC ENLIGHTEN operates primarily on fixed Asia-Pacific shuttle routes carrying LNG between Northwest Australia export terminals (Wheatstone/Ashburton, Dampier) and East Asian discharge terminals (Oita, Kagoshima in Japan, with historica",
+    "queried_at": "2026-12-18 21:30:51"
+  },
+  "308136000": {
+    "found": true,
+    "lat": -0.823,
+    "lng": 145.058,
+    "location": "Pacific Ocean off Papua New Guinea / East Asia",
+    "date": "2026-12-08",
+    "destination": "Zhoushan, China",
+    "corridor": "REGIONAL",
+    "features": [
+      "china_port_call",
+      "asia_pacific_trade"
+    ],
+    "waypoints": [
+      {
+        "name": "Gladstone, Australia",
+        "lat": -23.8427,
+        "lng": 151.2555,
+        "timestamp": "2026-10-31"
+      },
+      {
+        "name": "Pacific Ocean off New Guinea",
+        "lat": -0.8233,
+        "lng": 145.0583,
+        "timestamp": "2026-12-08"
+      },
+      {
+        "name": "Davao, Philippines",
+        "lat": 7.0731,
+        "lng": 125.6128,
+        "timestamp": "2026-12-13"
+      },
+      {
+        "name": "Zhoushan, China (Destination)",
+        "lat": 30.0,
+        "lng": 122.2,
+        "timestamp": "2026-12-21"
+      }
+    ],
+    "route_summary": "Operates primarily in the Asia-Pacific LNG trade network, shuttling between Australasia / Southeast Asia export hubs and East Asian import terminals (frequent calls across Taiwan, Singapore, Australia, and regular deliveries to Chinese LNG ",
+    "queried_at": "2026-12-18 21:30:51"
+  },
+  "309065000": {
+    "found": true,
+    "lat": 18.235,
+    "lng": 136.547,
+    "location": "Philippine Sea",
+    "date": "2026-12-15",
+    "destination": "Pyeongtaek (KR PTK)",
+    "corridor": "REGIONAL",
+    "features": [
+      "lng_carrier",
+      "png_to_east_asia_shuttle",
+      "korea_port_call",
+      "japan_port_call"
+    ],
+    "waypoints": [
+      {
+        "name": "Shimizu, Japan",
+        "lat": 35.01,
+        "lng": 138.51,
+        "timestamp": "2026-11-23"
+      },
+      {
+        "name": "Caution Bay / Lese (PNG LNG terminal), Papua New Guinea",
+        "lat": -9.3,
+        "lng": 146.9,
+        "timestamp": "2026-12-07"
+      },
+      {
+        "name": "Philippine Sea transit",
+        "lat": 18.235,
+        "lng": 136.547,
+        "timestamp": "2026-12-15"
+      }
+    ],
+    "route_summary": "LNG DREAM operates as a dedicated Asia-Pacific regional LNG shuttle tanker, frequently trading between export facilities in Papua New Guinea (PNG LNG) and East Asian import terminals in Japan (e.g., Shimizu) and South Korea (Pyeongtaek). It",
+    "queried_at": "2026-12-18 21:30:51"
+  },
+  "309253000": {
+    "found": true,
+    "lat": 36.3189,
+    "lng": 140.8561,
+    "location": "Off Hitachinaka, East Coast of Honshu, Japan",
+    "date": "2026-12-15",
+    "destination": "Port Hueneme, United States",
+    "corridor": "REGIONAL",
+    "features": [
+      "transpacific_voyage",
+      "japan_port_calls",
+      "panama_canal_transit"
+    ],
+    "waypoints": [
+      {
+        "name": "Santos, Brazil",
+        "lat": -23.9535,
+        "lng": -46.3009,
+        "timestamp": "2026-10-25"
+      },
+      {
+        "name": "Zarate, Argentina",
+        "lat": -34.0955,
+        "lng": -59.0267,
+        "timestamp": "2026-10-30"
+      },
+      {
+        "name": "Balboa, Panama",
+        "lat": 8.9542,
+        "lng": -79.5667,
+        "timestamp": "2026-11-20"
+      },
+      {
+        "name": "Kawasaki, Japan",
+        "lat": 35.5262,
+        "lng": 139.7547,
+        "timestamp": "2026-12-12"
+      },
+      {
+        "name": "Hitachinaka, Japan",
+        "lat": 36.3189,
+        "lng": 140.8561,
+        "timestamp": "2026-12-15"
+      }
+    ],
+    "route_summary": "Operates primarily on transpacific and Americas ro-ro/pure car carrier loops rather than Arctic or Suez/Indian Ocean routes. Recent voyage pattern includes port calls across South America (Santos, Zarate), transit through the Panama Canal (",
+    "queried_at": "2026-12-18 21:30:51"
+  }
+}
