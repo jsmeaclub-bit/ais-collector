@@ -17,7 +17,19 @@ from collections import defaultdict
 from datetime import datetime, timezone
 import gspread
 from google.oauth2.service_account import Credentials
-from gemini_ais_helper import load_gemini_caches, save_gemini_caches, detect_sparse_regions_between, query_gemini_sparse_waypoints, search_unseen_vessels_fixed, reroute_via_northern_sea_route, should_divert_to_nsr, build_route_from_gemini_guidance, get_queries_count
+from gemini_ais_helper import (
+  load_gemini_caches,
+  save_gemini_caches,
+  detect_sparse_regions_between,
+  query_gemini_sparse_waypoints,
+  query_gemini_route_error_fallback,
+  try_known_canal_shortcut,
+  search_unseen_vessels_fixed,
+  reroute_via_northern_sea_route,
+  should_divert_to_nsr,
+  build_route_from_gemini_guidance,
+  get_queries_count,
+)
 try:
   import searoute as sr
   from shapely.geometry import Point, mapping
@@ -345,7 +357,7 @@ def get_spreadsheet_client():
   return gspread.authorize(Credentials.from_service_account_info(sa_info, scopes=scopes))
 
 def get_config_signature():
-  sig_obj = {'v': 21, 'manual': sorted(GLOBAL_MANUAL_ALGO_MAP.items()), 'avoid': sorted(list(GLOBAL_AVOID_NORTHERN)), 'buffer': OFFSHORE_BUFFER_DEG}
+  sig_obj = {'v': 22, 'manual': sorted(GLOBAL_MANUAL_ALGO_MAP.items()), 'avoid': sorted(list(GLOBAL_AVOID_NORTHERN)), 'buffer': OFFSHORE_BUFFER_DEG}
   raw = json.dumps(sig_obj, sort_keys=True)
   return hashlib.md5(raw.encode('utf-8')).hexdigest()
 
@@ -361,7 +373,7 @@ def load_persistent_route_cache():
         _PERSISTENT_ROUTE_CACHE = payload.get('routes', {})
         print(f'[INFO] ルートキャッシュを読み込みました: {len(_PERSISTENT_ROUTE_CACHE)} 件', flush=True)
       else:
-        print('[INFO] ルール更新(v21)を検知したため、ルートキャッシュをリフレッシュします。', flush=True)
+        print('[INFO] ルール更新(v22)を検知したため、ルートキャッシュをリフレッシュします。', flush=True)
   except Exception:
     _PERSISTENT_ROUTE_CACHE = {}
 
@@ -1650,6 +1662,9 @@ def finalize_endpoints(res, p1, p2):
 def _compute_base_geometry(p1, p2, is_port_route=False):
   if is_deep_inland(p1[0], p1[1]) or is_deep_inland(p2[0], p2[1]):
     return None
+  canal_path = try_known_canal_shortcut(p1, p2, subdivide_fn=subdivide_long_segments)
+  if canal_path and len(canal_path) >= 2:
+    return canal_path
   straight_dist = geo_dist_deg(p1, p2)
   manual_algo = get_manual_override_algorithm(p1, p2)
   is_strait = is_narrow_strait_zone(p1, p2)
@@ -1778,7 +1793,7 @@ def diagnose_route_failure(p1, p2):
     return ('E_DETOUR_LIMIT', f'迂回倍率超過 ({route_nm / straight_nm:.1f}倍)')
   return ('E_NO_VALID_ROUTE', '全候補ルートがスコア条件未満')
 
-def interpolate_sea_route_linear(p1, p2, time_diff_hrs=None, is_port_route=False, prev_speed=0.0, mmsi='UNKNOWN', prev_vec=None, next_vec=None):
+def interpolate_sea_route_linear(p1, p2, time_diff_hrs=None, is_port_route=False, prev_speed=0.0, mmsi='UNKNOWN', prev_vec=None, next_vec=None, error_out=None):
   global _ROUTE_CACHE_DIRTY
   cache_key = f"{round(p1[0], 3)},{round(p1[1], 3)}->{round(p2[0], 3)},{round(p2[1], 3)}|{('P' if is_port_route else 'S')}"
   if cache_key in _PERSISTENT_ROUTE_CACHE:
@@ -1812,14 +1827,23 @@ def interpolate_sea_route_linear(p1, p2, time_diff_hrs=None, is_port_route=False
           return [list(p1), list(p2)]
     if not is_port_route:
       (err_code, err_detail) = diagnose_route_failure(p1, p2)
-      record_route_error(err_code, mmsi, p1, p2, err_detail)
+      if error_out is not None:
+        error_out['code'] = err_code
+        error_out['detail'] = err_detail
+      else:
+        record_route_error(err_code, mmsi, p1, p2, err_detail)
     return None
   res = finalize_endpoints(base_res, p1, p2)
   if not is_port_route and time_diff_hrs and (time_diff_hrs >= MIN_TIME_HRS_FOR_SPEED):
     route_nm = route_length_nm(res)
     speed_knots = route_nm / time_diff_hrs
     if speed_knots > MAX_GENERAL_SPEED_KNOTS:
-      record_route_error('E_SPEED_EXCEEDED', mmsi, p1, p2, f'算出速度={speed_knots:.1f}kt (上限{MAX_GENERAL_SPEED_KNOTS}kt, 距離={route_nm:.1f}nm, 経過={time_diff_hrs:.1f}h)')
+      err_detail = f'算出速度={speed_knots:.1f}kt (上限{MAX_GENERAL_SPEED_KNOTS}kt, 距離={route_nm:.1f}nm, 経過={time_diff_hrs:.1f}h)'
+      if error_out is not None:
+        error_out['code'] = 'E_SPEED_EXCEEDED'
+        error_out['detail'] = err_detail
+      else:
+        record_route_error('E_SPEED_EXCEEDED', mmsi, p1, p2, err_detail)
       return None
   return res
 
@@ -2031,6 +2055,7 @@ def update_history_and_generate_tracks(live_ships, master_map, existing_latest, 
   GRID_SIZE = 0.08
   inferred_china_calls = 0
   gemini_assisted_legs = 0
+  gemini_err_recovered = 0
   print(f'[INFO] 軌跡計算開始: 対象 {len(tracks_map)} 隻...', flush=True)
   for (mmsi, data_list) in tracks_map.items():
     if not data_list:
@@ -2144,11 +2169,27 @@ def update_history_and_generate_tracks(live_ships, master_map, existing_latest, 
               curr_searoute = True
               gemini_assisted_legs += 1
         if not interpolated:
-          interpolated = interpolate_sea_route_linear(prev_p, curr_p, time_diff_hrs=time_diff_hrs, prev_speed=prev_s, mmsi=mmsi, prev_vec=prev_vec, next_vec=next_vec)
+          err_info = {}
+          interpolated = interpolate_sea_route_linear(prev_p, curr_p, time_diff_hrs=time_diff_hrs, prev_speed=prev_s, mmsi=mmsi, prev_vec=prev_vec, next_vec=next_vec, error_out=err_info)
+          if not interpolated and err_info.get('code') in ('E_LAND_CROSS', 'E_NO_VALID_ROUTE'):
+            gemini_err_rec = query_gemini_route_error_fallback(mmsi, master_map.get(mmsi, {}), prev_t, prev_p, curr_t, curr_p, err_info['code'], prev_dest=prev_d, curr_dest=curr_d)
+            if gemini_err_rec:
+              nsr_fn = lambda a, b, extra_waypoints=None: reroute_via_northern_sea_route(a, b, query_valid_searoute, subdivide_long_segments, route_crosses_land, extra_waypoints=extra_waypoints)
+              leg_fn = lambda a, b: interpolate_sea_route_linear(a, b, is_port_route=True, mmsi=mmsi)
+              gemini_route = build_route_from_gemini_guidance(prev_p, curr_p, time_diff_hrs, gemini_err_rec, get_port_approach_point, leg_fn, reroute_via_cape_of_good_hope, nsr_fn, max_speed_knots=MAX_GENERAL_SPEED_KNOTS, mmsi=mmsi)
+              if gemini_route:
+                interpolated = finalize_endpoints(gemini_route, prev_p, curr_p)
+                curr_protect = True
+                curr_searoute = True
+                gemini_assisted_legs += 1
+                gemini_err_recovered += 1
+                print(f"[INFO][GEMINI_ERR_RECOVERY] MMSI={mmsi} {err_info['code']} -> 補完成功", flush=True)
+          if not interpolated and err_info.get('code'):
+            record_route_error(err_info['code'], mmsi, prev_p, curr_p, err_info.get('detail', ''))
         if is_johore_singapore_zone(prev_p, curr_p) or is_changi_crossing(prev_p, curr_p):
           curr_protect = True
           curr_johore = True
-        elif is_sakhalin_point(prev_p) or is_sakhalin_point(curr_p) or is_narrow_strait_zone(prev_p, curr_p) or (get_manual_override_algorithm(prev_p, curr_p) == '主要航路ベース'):
+        elif try_known_canal_shortcut(prev_p, curr_p) is not None or is_sakhalin_point(prev_p) or is_sakhalin_point(curr_p) or is_narrow_strait_zone(prev_p, curr_p) or (get_manual_override_algorithm(prev_p, curr_p) == '主要航路ベース'):
           curr_protect = True
           curr_searoute = True
         elif is_archipelago_or_canal_point(prev_p[0], prev_p[1]) or is_archipelago_or_canal_point(curr_p[0], curr_p[1]):
@@ -2242,7 +2283,7 @@ def update_history_and_generate_tracks(live_ships, master_map, existing_latest, 
     json.dump(routes_output, f, ensure_ascii=False)
   save_persistent_route_cache()
   save_gemini_caches()
-  print(f'[INFO] 軌跡計算完了: {len(routes_output)} 隻 / 中国港推定補完: {inferred_china_calls} 区間 / Gemini検索補完: {gemini_assisted_legs} 区間 (API照会計: {get_queries_count()} 件, 所要時間: {round(time.time() - t_start, 1)}秒)', flush=True)
+  print(f'[INFO] 軌跡計算完了: {len(routes_output)} 隻 / 中国港推定補完: {inferred_china_calls} 区間 / Gemini検索補完: {gemini_assisted_legs} 区間 (うちエラー復旧: {gemini_err_recovered} 件, API照会計: {get_queries_count()} 件, 所要時間: {round(time.time() - t_start, 1)}秒)', flush=True)
   if ROUTE_ERROR_COUNTS:
     summary = ', '.join((f'{k}: {v}件' for (k, v) in sorted(ROUTE_ERROR_COUNTS.items(), key=lambda x: -x[1])))
     print(f'[WARN] ルートエラー集計: {summary}', flush=True)
