@@ -321,5 +321,377 @@
     ],
     "route_summary": "Following departure from Santander, Spain on 2026-11-08, CYTA performed a standard direct trans-Atlantic crossing south-southwest to Brazil, arriving at the Santos outer anchorage on 2026-11-28 before berthing/mooring at Santos on 2026-12-1",
     "queried_at": "2026-12-18 21:34:00"
+  },
+  "352006388|2026-11-06|35.99,-5.5->2026-11-19|41.0,-69.1": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [],
+    "features": [
+      "transatlantic",
+      "gibraltar_departure",
+      "us_east_coast_bound",
+      "open_ocean_transit"
+    ],
+    "route_summary": "Direct North Atlantic westbound crossing from Gibraltar toward the US East Coast without intermediate port calls or land-based AIS checkpoints.",
+    "queried_at": "2026-12-18 22:02:41"
+  },
+  "636017767|2026-11-08|49.54,-6.72->2026-11-18|38.94,-76.39": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Curtis Bay, Baltimore",
+        "lat": 39.22,
+        "lng": -76.58,
+        "timestamp": "2026-11-18 10:12"
+      }
+    ],
+    "features": [
+      "transatlantic_transit",
+      "chesapeake_bay_approach",
+      "port_call_baltimore"
+    ],
+    "route_summary": "Following departure from Northwest Europe (Zeebrugge), the vessel crossed the North Atlantic Ocean to the US East Coast, calling at Curtis Bay, Port of Baltimore on 2026-11-18 from 10:12 to 21:23 UTC before proceeding outbound through Chesa",
+    "queried_at": "2026-12-18 22:03:02"
+  },
+  "636017767|2026-11-19|37.0,-76.02->2026-12-17|50.88,-1.4": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Off Cape Henry / Virginia Coast",
+        "lat": 35.712,
+        "lng": -75.189,
+        "timestamp": "2026-11-19 12:00"
+      },
+      {
+        "name": "Galveston",
+        "lat": 29.31,
+        "lng": -94.79,
+        "timestamp": "2026-11-24 17:32"
+      },
+      {
+        "name": "Galveston Departure",
+        "lat": 29.31,
+        "lng": -94.79,
+        "timestamp": "2026-11-26 01:23"
+      },
+      {
+        "name": "Veracruz",
+        "lat": 19.2,
+        "lng": -96.13,
+        "timestamp": "2026-11-29 12:00"
+      },
+      {
+        "name": "Altamira",
+        "lat": 22.5,
+        "lng": -97.88,
+        "timestamp": "2026-12-02 10:00"
+      },
+      {
+        "name": "Straits of Florida / Florida Coast",
+        "lat": 27.127,
+        "lng": -79.353,
+        "timestamp": "2026-12-05 13:16"
+      }
+    ],
+    "features": [
+      "gulf_of_mexico_circuit",
+      "us_east_coast",
+      "transatlantic_eastbound",
+      "english_channel"
+    ],
+    "route_summary": "Following departure from the US East Coast towards Galveston, the vessel completed a Gulf of Mexico rotation calling at Galveston, Veracruz, and Altamira. It then transited north via the Florida Straits to Davisville, Rhode Island before ca",
+    "queried_at": "2026-12-18 22:03:10"
+  },
+  "352001517|2026-11-06|35.4,139.82->2026-12-02|20.23,-106.14": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Ensenada, Mexico",
+        "lat": 31.8578,
+        "lng": -116.6067,
+        "timestamp": "2026-11-25 03:59"
+      },
+      {
+        "name": "Mazatlan, Mexico",
+        "lat": 23.1956,
+        "lng": -106.4172,
+        "timestamp": "2026-11-28 17:55"
+      }
+    ],
+    "features": [
+      "transpacific",
+      "japan-mexico",
+      "ensenada-call",
+      "mazatlan-call"
+    ],
+    "route_summary": "Following departure from Tokyo Bay (Kimitsu/Kisarazu area) in early November 2026, BALABAC ISLAND completed a standard transpacific crossing directly to the west coast of North America, calling at Ensenada on November 25, 2026, before proce",
+    "queried_at": "2026-12-18 22:03:24"
+  },
+  "354423000|2026-11-14|21.23,-18.26->2026-11-24|-34.94,19.18": {
+    "corridor": "CAPE",
+    "confidence": "high",
+    "waypoints": [],
+    "features": [
+      "cape_of_good_hope_transit",
+      "south_atlantic_passage",
+      "europe_to_asia"
+    ],
+    "route_summary": "Vessel departed Europe/Canary Islands area bound for Singapore and East Asia via the Cape of Good Hope, transiting south through the Atlantic Ocean from waters off Western Sahara/Mauritania (21.2341, -18.2561) to off Cape Agulhas/South Afri",
+    "queried_at": "2026-12-18 22:03:44"
+  },
+  "354423000|2026-11-24|-34.94,19.18->2026-12-07|1.27,103.85": {
+    "corridor": "CAPE",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Off Cape Agulhas / South Africa",
+        "lat": -34.9417,
+        "lng": 19.1823,
+        "timestamp": "2026-11-24 01:20"
+      },
+      {
+        "name": "Singapore Port Arrival",
+        "lat": 1.2688,
+        "lng": 103.8517,
+        "timestamp": "2026-12-06 21:39"
+      }
+    ],
+    "features": [
+      "cape_route",
+      "south_atlantic_to_indian_ocean",
+      "singapore_arrival"
+    ],
+    "route_summary": "Following departure from Europe (Zeebrugge) and rounding the Cape of Good Hope past Cape Agulhas on 2026-11-24, SUNLIGHT ACE transited across the Indian Ocean via the Cape route without intermediate port calls, arriving at Singapore on 2026",
+    "queried_at": "2026-12-18 22:03:50"
+  },
+  "354423000|2026-12-07|1.27,103.85->2026-12-16|33.71,136.84": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Off Pengerang, East of Singapore Strait",
+        "lat": 1.5399,
+        "lng": 104.8404,
+        "timestamp": "2026-12-07 14:56"
+      },
+      {
+        "name": "East China Sea / Miyako Strait vicinity",
+        "lat": 24.7457,
+        "lng": 126.7298,
+        "timestamp": "2026-12-12 12:00"
+      },
+      {
+        "name": "Hitachi Port, Japan (Arrival)",
+        "lat": 36.4898,
+        "lng": 140.6237,
+        "timestamp": "2026-12-14 21:40"
+      },
+      {
+        "name": "Hitachi Port, Japan (Departure)",
+        "lat": 36.4898,
+        "lng": 140.6237,
+        "timestamp": "2026-12-15 05:38"
+      }
+    ],
+    "features": [
+      "singapore_departure",
+      "south_china_sea_transit",
+      "east_china_sea",
+      "hitachi_port_call",
+      "honshu_coastal_transit"
+    ],
+    "route_summary": "SUNLIGHT ACE departed Singapore on 2026-12-07, transited northeast via the South China Sea and East China Sea/Ryukyu waters to call at Hitachi Port, Japan (2026-12-14 21:40 to 2026-12-15 05:38 UTC), before heading southwest along the Honshu",
+    "queried_at": "2026-12-18 22:04:05"
+  },
+  "370503000|2026-11-13|29.38,-94.81->2026-12-18|35.17,139.77": {
+    "corridor": "PANAMA",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Panama Canal (Pacific Approach / Gulf of Panama)",
+        "lat": 8.4683,
+        "lng": -79.4559,
+        "timestamp": "2026-11-21 04:58"
+      },
+      {
+        "name": "Imari Port / JP IMI",
+        "lat": 33.3522,
+        "lng": 129.8056,
+        "timestamp": "2026-12-15 02:59"
+      }
+    ],
+    "features": [
+      "houston_departure",
+      "panama_canal_transit",
+      "transpacific_passage",
+      "imari_port_call",
+      "tokyo_bay_arrival"
+    ],
+    "route_summary": "Departed Houston terminal area around 2026-11-13, transited the Panama Canal exiting into the Pacific around 2026-11-20/21, crossed the North Pacific to discharge/call at Imari, Japan on 2026-12-15, and subsequently proceeded to Tokyo Bay/C",
+    "queried_at": "2026-12-18 22:04:12"
+  },
+  "353188000|2026-11-08|34.14,135.14->2026-11-19|1.25,103.96": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Nagasaki Port",
+        "lat": 32.74,
+        "lng": 129.87,
+        "timestamp": "2026-11-10 01:33"
+      },
+      {
+        "name": "Nagasaki Port (departure)",
+        "lat": 32.74,
+        "lng": 129.87,
+        "timestamp": "2026-11-11 06:17"
+      }
+    ],
+    "features": [
+      "japan_coastal",
+      "port_call_nagasaki",
+      "east_china_sea_transit",
+      "south_china_sea_transit",
+      "singapore_strait_arrival"
+    ],
+    "route_summary": "Departed Kainan area on 2026-11-08, called at Nagasaki, Japan from 2026-11-10 01:33 to 2026-11-11 06:17 UTC, then transited south through the East China Sea and South China Sea to arrive off the Singapore Strait on 2026-11-19.",
+    "queried_at": "2026-12-18 22:04:22"
+  },
+  "352001142|2026-11-05|10.6,107.02->2026-11-23|-23.81,151.62": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Phu My, Vietnam (Departure)",
+        "lat": 10.5998,
+        "lng": 107.0226,
+        "timestamp": "2026-11-08 01:56"
+      },
+      {
+        "name": "North Pacific Ocean / Halmahera Sea approach",
+        "lat": 4.7128,
+        "lng": 129.1565,
+        "timestamp": "2026-11-14 12:00"
+      },
+      {
+        "name": "Gladstone Anchorage, Australia (Arrival)",
+        "lat": -23.8117,
+        "lng": 151.625,
+        "timestamp": "2026-11-21 21:34"
+      }
+    ],
+    "features": [
+      "departure_phu_my",
+      "south_china_sea",
+      "philippine_sea_transit",
+      "coral_sea",
+      "arrival_gladstone"
+    ],
+    "route_summary": "GLORY FIRST departed the port of Phu My, Vietnam on November 8, 2026, transiting southeast via maritime routes passing east of the Philippines / north of Indonesia toward eastern Australia, arriving at the Gladstone Anchorage, Australia on ",
+    "queried_at": "2026-12-18 22:04:29"
+  },
+  "431687000|2026-11-06|1.25,103.9->2026-11-10|22.13,114.36": {
+    "corridor": "CHINA_COAST",
+    "confidence": "high",
+    "waypoints": [],
+    "features": [
+      "singapore_departure",
+      "south_china_sea_transit",
+      "hong_kong_arrival"
+    ],
+    "route_summary": "AQUAMARINE ACE departed Singapore waters on 2026-11-06 (following Singapore port departure on 2026-11-05 19:06 UTC) and conducted a direct non-stop transit across the South China Sea corridor to Hong Kong, arriving off Hong Kong on 2026-11-",
+    "queried_at": "2026-12-18 22:04:40"
+  },
+  "372915000|2026-11-07|29.49,-93.68->2026-11-29|-35.14,19.67": {
+    "corridor": "CAPE",
+    "confidence": "high",
+    "waypoints": [],
+    "features": [
+      "transatlantic_transit",
+      "south_atlantic_transit",
+      "cape_of_good_hope_transit",
+      "us_gulf_to_indian_ocean"
+    ],
+    "route_summary": "GALAXY RIVER departed the US Gulf (Port Neches / Sabine Pass area) in early November 2026 laden with LPG, sailing across the Atlantic Ocean toward South Africa before passing the Cape of Good Hope / Cape Agulhas area on 2026-11-29 en route ",
+    "queried_at": "2026-12-18 22:04:54"
+  },
+  "636021351|2026-11-06|40.55,141.51->2026-12-14|46.22,-124.38": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Off Hachinohe / Tsugaru Strait Approach",
+        "lat": 41.6689,
+        "lng": 141.7133,
+        "timestamp": "2026-11-29 19:09"
+      },
+      {
+        "name": "North Pacific Ocean (Transpacific Transit)",
+        "lat": 42.6233,
+        "lng": -149.1433,
+        "timestamp": "2026-12-11 12:38"
+      }
+    ],
+    "features": [
+      "transpacific_eastbound",
+      "great_circle_route",
+      "hachinohe_departure",
+      "columbia_river_arrival"
+    ],
+    "route_summary": "Departed northern Japan (Hachinohe area) following operations in late November 2026 and proceeded on a standard eastbound Great Circle North Pacific transit towards the US Pacific Northwest (Columbia River/Kalama).",
+    "queried_at": "2026-12-18 22:04:59"
+  },
+  "374375000|2026-11-08|37.07,-6.84->2026-11-21|29.49,-93.22": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "North Atlantic Ocean (en route to Cameron LNG)",
+        "lat": 30.0,
+        "lng": -45.0,
+        "timestamp": "2026-11-13 09:55"
+      },
+      {
+        "name": "Calcasieu Pass / Cameron LNG Anchorage",
+        "lat": 29.4933,
+        "lng": -93.2245,
+        "timestamp": "2026-11-21 13:17"
+      }
+    ],
+    "features": [
+      "transatlantic_westbound",
+      "gulf_of_mexico",
+      "cameron_calcasieu_lng"
+    ],
+    "route_summary": "Following departure from the Gulf of Cadiz/Huelva approach on 2026-11-08, MARVEL EAGLE executed a direct standard westbound transatlantic voyage across the North Atlantic into the Gulf of Mexico, arriving at Cameron LNG / Calcasieu Pass, Lo",
+    "queried_at": "2026-12-18 22:05:15"
+  },
+  "374678000|2026-11-05|33.35,136.43->2026-11-24|19.99,-106.55": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Port of Lazaro Cardenas (Arrival)",
+        "lat": 17.9561,
+        "lng": -102.1922,
+        "timestamp": "2026-11-21 11:47"
+      },
+      {
+        "name": "Port of Lazaro Cardenas (Departure)",
+        "lat": 17.9561,
+        "lng": -102.1922,
+        "timestamp": "2026-11-23 07:31"
+      }
+    ],
+    "features": [
+      "transpacific_crossing",
+      "port_call_lazaro_cardenas",
+      "mexico_west_coast_transit"
+    ],
+    "route_summary": "Vessel completed a standard transpacific transit from Japan to Mexico, calling at Lazaro Cardenas from 2026-11-21 11:47 UTC to 2026-11-23 07:31 UTC before proceeding northwest along the Mexican coast toward Long Beach.",
+    "queried_at": "2026-12-18 22:05:29"
   }
 }
