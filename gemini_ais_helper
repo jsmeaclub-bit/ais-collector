@@ -1,0 +1,540 @@
+import os
+import re
+import json
+import time
+import math
+import subprocess
+import sys
+from datetime import datetime, timezone, timedelta
+
+try:
+    from google import genai
+    from google.genai import types as genai_types
+    HAS_GENAI = True
+except ImportError:
+    try:
+        subprocess.check_call([sys.executable, "-m", "pip", "install", "-q", "google-genai"])
+        from google import genai
+        from google.genai import types as genai_types
+        HAS_GENAI = True
+    except Exception:
+        HAS_GENAI = False
+
+GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY")
+GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
+GEMINI_MAX_QUERIES_PER_RUN = int(os.environ.get("GEMINI_MAX_QUERIES_PER_RUN", "25"))
+GEMINI_UNSEEN_COUNT_PER_RUN = int(os.environ.get("GEMINI_UNSEEN_COUNT_PER_RUN", "10"))
+GEMINI_UNSEEN_COOLDOWN_DAYS = int(os.environ.get("GEMINI_UNSEEN_COOLDOWN_DAYS", "7"))
+
+GEMINI_GAP_CACHE_FILE = os.path.join("data", "gemini_gap_cache.json")
+GEMINI_UNSEEN_CACHE_FILE = os.path.join("data", "gemini_unseen_cache.json")
+GEMINI_ROUTE_FEATURES_LOG = os.path.join("data", "gemini_unseen_route_features.jsonl")
+
+CAPE_GOOD_HOPE = [-34.95, 19.00]
+
+NSR_WAYPOINTS_EAST_TO_WEST = [
+    [52.50, 160.00],
+    [65.80, -168.90],
+    [70.80, 165.00],
+    [77.95, 103.50],
+    [73.60, 70.00],
+    [70.70, 57.60],
+    [71.40, 25.80],
+    [62.50, 4.20],
+]
+
+SPARSE_AIS_ZONES = {
+    "CHINA":         (18.0, 41.5, 107.5, 124.5),
+    "RUSSIA":        (45.0, 82.5, 30.0, 180.0),
+    "RUSSIA_BERING": (60.0, 82.5, -180.0, -165.0),
+    "INDIA":         (5.0, 25.5, 66.0, 92.0),
+    "MIDDLE_EAST":   (11.0, 32.5, 31.5, 63.0),
+}
+
+_GEMINI_GAP_CACHE = {}
+_GEMINI_UNSEEN_CACHE = {}
+_GEMINI_CACHE_DIRTY = False
+_UNSEEN_CACHE_DIRTY = False
+_GEMINI_CLIENT = None
+_GEMINI_QUERIES_THIS_RUN = 0
+
+def wrap_lng(lng):
+    if lng > 180.0 or lng < -180.0:
+        lng = ((lng + 180.0) % 360.0) - 180.0
+    return lng
+
+def wrapped_lng_diff(lng1, lng2):
+    return ((lng2 - lng1 + 180.0) % 360.0) - 180.0
+
+def haversine_nm(p1, p2):
+    r_nm = 3440.065
+    lat1, lat2 = math.radians(p1[0]), math.radians(p2[0])
+    dlat = lat2 - lat1
+    dlng = math.radians(wrapped_lng_diff(p1[1], p2[1]))
+    a = math.sin(dlat * 0.5) ** 2 + math.cos(lat1) * math.cos(lat2) * (math.sin(dlng * 0.5) ** 2)
+    return 2.0 * r_nm * math.asin(min(1.0, math.sqrt(a)))
+
+def route_length_nm(coords):
+    if not coords or len(coords) < 2:
+        return 0.0
+    return sum(haversine_nm(coords[i], coords[i + 1]) for i in range(len(coords) - 1))
+
+def get_queries_count():
+    return _GEMINI_QUERIES_THIS_RUN
+
+def _can_query_gemini():
+    return bool(HAS_GENAI and GEMINI_API_KEY and _GEMINI_QUERIES_THIS_RUN < GEMINI_MAX_QUERIES_PER_RUN)
+
+def _get_client():
+    global _GEMINI_CLIENT
+    if _GEMINI_CLIENT is None:
+        if not HAS_GENAI or not GEMINI_API_KEY:
+            return None
+        try:
+            _GEMINI_CLIENT = genai.Client(api_key=GEMINI_API_KEY)
+        except Exception as e:
+            print(f"[WARN][GEMINI_AIS] Client初期化失敗: {e}", flush=True)
+            return None
+    return _GEMINI_CLIENT
+
+def load_gemini_caches():
+    global _GEMINI_GAP_CACHE, _GEMINI_UNSEEN_CACHE
+    _GEMINI_GAP_CACHE.clear()
+    _GEMINI_UNSEEN_CACHE.clear()
+    if os.path.exists(GEMINI_GAP_CACHE_FILE):
+        try:
+            with open(GEMINI_GAP_CACHE_FILE, "r", encoding="utf-8") as f:
+                data = json.load(f)
+                if isinstance(data, dict):
+                    _GEMINI_GAP_CACHE = data
+                    print(f"[INFO] Gemini空白区間キャッシュ読込: {len(_GEMINI_GAP_CACHE)} 件", flush=True)
+        except Exception:
+            _GEMINI_GAP_CACHE = {}
+    if os.path.exists(GEMINI_UNSEEN_CACHE_FILE):
+        try:
+            with open(GEMINI_UNSEEN_CACHE_FILE, "r", encoding="utf-8") as f:
+                data = json.load(f)
+                if isinstance(data, dict):
+                    _GEMINI_UNSEEN_CACHE = data
+                    print(f"[INFO] Gemini未測定船キャッシュ読込: {len(_GEMINI_UNSEEN_CACHE)} 件", flush=True)
+        except Exception:
+            _GEMINI_UNSEEN_CACHE = {}
+
+def save_gemini_caches():
+    global _GEMINI_CACHE_DIRTY, _UNSEEN_CACHE_DIRTY
+    if _GEMINI_CACHE_DIRTY:
+        try:
+            os.makedirs(os.path.dirname(GEMINI_GAP_CACHE_FILE), exist_ok=True)
+            with open(GEMINI_GAP_CACHE_FILE, "w", encoding="utf-8") as f:
+                json.dump(_GEMINI_GAP_CACHE, f, ensure_ascii=False, indent=2)
+            _GEMINI_CACHE_DIRTY = False
+        except Exception as e:
+            print(f"[WARN] Gemini空白区間キャッシュ保存失敗: {e}", flush=True)
+    if _UNSEEN_CACHE_DIRTY:
+        try:
+            os.makedirs(os.path.dirname(GEMINI_UNSEEN_CACHE_FILE), exist_ok=True)
+            with open(GEMINI_UNSEEN_CACHE_FILE, "w", encoding="utf-8") as f:
+                json.dump(_UNSEEN_CACHE, f, ensure_ascii=False, indent=2)
+            _UNSEEN_CACHE_DIRTY = False
+        except Exception as e:
+            print(f"[WARN] Gemini未測定船キャッシュ保存失敗: {e}", flush=True)
+
+def _extract_json_object(raw_text):
+    if not raw_text:
+        return None
+    cleaned = re.sub(r"```(?:json)?", "", raw_text, flags=re.IGNORECASE).strip()
+    m = re.search(r"\{[\s\S]*\}", cleaned)
+    if not m:
+        return None
+    try:
+        return json.loads(m.group(0))
+    except Exception:
+        return None
+
+def _clean_waypoints(raw_wps):
+    out = []
+    for wp in (raw_wps or []):
+        if not isinstance(wp, dict):
+            continue
+        try:
+            la = float(wp.get("lat"))
+            ln = float(wp.get("lng"))
+            if -85.0 <= la <= 85.0 and -180.0 <= ln <= 180.0:
+                out.append({
+                    "name": str(wp.get("name", "")).strip()[:60],
+                    "lat": round(la, 4),
+                    "lng": round(wrap_lng(ln), 4),
+                    "timestamp": str(wp.get("timestamp", "")).strip()[:25],
+                })
+        except Exception:
+            continue
+    return out[:6]
+
+def append_route_feature_log(mmsi, ship_info, record):
+    info = ship_info or {}
+    feats = record.get("features") or []
+    if not isinstance(feats, list):
+        feats = [str(feats)] if feats else []
+    clean_feats = [str(x).strip()[:40] for x in feats if str(x).strip()][:8]
+    entry = {
+        "logged_at_utc": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S"),
+        "mmsi": str(mmsi),
+        "ship_name": info.get("name", ""),
+        "imo": info.get("imo", "-"),
+        "category": info.get("category", "-"),
+        "ship_type": info.get("type", "-"),
+        "found": bool(record.get("found")),
+        "lat": record.get("lat"),
+        "lng": record.get("lng"),
+        "location": record.get("location", ""),
+        "date": record.get("date", ""),
+        "corridor": record.get("corridor", "UNKNOWN"),
+        "features": clean_feats,
+        "waypoints": record.get("waypoints", []),
+        "route_summary": record.get("route_summary", ""),
+    }
+    feat_label = ", ".join(clean_feats) if clean_feats else "none"
+    print(
+        f"[ROUTE_FEATURE] MMSI={entry['mmsi']} ({entry['ship_name']}) "
+        f"type={entry['ship_type']} found={entry['found']} "
+        f"pos=({entry['lat']}, {entry['lng']}) [{entry['location']}] "
+        f"corridor={entry['corridor']} features=[{feat_label}] "
+        f"summary={entry['route_summary']}",
+        flush=True,
+    )
+    try:
+        os.makedirs(os.path.dirname(GEMINI_ROUTE_FEATURES_LOG), exist_ok=True)
+        with open(GEMINI_ROUTE_FEATURES_LOG, "a", encoding="utf-8") as f:
+            f.write(json.dumps(entry, ensure_ascii=False) + "\n")
+    except Exception as e:
+        print(f"[WARN][ROUTE_FEATURE] ログ書込失敗 MMSI={mmsi}: {e}", flush=True)
+
+def detect_sparse_regions_between(p1, p2, time_diff_hrs):
+    if not time_diff_hrs or time_diff_hrs < 72.0:
+        return []
+    d_nm = haversine_nm(p1, p2)
+    hit = []
+    dlng = wrapped_lng_diff(p1[1], p2[1])
+    steps = max(6, int(math.hypot(p2[0] - p1[0], dlng) / 1.0))
+    for z_name, (la1, la2, ln1, ln2) in SPARSE_AIS_ZONES.items():
+        for s in range(steps + 1):
+            t = s / float(steps)
+            lat = p1[0] + (p2[0] - p1[0]) * t
+            lng = wrap_lng(p1[1] + dlng * t)
+            if la1 <= lat <= la2 and ln1 <= lng <= ln2:
+                lbl = "RUSSIA" if z_name == "RUSSIA_BERING" else z_name
+                if lbl not in hit:
+                    hit.append(lbl)
+                break
+    if d_nm >= 450.0 and hit:
+        return hit
+    if d_nm >= 2500.0 and time_diff_hrs >= 168.0:
+        return hit if hit else ["LONG_OCEAN"]
+    if time_diff_hrs >= 144.0 and d_nm >= 25.0:
+        for z_name, (la1, la2, ln1, ln2) in SPARSE_AIS_ZONES.items():
+            if (la1 - 6.0 <= p1[0] <= la2 + 6.0 and ln1 - 6.0 <= p1[1] <= ln2 + 6.0) or \
+               (la1 - 6.0 <= p2[0] <= la2 + 6.0 and ln1 - 6.0 <= p2[1] <= ln2 + 6.0):
+                lbl = "RUSSIA" if z_name == "RUSSIA_BERING" else z_name
+                if lbl not in hit:
+                    hit.append(lbl)
+        if hit:
+            return hit
+    return []
+
+def query_gemini_sparse_waypoints(mmsi, ship_info, t1, p1, t2, p2, prev_dest, curr_dest, sparse_zones):
+    global _GEMINI_CACHE_DIRTY, _GEMINI_QUERIES_THIS_RUN
+    t1_day = t1.strftime("%Y-%m-%d") if t1 != datetime.min else "unknown"
+    t2_day = t2.strftime("%Y-%m-%d") if t2 != datetime.min else "unknown"
+    cache_key = f"{mmsi}|{t1_day}|{round(p1[0],2)},{round(p1[1],2)}->{t2_day}|{round(p2[0],2)},{round(p2[1],2)}"
+    if cache_key in _GEMINI_GAP_CACHE:
+        return _GEMINI_GAP_CACHE[cache_key]
+    if not _can_query_gemini():
+        return None
+    info = ship_info or {}
+    ship_name = info.get("name", "").strip()
+    imo_no = info.get("imo", "-").strip()
+    ship_type = info.get("type", "-").strip()
+    if not ship_name and imo_no in ("-", "", "0"):
+        return None
+    client = _get_client()
+    if not client:
+        return None
+    _GEMINI_QUERIES_THIS_RUN += 1
+    t1_str = t1.strftime("%Y-%m-%d %H:%M UTC")
+    t2_str = t2.strftime("%Y-%m-%d %H:%M UTC")
+    zones_str = ", ".join(sparse_zones)
+    prompt = (
+        f"Search public AIS tracking records, port call histories, and maritime position reports for vessel "
+        f"'{ship_name}' (MMSI: {mmsi}, IMO: {imo_no}, Type: {ship_type}).\n"
+        f"Observed terrestrial AIS points:\n"
+        f"- Start: {t1_str} at ({p1[0]:.4f}, {p1[1]:.4f}), declared destination: '{prev_dest or '-'}'\n"
+        f"- End:   {t2_str} at ({p2[0]:.4f}, {p2[1]:.4f}), declared destination: '{curr_dest or '-'}'\n"
+        f"- Candidate low-coverage regions: {zones_str} (China, Russia/Arctic NSR, India, Middle East/Red Sea).\n\n"
+        f"Find publicly reported intermediate AIS positions, port calls (arrivals/departures), or strait/canal transits "
+        f"between {t1_str} and {t2_str}. Do NOT guess or fabricate coordinates; only include waypoints backed by search results.\n"
+        f"Respond ONLY with valid JSON:\n"
+        f'{{"corridor": "NSR" | "CAPE" | "SUEZ" | "PANAMA" | "CHINA_COAST" | "INDIA_ME" | "STANDARD" | "UNKNOWN", '
+        f'"confidence": "high" | "medium" | "low", '
+        f'"waypoints": [{{"name": "port or sea area", "lat": 0.0, "lng": 0.0, "timestamp": "YYYY-MM-DD HH:MM"}}], '
+        f'"features": ["short_route_feature_tags"], '
+        f'"route_summary": "concise summary of observed route"}}'
+    )
+    try:
+        resp = client.models.generate_content(
+            model=GEMINI_MODEL,
+            contents=prompt,
+            config=genai_types.GenerateContentConfig(
+                tools=[genai_types.Tool(google_search=genai_types.GoogleSearch())],
+                temperature=0.0,
+            ),
+        )
+        parsed = _extract_json_object(getattr(resp, "text", ""))
+        if not isinstance(parsed, dict):
+            parsed = {"corridor": "UNKNOWN", "confidence": "low", "waypoints": [], "features": [], "route_summary": "unparsed"}
+        feats = parsed.get("features") or []
+        if not isinstance(feats, list):
+            feats = [str(feats)] if feats else []
+        record = {
+            "corridor": str(parsed.get("corridor", "UNKNOWN")).upper(),
+            "confidence": str(parsed.get("confidence", "low")).lower(),
+            "waypoints": _clean_waypoints(parsed.get("waypoints")),
+            "features": [str(x).strip()[:40] for x in feats if str(x).strip()][:8],
+            "route_summary": str(parsed.get("route_summary", "")).strip()[:240],
+            "queried_at": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S"),
+        }
+        _GEMINI_GAP_CACHE[cache_key] = record
+        _GEMINI_CACHE_DIRTY = True
+        print(
+            f"[INFO][GEMINI_AIS] MMSI={mmsi} ({ship_name}) zones={zones_str} -> "
+            f"corridor={record['corridor']} ({record['confidence']}) wps={len(record['waypoints'])}",
+            flush=True,
+        )
+        return record
+    except Exception as e:
+        print(f"[WARN][GEMINI_AIS] 検索エラー MMSI={mmsi}: {type(e).__name__}: {e}", flush=True)
+        return None
+
+def search_unseen_vessels_fixed(
+    master_map,
+    observed_mmsis,
+    count_per_run=GEMINI_UNSEEN_COUNT_PER_RUN,
+    cooldown_days=GEMINI_UNSEEN_COOLDOWN_DAYS,
+):
+    global _GEMINI_QUERIES_THIS_RUN, _UNSEEN_CACHE_DIRTY
+    if count_per_run <= 0 or not _can_query_gemini():
+        return {}
+    unseen_mmsis = [m for m in master_map.keys() if m not in observed_mmsis]
+    if not unseen_mmsis:
+        return {}
+    now_utc = datetime.now(timezone.utc)
+    cooldown_delta = timedelta(days=max(1, cooldown_days))
+    eligible = []
+    for mmsi in unseen_mmsis:
+        rec = _UNSEEN_CACHE.get(mmsi)
+        last_q_str = (rec or {}).get("queried_at")
+        if last_q_str:
+            try:
+                last_q = datetime.strptime(last_q_str, "%Y-%m-%d %H:%M:%S").replace(tzinfo=timezone.utc)
+                if now_utc - last_q < cooldown_delta:
+                    continue
+            except Exception:
+                pass
+            sort_key = (1, last_q_str, mmsi)
+        else:
+            sort_key = (0, "", mmsi)
+        eligible.append((sort_key, mmsi))
+    eligible.sort(key=lambda x: x[0])
+    selected = [mmsi for _, mmsi in eligible[:count_per_run]]
+    if not selected:
+        return {}
+    client = _get_client()
+    if not client:
+        return {}
+    located_ships = {}
+    searched_cnt = 0
+    for mmsi in selected:
+        if not _can_query_gemini():
+            break
+        info = master_map.get(mmsi, {})
+        ship_name = info.get("name", "").strip()
+        imo_no = info.get("imo", "-").strip()
+        ship_type = info.get("type", "-").strip()
+        if not ship_name and imo_no in ("-", "", "0"):
+            continue
+        _GEMINI_QUERIES_THIS_RUN += 1
+        searched_cnt += 1
+        prompt = (
+            f"Search public AIS tracking records, port call histories, and maritime reports for vessel "
+            f"'{ship_name}' (MMSI: {mmsi}, IMO: {imo_no}, Type: {ship_type}).\n"
+            f"Find the most recent publicly reported position or port call AND summarize route characteristics "
+            f"(especially transits or port calls in low-coverage areas like China, Russia/Arctic NSR, India, or the Middle East).\n"
+            f"Do NOT fabricate coordinates if not found in search results.\n"
+            f"Respond ONLY with valid JSON:\n"
+            f'{{"found": true/false, "lat": 0.0, "lng": 0.0, "location": "port or sea area", '
+            f'"date": "YYYY-MM-DD", "destination": "", '
+            f'"corridor": "NSR" | "CAPE" | "SUEZ" | "PANAMA" | "CHINA_COAST" | "INDIA_ME" | "REGIONAL" | "UNKNOWN", '
+            f'"features": ["tags_like_china_port_call_or_arctic_nsr_or_cape_detour_or_middle_east_transit_or_india_coast"], '
+            f'"waypoints": [{{"name": "port or strait", "lat": 0.0, "lng": 0.0, "timestamp": "YYYY-MM-DD"}}], '
+            f'"route_summary": "concise summary of route and operating pattern"}}'
+        )
+        try:
+            resp = client.models.generate_content(
+                model=GEMINI_MODEL,
+                contents=prompt,
+                config=genai_types.GenerateContentConfig(
+                    tools=[genai_types.Tool(google_search=genai_types.GoogleSearch())],
+                    temperature=0.0,
+                ),
+            )
+            parsed = _extract_json_object(getattr(resp, "text", "")) or {}
+            found = bool(parsed.get("found"))
+            lat_v = parsed.get("lat")
+            lng_v = parsed.get("lng")
+            lat_clean = None
+            lng_clean = None
+            if found and lat_v is not None and lng_v is not None:
+                try:
+                    lf = float(lat_v)
+                    lnf = float(lng_v)
+                    if -85.0 <= lf <= 85.0 and -180.0 <= lnf <= 180.0 and not (abs(lf) < 0.001 and abs(lnf) < 0.001):
+                        lat_clean = round(lf, 4)
+                        lng_clean = round(wrap_lng(lnf), 4)
+                    else:
+                        found = False
+                except Exception:
+                    found = False
+            feats = parsed.get("features") or []
+            if not isinstance(feats, list):
+                feats = [str(feats)] if feats else []
+            entry = {
+                "found": found and lat_clean is not None and lng_clean is not None,
+                "lat": lat_clean,
+                "lng": lng_clean,
+                "location": str(parsed.get("location", "")).strip()[:80],
+                "date": str(parsed.get("date", "")).strip()[:20],
+                "destination": str(parsed.get("destination", "")).strip()[:40],
+                "corridor": str(parsed.get("corridor", "UNKNOWN")).upper(),
+                "features": [str(x).strip()[:40] for x in feats if str(x).strip()][:8],
+                "waypoints": _clean_waypoints(parsed.get("waypoints")),
+                "route_summary": str(parsed.get("route_summary", "")).strip()[:240],
+                "queried_at": now_utc.strftime("%Y-%m-%d %H:%M:%S"),
+            }
+            _GEMINI_UNSEEN_CACHE[mmsi] = entry
+            _UNSEEN_CACHE_DIRTY = True
+            append_route_feature_log(mmsi, info, entry)
+            if entry["found"]:
+                located_ships[mmsi] = entry
+            time.sleep(0.4)
+        except Exception as e:
+            print(f"[WARN][GEMINI_UNSEEN] 検索エラー MMSI={mmsi}: {type(e).__name__}: {e}", flush=True)
+    save_gemini_caches()
+    print(
+        f"[INFO][GEMINI_UNSEEN] 未測定船 {len(unseen_mmsis)} 隻中 {searched_cnt} 隻を検索(固定枠={count_per_run})、"
+        f"{len(located_ships)} 隻の位置を特定",
+        flush=True,
+    )
+    return located_ships
+
+def reroute_via_northern_sea_route(p1, p2, query_searoute_fn, subdivide_fn, crosses_land_fn, extra_waypoints=None):
+    east_to_west = (p1[1] > 90.0 or p1[1] < -150.0) and (-25.0 <= p2[1] <= 45.0)
+    base_wps = [list(w) for w in (NSR_WAYPOINTS_EAST_TO_WEST if east_to_west else reversed(NSR_WAYPOINTS_EAST_TO_WEST))]
+    if extra_waypoints:
+        for wp in extra_waypoints:
+            if wp[0] >= 64.0:
+                best_pos = min(range(len(base_wps)), key=lambda idx: haversine_nm(base_wps[idx], wp))
+                base_wps.insert(best_pos + 1, list(wp))
+    trimmed_wps = [wp for wp in base_wps if haversine_nm(p1, wp) > 180.0 and haversine_nm(wp, p2) > 180.0]
+    chain = [list(p1)] + trimmed_wps + [list(p2)]
+    combined = [list(p1)]
+    for idx in range(len(chain) - 1):
+        a_pt, b_pt = chain[idx], chain[idx + 1]
+        leg = None
+        if a_pt[0] < 64.0 and b_pt[0] < 64.0:
+            leg = query_searoute_fn(a_pt, b_pt)
+        if not leg:
+            sub_seg = subdivide_fn([a_pt, b_pt], 1.5)
+            if not crosses_land_fn(sub_seg, use_buffer=False):
+                leg = sub_seg
+            else:
+                leg = query_searoute_fn(a_pt, b_pt) or sub_seg
+        if leg and len(leg) >= 2:
+            combined.extend(leg[1:])
+        else:
+            combined.append(list(b_pt))
+    return combined if len(combined) >= 2 else None
+
+def should_divert_to_nsr(base_coords, p1, p2, time_diff_hrs, nsr_builder_fn):
+    if not time_diff_hrs or time_diff_hrs < 180.0:
+        return False
+    high_lat_asia = (p1[0] >= 44.0 and (p1[1] >= 135.0 or p1[1] <= -160.0)) or \
+                    (p2[0] >= 44.0 and (p2[1] >= 135.0 or p2[1] <= -160.0))
+    high_lat_euro = (p1[0] >= 42.0 and -15.0 <= p1[1] <= 40.0) or \
+                    (p2[0] >= 42.0 and -15.0 <= p2[1] <= 40.0)
+    if not (high_lat_asia and high_lat_euro):
+        return False
+    base_nm = route_length_nm(base_coords) if base_coords else haversine_nm(p1, p2) * 1.35
+    if (base_nm / time_diff_hrs) >= 19.2:
+        nsr_path = nsr_builder_fn(p1, p2)
+        if nsr_path:
+            nsr_spd = route_length_nm(nsr_path) / time_diff_hrs
+            if 9.5 <= nsr_spd <= 19.5:
+                return True
+    return False
+
+def build_route_from_gemini_guidance(
+    p1, p2, time_diff_hrs, gemini_rec,
+    port_approach_fn, interpolate_leg_fn, cape_reroute_fn, nsr_reroute_fn,
+    max_speed_knots=26.0, mmsi="UNKNOWN"
+):
+    if not gemini_rec or gemini_rec.get("confidence") == "low":
+        return None
+    corridor = gemini_rec.get("corridor", "UNKNOWN")
+    raw_wps = gemini_rec.get("waypoints") or []
+    valid_wps = []
+    for wp in raw_wps:
+        pt = [wp["lat"], wp["lng"]]
+        approach = port_approach_fn(pt) or pt
+        if haversine_nm(p1, approach) > 18.0 and haversine_nm(approach, p2) > 18.0:
+            if not valid_wps or haversine_nm(valid_wps[-1], approach) > 18.0:
+                valid_wps.append(approach)
+    candidate = None
+    if corridor == "NSR":
+        candidate = nsr_reroute_fn(p1, p2, extra_waypoints=valid_wps)
+    elif corridor == "CAPE" and not valid_wps:
+        candidate = cape_reroute_fn(p1, p2)
+    elif valid_wps:
+        if corridor == "CAPE" and not any(w[0] < -25.0 and 10.0 <= w[1] <= 35.0 for w in valid_wps):
+            d_p1_cape = haversine_nm(p1, CAPE_GOOD_HOPE)
+            temp_wps, inserted = [], False
+            for w in valid_wps:
+                if not inserted and haversine_nm(p1, w) > d_p1_cape:
+                    temp_wps.append(list(CAPE_GOOD_HOPE))
+                    inserted = True
+                temp_wps.append(w)
+            if not inserted:
+                temp_wps.append(list(CAPE_GOOD_HOPE))
+            valid_wps = temp_wps
+        chain = [list(p1)] + valid_wps + [list(p2)]
+        built = [list(p1)]
+        ok = True
+        for idx in range(len(chain) - 1):
+            a_pt, b_pt = chain[idx], chain[idx + 1]
+            if a_pt[0] >= 65.0 or b_pt[0] >= 65.0:
+                leg = nsr_reroute_fn(a_pt, b_pt)
+            else:
+                leg = interpolate_leg_fn(a_pt, b_pt)
+            if not leg or len(leg) < 2:
+                ok = False
+                break
+            built.extend(leg[1:])
+        if ok and len(built) >= 2:
+            candidate = built
+    if candidate and len(candidate) >= 2:
+        if time_diff_hrs and time_diff_hrs >= 1.0:
+            total_nm = route_length_nm(candidate)
+            req_spd = total_nm / time_diff_hrs
+            if req_spd > max_speed_knots + 1.5:
+                print(f"[WARN][GEMINI_AIS] 速度超過のため検索ルート棄却 MMSI={mmsi}: {req_spd:.1f}kt", flush=True)
+                return None
+        return candidate
+    return None
