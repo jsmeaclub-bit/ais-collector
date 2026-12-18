@@ -21,7 +21,7 @@ except ImportError:
         HAS_GENAI = False
 
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY")
-GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
+GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.8-flash")
 GEMINI_MAX_QUERIES_PER_RUN = int(os.environ.get("GEMINI_MAX_QUERIES_PER_RUN", "25"))
 GEMINI_UNSEEN_COUNT_PER_RUN = int(os.environ.get("GEMINI_UNSEEN_COUNT_PER_RUN", "10"))
 GEMINI_UNSEEN_COOLDOWN_DAYS = int(os.environ.get("GEMINI_UNSEEN_COOLDOWN_DAYS", "7"))
@@ -81,6 +81,17 @@ def route_length_nm(coords):
 
 def get_queries_count():
     return _GEMINI_QUERIES_THIS_RUN
+
+def _build_gemini_config():
+    tools = [genai_types.Tool(google_search=genai_types.GoogleSearch())]
+    model_l = str(GEMINI_MODEL).lower()
+    if model_l.startswith("gemini-3") or model_l.startswith("gemini-4"):
+        try:
+            t_cfg = genai_types.ThinkingConfig(thinking_level="LOW")
+            return genai_types.GenerateContentConfig(tools=tools, thinking_config=t_cfg)
+        except Exception:
+            return genai_types.GenerateContentConfig(tools=tools)
+    return genai_types.GenerateContentConfig(tools=tools, temperature=0.0)
 
 def _can_query_gemini():
     return bool(HAS_GENAI and GEMINI_API_KEY and _GEMINI_QUERIES_THIS_RUN < GEMINI_MAX_QUERIES_PER_RUN)
@@ -283,10 +294,7 @@ def query_gemini_sparse_waypoints(mmsi, ship_info, t1, p1, t2, p2, prev_dest, cu
         resp = client.models.generate_content(
             model=GEMINI_MODEL,
             contents=prompt,
-            config=genai_types.GenerateContentConfig(
-                tools=[genai_types.Tool(google_search=genai_types.GoogleSearch())],
-                temperature=0.0,
-            ),
+            config=_build_gemini_config(),
         )
         parsed = _extract_json_object(getattr(resp, "text", ""))
         if not isinstance(parsed, dict):
@@ -381,10 +389,7 @@ def search_unseen_vessels_fixed(
             resp = client.models.generate_content(
                 model=GEMINI_MODEL,
                 contents=prompt,
-                config=genai_types.GenerateContentConfig(
-                    tools=[genai_types.Tool(google_search=genai_types.GoogleSearch())],
-                    temperature=0.0,
-                ),
+                config=_build_gemini_config(),
             )
             parsed = _extract_json_object(getattr(resp, "text", "")) or {}
             found = bool(parsed.get("found"))
