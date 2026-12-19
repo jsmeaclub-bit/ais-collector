@@ -24,6 +24,7 @@ from gemini_ais_helper import (
   query_gemini_sparse_waypoints,
   query_gemini_route_error_fallback,
   try_known_canal_shortcut,
+  query_gemini_suez_verification,
   search_unseen_vessels_fixed,
   reroute_via_northern_sea_route,
   should_divert_to_nsr,
@@ -371,6 +372,21 @@ def load_persistent_route_cache():
       payload = json.load(f)
       if payload.get('sig') == get_config_signature():
         _PERSISTENT_ROUTE_CACHE = payload.get('routes', {})
+        # C&D運河周辺の旧誤発火キャッシュのみ部分パージ（全再構築を回避）
+        purged = 0
+        for ck in list(_PERSISTENT_ROUTE_CACHE.keys()):
+          if '->' in ck and ck.startswith('39.'):
+            try:
+              parts = ck.split('|')[0].split('->')
+              la1, ln1 = map(float, parts[0].split(','))
+              la2, ln2 = map(float, parts[1].split(','))
+              if 39.0 <= la1 <= 40.0 and -76.6 <= ln1 <= -75.0 and 39.0 <= la2 <= 40.0 and -76.6 <= ln2 <= -75.0:
+                del _PERSISTENT_ROUTE_CACHE[ck]
+                purged += 1
+            except Exception:
+              pass
+        if purged > 0:
+          print(f'[INFO] C&D運河周辺の旧キャッシュを {purged} 件リフレッシュ対象にしました。', flush=True)
         print(f'[INFO] ルートキャッシュを読み込みました: {len(_PERSISTENT_ROUTE_CACHE)} 件', flush=True)
       else:
         print('[INFO] ルール更新(v22)を検知したため、ルートキャッシュをリフレッシュします。', flush=True)
@@ -2171,6 +2187,19 @@ def update_history_and_generate_tracks(live_ships, master_map, existing_latest, 
         if not interpolated:
           err_info = {}
           interpolated = interpolate_sea_route_linear(prev_p, curr_p, time_diff_hrs=time_diff_hrs, prev_speed=prev_s, mmsi=mmsi, prev_vec=prev_vec, next_vec=next_vec, error_out=err_info)
+          # スエズ運河・紅海通過ルート案になった場合、Gemini API で当該船の実績を個別照会して補完
+          if interpolated and (not sparse_zones) and route_transits_suez_or_red_sea(interpolated) and (not is_in_red_sea_or_suez_endpoint(prev_p)) and (not is_in_red_sea_or_suez_endpoint(curr_p)):
+            suez_rec = query_gemini_suez_verification(mmsi, master_map.get(mmsi, {}), prev_t, prev_p, curr_t, curr_p, prev_dest=prev_d, curr_dest=curr_d)
+            if suez_rec and suez_rec.get('corridor') != 'SUEZ':
+              nsr_fn = lambda a, b, extra_waypoints=None: reroute_via_northern_sea_route(a, b, query_valid_searoute, subdivide_long_segments, route_crosses_land, extra_waypoints=extra_waypoints)
+              leg_fn = lambda a, b: interpolate_sea_route_linear(a, b, is_port_route=True, mmsi=mmsi)
+              suez_alt_route = build_route_from_gemini_guidance(prev_p, curr_p, time_diff_hrs, suez_rec, get_port_approach_point, leg_fn, reroute_via_cape_of_good_hope, nsr_fn, max_speed_knots=MAX_GENERAL_SPEED_KNOTS, mmsi=mmsi)
+              if suez_alt_route:
+                interpolated = finalize_endpoints(suez_alt_route, prev_p, curr_p)
+                curr_protect = True
+                curr_searoute = True
+                gemini_assisted_legs += 1
+                print(f"[INFO][GEMINI_SUEZ_VERIFY] MMSI={mmsi} スエズ案を {suez_rec.get('corridor')} へ補正", flush=True)
           if not interpolated and err_info.get('code') in ('E_LAND_CROSS', 'E_NO_VALID_ROUTE'):
             gemini_err_rec = query_gemini_route_error_fallback(mmsi, master_map.get(mmsi, {}), prev_t, prev_p, curr_t, curr_p, err_info['code'], prev_dest=prev_d, curr_dest=curr_d)
             if gemini_err_rec:
