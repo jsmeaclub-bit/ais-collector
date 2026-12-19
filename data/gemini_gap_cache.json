@@ -1101,5 +1101,393 @@
     ],
     "route_summary": "Departed Vancouver on 2026-11-07/08, transited the North Pacific Ocean via the great circle route passing through the southern Bering Sea/Aleutians (54.40°N, 178.80°E) on November 17, proceeded southwest past eastern Japan (34.69°N, 140.41°",
     "queried_at": "2026-12-19 01:47:20"
+  },
+  "372805000|2026-11-06|21.27,-157.88->2026-11-17|35.55,140.02": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Port of Shimizu",
+        "lat": 35.017,
+        "lng": 138.5,
+        "timestamp": "2026-11-15 21:36"
+      },
+      {
+        "name": "Port of Shimizu",
+        "lat": 35.017,
+        "lng": 138.5,
+        "timestamp": "2026-11-16 05:52"
+      }
+    ],
+    "features": [
+      "transpacific_transit",
+      "honolulu_to_japan",
+      "intermediate_call_shimizu",
+      "shimizu_to_chiba"
+    ],
+    "route_summary": "After departing Honolulu, Hawaii on 2026-11-06, FLORIDA HIGHWAY completed a direct standard transpacific transit to Japan, arriving at Shimizu on 2026-11-15 21:36 UTC and departing on 2026-11-16 05:52 UTC bound for Chiba/Anegasaki.",
+    "queried_at": "2026-12-19 05:50:19"
+  },
+  "372805000|2026-11-17|35.55,140.02->2026-12-03|1.28,103.91": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Hitachinaka Port",
+        "lat": 36.4288,
+        "lng": 140.6274,
+        "timestamp": "2026-11-20 20:37"
+      },
+      {
+        "name": "Nagoya Port",
+        "lat": 35.046,
+        "lng": 136.836,
+        "timestamp": "2026-11-23 21:31"
+      }
+    ],
+    "features": [
+      "coastal_japan_calls",
+      "hitachinaka_call",
+      "nagoya_departure",
+      "direct_singapore_transit"
+    ],
+    "route_summary": "Departing Chiba/Tokyo Bay on 2026-11-18, FLORIDA HIGHWAY made coastal vehicle-loading calls at Hitachinaka (2026-11-20 to 2026-11-21) and Nagoya (2026-11-23 to 2026-11-26) before transiting via standard Western Pacific / South China Sea sea",
+    "queried_at": "2026-12-19 05:50:32"
+  },
+  "372805000|2026-12-03|1.28,103.91->2026-12-17|-34.95,19.5": {
+    "corridor": "CAPE",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Malacca Strait",
+        "lat": 2.127,
+        "lng": 102.0428,
+        "timestamp": "2026-12-04 06:22"
+      },
+      {
+        "name": "South Indian Ocean",
+        "lat": -21.6433,
+        "lng": 53.05,
+        "timestamp": "2026-12-12 16:49"
+      },
+      {
+        "name": "South Indian Ocean",
+        "lat": -22.6143,
+        "lng": 51.4969,
+        "timestamp": "2026-12-12 22:38"
+      }
+    ],
+    "features": [
+      "malacca_transit",
+      "indian_ocean_transits",
+      "cape_route"
+    ],
+    "route_summary": "Following departure from Singapore anchorage on December 3, 2026, FLORIDA HIGHWAY transited westbound via the Malacca Strait into the Indian Ocean, routed south of Madagascar across the southern Indian Ocean toward the Cape of Good Hope en ",
+    "queried_at": "2026-12-19 05:50:39"
+  },
+  "372260000|2026-11-06|48.89,-125.95->2026-12-10|-5.55,110.62": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Singapore Strait",
+        "lat": 1.3055,
+        "lng": 104.3572,
+        "timestamp": "2026-12-03 10:48"
+      },
+      {
+        "name": "Departure Jakarta (Tanjung Priok)",
+        "lat": -6.1,
+        "lng": 106.88,
+        "timestamp": "2026-12-09 10:31"
+      }
+    ],
+    "features": [
+      "transpacific_westbound",
+      "south_china_sea_transit",
+      "singapore_strait",
+      "jakarta_call",
+      "java_sea_transit"
+    ],
+    "route_summary": "Departed Pacific Northwest waters in early November 2026, transited the North Pacific and South China Sea to the Singapore Strait (observed 2026-12-03), called at Jakarta (Tanjung Priok, departing 2026-12-09), and proceeded into the Java Se",
+    "queried_at": "2026-12-19 05:50:49"
+  },
+  "373033000|2026-11-24|-23.89,151.37->2026-12-12|35.42,139.82": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Port of Gladstone",
+        "lat": -23.8892,
+        "lng": 151.3722,
+        "timestamp": "2026-11-24 08:41"
+      },
+      {
+        "name": "Oita",
+        "lat": 33.28,
+        "lng": 131.68,
+        "timestamp": "2026-12-07 01:32"
+      },
+      {
+        "name": "Oita Departure",
+        "lat": 33.28,
+        "lng": 131.68,
+        "timestamp": "2026-12-09 02:32"
+      },
+      {
+        "name": "Off Kisarazu / Tokyo Bay",
+        "lat": 35.4202,
+        "lng": 139.8158,
+        "timestamp": "2026-12-12 01:59"
+      }
+    ],
+    "features": [
+      "direct_transpacific_route",
+      "australia_to_japan",
+      "oita_port_call",
+      "kisarazu_arrival"
+    ],
+    "route_summary": "Following departure from Gladstone, Australia on November 24, 2026, CAPE RAINBOW sailed a standard western Pacific bulk trade route to Japan, calling at Oita from December 7 to December 9 before proceeding to Tokyo Bay (off Kisarazu/Kimitsu",
+    "queried_at": "2026-12-19 05:51:00"
+  },
+  "372532000|2026-11-21|-32.9,151.77->2026-12-14|34.46,134.53": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Port of Newcastle Departure",
+        "lat": -32.9021,
+        "lng": 151.7705,
+        "timestamp": "2026-11-22 23:28"
+      },
+      {
+        "name": "Coral Sea",
+        "lat": -27.5509,
+        "lng": 154.0013,
+        "timestamp": "2026-11-24 18:46"
+      },
+      {
+        "name": "Bismarck Sea / Manus Island offshore",
+        "lat": -3.0317,
+        "lng": 146.1683,
+        "timestamp": "2026-12-02 00:00"
+      },
+      {
+        "name": "Port of Mizushima Arrival",
+        "lat": 34.4591,
+        "lng": 134.535,
+        "timestamp": "2026-12-09 13:00"
+      },
+      {
+        "name": "Port of Mizushima Departure",
+        "lat": 34.4591,
+        "lng": 134.535,
+        "timestamp": "2026-12-14 00:26"
+      }
+    ],
+    "features": [
+      "australia_japan_direct",
+      "coral_sea_transit",
+      "western_pacific",
+      "mizushima_discharge"
+    ],
+    "route_summary": "Following loading/departure at Newcastle, Australia on November 22, 2026, ENERGY PRIMAVERA navigated northward across the Coral Sea, passed east/northeast of Papua New Guinea into the Western Pacific Ocean, and proceeded directly to Mizushi",
+    "queried_at": "2026-12-19 05:51:09"
+  },
+  "357412000|2026-11-12|49.41,-127.23->2026-12-10|35.45,139.79": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "North Pacific Ocean (south of Kuril Islands / Kamchatka)",
+        "lat": 50.1633,
+        "lng": 157.345,
+        "timestamp": "2026-12-01 16:14"
+      }
+    ],
+    "features": [
+      "transpacific_great_circle",
+      "canada_to_japan"
+    ],
+    "route_summary": "Following departure from Roberts Bank, Canada, HAKUYO completed a standard great circle transpacific crossing across the North Pacific Ocean, transiting south of the Kamchatka/Kuril area on 2026-12-01 before arriving in Tokyo Bay, Japan on ",
+    "queried_at": "2026-12-19 05:51:16"
+  },
+  "352006600|2026-11-15|-32.65,152.68->2026-12-02|22.14,114.16": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "North of Papua New Guinea / Bismarck Sea transit",
+        "lat": -0.11,
+        "lng": 141.73,
+        "timestamp": "2026-11-23 23:47"
+      }
+    ],
+    "features": [
+      "australia_to_china",
+      "western_pacific_transit",
+      "equatorial_pacific"
+    ],
+    "route_summary": "Departed Newcastle, Australia (AU NTL) on 2026-11-15, transiting northbound across the Coral Sea, past northern Papua New Guinea (0.11° S, 141.73° E on Nov 23), and across the Philippine/South China Sea toward southern China / Hong Kong wat",
+    "queried_at": "2026-12-19 05:51:29"
+  },
+  "352005141|2026-11-13|-33.51,152.59->2026-12-09|-34.81,19.13": {
+    "corridor": "CAPE",
+    "confidence": "high",
+    "waypoints": [],
+    "features": [
+      "east_australia_departure",
+      "indian_ocean_transit",
+      "cape_of_good_hope_transit",
+      "bound_for_europe"
+    ],
+    "route_summary": "Vessel departed eastern Australia in mid-November 2026 bound for Gijon, Spain (ES GIJ), transiting non-stop across the southern Indian Ocean before reaching waters off Cape Agulhas, South Africa on 2026-12-09 via the Cape of Good Hope route",
+    "queried_at": "2026-12-19 05:51:41"
+  },
+  "431540000|2026-11-09|46.61,142.9->2026-11-14|35.4,139.65": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [],
+    "features": [
+      "sakhalin_to_japan",
+      "prigorodnoye_departure",
+      "tokyo_bay_arrival",
+      "lng_import_shuttle"
+    ],
+    "route_summary": "ENERGY LIBERTY departed the Prigorodnoye LNG terminal (Aniva Bay, Sakhalin, Russia) on 2026-11-09 and sailed the standard Sakhalin-to-Japan LNG shuttle route to Tokyo Bay, arriving on 2026-11-14. No intermediate AIS waypoints with verified ",
+    "queried_at": "2026-12-19 05:51:55"
+  },
+  "431540000|2026-11-21|33.99,133.25->2026-12-10|46.57,142.86": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Tsugaru Strait",
+        "lat": 41.372,
+        "lng": 140.318,
+        "timestamp": "2026-11-27 04:30"
+      },
+      {
+        "name": "Prigorodnoye",
+        "lat": 46.62,
+        "lng": 142.9,
+        "timestamp": "2026-11-28 12:00"
+      },
+      {
+        "name": "Prigorodnoye Departure",
+        "lat": 46.62,
+        "lng": 142.9,
+        "timestamp": "2026-11-29 13:47"
+      },
+      {
+        "name": "Sodegaura",
+        "lat": 35.467,
+        "lng": 139.983,
+        "timestamp": "2026-12-05 08:00"
+      },
+      {
+        "name": "Sodegaura Departure",
+        "lat": 35.467,
+        "lng": 139.983,
+        "timestamp": "2026-12-06 17:00"
+      }
+    ],
+    "features": [
+      "japan_inland_sea",
+      "tsugaru_strait",
+      "prigorodnoye_sakhalin",
+      "sodegaura_tokyo_bay",
+      "shuttle_route"
+    ],
+    "route_summary": "Following departure from Niihama, the vessel navigated via northern coastal Japan/Tsugaru Strait to Prigorodnoye (Sakhalin), unloaded/loaded roundtrip via Sodegaura (Tokyo Bay), and returned north to Prigorodnoye by December 10-11, 2026.",
+    "queried_at": "2026-12-19 05:52:02"
+  },
+  "636016327|2026-11-14|25.17,121.33->2026-11-19|33.7,136.45": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [],
+    "features": [
+      "taipei_departure",
+      "east_china_sea_transit",
+      "direct_japan_approach",
+      "nagoya_inbound"
+    ],
+    "route_summary": "Direct standard passage from Taipei, Taiwan to the Ise Bay/Nagoya approaches off the Kii Peninsula, Japan. No intermediate port calls or deviations were recorded between November 14 and November 19, 2026.",
+    "queried_at": "2026-12-19 05:52:13"
+  },
+  "352006615|2026-11-07|54.0,-131.26->2026-11-25|35.59,140.08": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [],
+    "features": [
+      "transpacific",
+      "canada_to_japan",
+      "open_ocean"
+    ],
+    "route_summary": "Bulk carrier SCARLET AKATSUKI completed a standard direct transpacific crossing from British Columbia waters (Dixon Entrance near Prince Rupert, Canada) to Tokyo Bay / Port of Chiba, Japan between November 7 and November 25, 2026, with no i",
+    "queried_at": "2026-12-19 05:52:22"
+  },
+  "636015173|2026-11-11|-38.76,173.34->2026-11-27|33.42,136.43": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Port of Nagoya",
+        "lat": 35.08,
+        "lng": 136.88,
+        "timestamp": "2026-11-22 21:01"
+      },
+      {
+        "name": "Port of Nagoya Departure",
+        "lat": 35.08,
+        "lng": 136.88,
+        "timestamp": "2026-11-23 06:05"
+      }
+    ],
+    "features": [
+      "transpacific_ocean_transit",
+      "south_to_north_pacific",
+      "direct_route"
+    ],
+    "route_summary": "Departed New Zealand waters heading northbound across the Western Pacific directly to Japan, calling at Nagoya on 2026-11-22 to 2026-11-23 before proceeding along the Japanese southern coast towards Tokyo Bay / Hitachinaka.",
+    "queried_at": "2026-12-19 05:52:27"
+  },
+  "636015173|2026-11-29|35.44,139.74->2026-12-17|48.26,-124.05": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Off Kashima / Choshi, Japan",
+        "lat": 35.6036,
+        "lng": 141.0154,
+        "timestamp": "2026-11-30 05:22"
+      },
+      {
+        "name": "Port of Hitachinaka, Japan",
+        "lat": 36.425,
+        "lng": 140.612,
+        "timestamp": "2026-12-01 20:12"
+      },
+      {
+        "name": "Pacific approach to Strait of Juan de Fuca",
+        "lat": 48.0367,
+        "lng": -125.266,
+        "timestamp": "2026-12-17 07:33"
+      },
+      {
+        "name": "Entrance to Strait of Juan de Fuca",
+        "lat": 48.4675,
+        "lng": -124.7148,
+        "timestamp": "2026-12-17 07:44"
+      }
+    ],
+    "features": [
+      "transpacific_great_circle",
+      "hitachinaka_departure",
+      "strait_of_juan_de_fuca_entry",
+      "tacoma_inbound"
+    ],
+    "route_summary": "Departed Tokyo Bay/Yokohama area on 2026-11-29, called at Hitachinaka, Japan (departing 2026-12-01 20:12 UTC), and executed a standard North Pacific crossing toward the Strait of Juan de Fuca bound for Tacoma, Washington.",
+    "queried_at": "2026-12-19 05:52:35"
   }
 }

@@ -1170,5 +1170,361 @@
     ],
     "route_summary": "Open-hatch bulk/general cargo carrier operating globally across East Asia, North America, the Caribbean, and South Asia. Departed Barranquilla, Colombia on November 6, 2026, routing across the Atlantic and around the Cape of Good Hope into ",
     "queried_at": "2026-12-19 01:43:13"
+  },
+  "351609000": {
+    "found": false,
+    "lat": null,
+    "lng": null,
+    "location": "Manila Anchorage, Philippines",
+    "date": "2026-12-16",
+    "destination": "PH MNL",
+    "corridor": "REGIONAL",
+    "features": [
+      "china_port_call",
+      "regional_feeder",
+      "philippines_port_call"
+    ],
+    "waypoints": [
+      {
+        "name": "Xiamen, China",
+        "lat": 24.4798,
+        "lng": 118.0894,
+        "timestamp": "2026-12-08"
+      },
+      {
+        "name": "Taiwan Strait",
+        "lat": 24.0,
+        "lng": 119.5,
+        "timestamp": "2026-12-14"
+      },
+      {
+        "name": "Manila Anchorage, Philippines",
+        "lat": 14.58,
+        "lng": 120.94,
+        "timestamp": "2026-12-16"
+      }
+    ],
+    "route_summary": "Operates as a regional car carrier / pure car and truck carrier (PCTC) primarily shuttling between southern Chinese coastal ports (Xiamen) and the Philippines (Manila) via the Taiwan Strait and South China Sea.",
+    "queried_at": "2026-12-19 05:47:21"
+  },
+  "351674000": {
+    "found": false,
+    "lat": null,
+    "lng": null,
+    "location": "Yellow Sea",
+    "date": "2026-12-18",
+    "destination": "Incheon, South Korea",
+    "corridor": "CHINA_COAST",
+    "features": [
+      "china_port_call",
+      "east_asia_regional",
+      "feeder_shuttle"
+    ],
+    "waypoints": [
+      {
+        "name": "Ningbo, China",
+        "lat": 29.8683,
+        "lng": 121.544,
+        "timestamp": "2026-12-15"
+      },
+      {
+        "name": "Shanghai, China",
+        "lat": 31.2304,
+        "lng": 121.4737,
+        "timestamp": "2026-12-16"
+      },
+      {
+        "name": "Incheon, South Korea",
+        "lat": 37.4563,
+        "lng": 126.7052,
+        "timestamp": "2026-12-18"
+      }
+    ],
+    "route_summary": "SUNNY LAUREL operates as an intra-East Asia feeder container ship (approx. 1,000 TEU), regularly shuttling between Chinese ports (such as Ningbo and Shanghai) and South Korean ports (including Incheon and Busan). Public AIS logs report depa",
+    "queried_at": "2026-12-19 05:47:21"
+  },
+  "351800000": {
+    "found": true,
+    "lat": -28.783,
+    "lng": 32.038,
+    "location": "Richards Bay, South Africa",
+    "date": "2026-12-18",
+    "destination": "Richards Bay, South Africa",
+    "corridor": "REGIONAL",
+    "features": [
+      "china_port_call",
+      "indian_ocean_transit",
+      "asia_africa_bulk_trade"
+    ],
+    "waypoints": [
+      {
+        "name": "Tieshan, China",
+        "lat": 21.491,
+        "lng": 109.547,
+        "timestamp": "2026-11-14"
+      },
+      {
+        "name": "Richards Bay, South Africa",
+        "lat": -28.783,
+        "lng": 32.038,
+        "timestamp": "2026-12-12"
+      }
+    ],
+    "route_summary": "Operates as a dedicated wood chip carrier between East/Southeast Asia and Southern Africa/Oceania. Departed Tieshan (China) on 2026-11-14 and arrived at Richards Bay (South Africa) on 2026-12-12, where she remains moored at the dry bulk ter",
+    "queried_at": "2026-12-19 05:47:21"
+  },
+  "351962000": {
+    "found": false,
+    "lat": null,
+    "lng": null,
+    "location": "Indonesia / Java Sea (en route from Kaohsiung to Taboneo)",
+    "date": "2026-12-18",
+    "destination": "ID TAB (Taboneo Anchorage, Indonesia)",
+    "corridor": "REGIONAL",
+    "features": [
+      "east_asia_regional",
+      "southeast_asia_trade",
+      "taiwan_port_call",
+      "indonesia_port_call",
+      "japan_korea_trade"
+    ],
+    "waypoints": [
+      {
+        "name": "Nakatsu, Japan",
+        "lat": 33.9287,
+        "lng": 130.9361,
+        "timestamp": "2026-11-28"
+      },
+      {
+        "name": "Kaohsiung, Taiwan",
+        "lat": 22.6273,
+        "lng": 120.3014,
+        "timestamp": "2026-12-12"
+      },
+      {
+        "name": "Taboneo Anchorage, Indonesia",
+        "lat": -3.7,
+        "lng": 114.45,
+        "timestamp": "2026-12-19"
+      }
+    ],
+    "route_summary": "ORIENTAL EMERALD operates primarily in intra-Asian and East/Southeast Asia regional trade, regularly calling at ports across Japan (Nakatsu, Tsukinokawa, Tobata), South Korea (Pohang), Vietnam (Quy Nhon), Taiwan (Kaohsiung), and Indonesia (",
+    "queried_at": "2026-12-19 05:47:21"
+  },
+  "352001171": {
+    "found": true,
+    "lat": -37.0,
+    "lng": -47.0,
+    "location": "South Atlantic Ocean (en route from Recalada / Timbúes towards Cape of Good Hope",
+    "date": "2026-12-06",
+    "destination": "Phu My, Vietnam",
+    "corridor": "CAPE",
+    "features": [
+      "cape_detour",
+      "south_atlantic_transit",
+      "grain_trade_south_america_to_asia"
+    ],
+    "waypoints": [
+      {
+        "name": "Timbúes / San Martin, Argentina",
+        "lat": -32.6667,
+        "lng": -60.7167,
+        "timestamp": "2026-12-04"
+      },
+      {
+        "name": "Recalada Anchorage, Argentina",
+        "lat": -35.12,
+        "lng": -55.72,
+        "timestamp": "2026-12-04"
+      },
+      {
+        "name": "South Atlantic (Tristan da Cunha EEZ)",
+        "lat": -37.0,
+        "lng": -47.0,
+        "timestamp": "2026-12-06"
+      }
+    ],
+    "route_summary": "The Ultramax bulk carrier WISTERIA loaded grain in the Argentine River Plate terminals (Timbúes / Recalada) in early December 2026 and is undertaking a transoceanic Cape of Good Hope passage across the South Atlantic towards Southeast Asia,",
+    "queried_at": "2026-12-19 05:47:21"
+  },
+  "352001246": {
+    "found": true,
+    "lat": 29.9523,
+    "lng": -90.1431,
+    "location": "Port of New Orleans / Mississippi River, United States",
+    "date": "2026-12-15",
+    "destination": "Baton Rouge, United States",
+    "corridor": "REGIONAL",
+    "features": [
+      "gulf_of_mexico_transit",
+      "caribbean_trade",
+      "us_gulf_river_ports"
+    ],
+    "waypoints": [
+      {
+        "name": "Puerto Santo Tomas de Castilla, Guatemala",
+        "lat": 15.695,
+        "lng": -88.618,
+        "timestamp": "2026-12-09"
+      },
+      {
+        "name": "Off Roatan, Honduras",
+        "lat": 16.3,
+        "lng": -86.5,
+        "timestamp": "2026-12-10"
+      },
+      {
+        "name": "New Orleans, United States",
+        "lat": 29.9523,
+        "lng": -90.1431,
+        "timestamp": "2026-12-15"
+      }
+    ],
+    "route_summary": "The vessel operates primarily in transatlantic, South American, and Caribbean / US Gulf bulk trading patterns. Recent port rotations include Itacoatiara (Brazil), Puerto Santo Tomas de Castilla (Guatemala), and transits up the Mississippi R",
+    "queried_at": "2026-12-19 05:47:21"
+  },
+  "352001293": {
+    "found": true,
+    "lat": 37.574,
+    "lng": 122.979,
+    "location": "North China / Yellow Sea approaching Bohai Bay",
+    "date": "2026-12-18",
+    "destination": "Jingtang (CNJTG), China",
+    "corridor": "CHINA_COAST",
+    "features": [
+      "china_port_call",
+      "australia_china_iron_ore_coal_shuttle"
+    ],
+    "waypoints": [
+      {
+        "name": "Caofeidian, China",
+        "lat": 38.93,
+        "lng": 118.5,
+        "timestamp": "2026-11-11"
+      },
+      {
+        "name": "Geraldton, Australia",
+        "lat": -28.78,
+        "lng": 114.6,
+        "timestamp": "2026-11-30"
+      },
+      {
+        "name": "Yellow Sea / Bohai approach",
+        "lat": 37.574,
+        "lng": 122.979,
+        "timestamp": "2026-12-18"
+      }
+    ],
+    "route_summary": "The Post-Panamax bulk carrier GREEN POWER operates in regular trans-oceanic bulk trade connecting Western Australia (Geraldton) and Bohai Bay, Northern China (Caofeidian and Jingtang). The vessel transits the standard Western Australia–East",
+    "queried_at": "2026-12-19 05:47:21"
+  },
+  "352001316": {
+    "found": true,
+    "lat": -19.8484,
+    "lng": 148.0942,
+    "location": "Coral Sea / Great Barrier Reef, off Abbot Point, Australia",
+    "date": "2026-12-13",
+    "destination": "Hong Kong",
+    "corridor": "REGIONAL",
+    "features": [
+      "china_port_call",
+      "australia_transit",
+      "southeast_asia_transit"
+    ],
+    "waypoints": [
+      {
+        "name": "Taizhou / Zhoushan, China",
+        "lat": 31.2203,
+        "lng": 122.6035,
+        "timestamp": "2026-11-12"
+      },
+      {
+        "name": "Abbot Point, Australia",
+        "lat": -19.88,
+        "lng": 148.08,
+        "timestamp": "2026-12-10"
+      },
+      {
+        "name": "Coral Sea (departing Abbot Point)",
+        "lat": -19.8484,
+        "lng": 148.0942,
+        "timestamp": "2026-12-13"
+      }
+    ],
+    "route_summary": "MAINE SOLEIL is a Post-Panamax/Kamsarmax bulk carrier operating primarily in worldwide dry bulk trade with recent activity focusing on trans-Pacific/Asia-Pacific routes. Recent voyages include calling along the China coast (Zhoushan/Taizhou",
+    "queried_at": "2026-12-19 05:47:21"
+  },
+  "352001445": {
+    "found": true,
+    "lat": 33.9693,
+    "lng": 133.2635,
+    "location": "Niihama / Itozaki anchorage, Inland Sea, Japan",
+    "date": "2026-12-11",
+    "destination": "Onomichi-Itozaki, Japan",
+    "corridor": "REGIONAL",
+    "features": [
+      "regional_east_asia_trade",
+      "japan_inland_sea_coastal",
+      "southeast_asia_calls"
+    ],
+    "waypoints": [
+      {
+        "name": "Niihama, Japan",
+        "lat": 33.9693,
+        "lng": 133.2635,
+        "timestamp": "2026-12-08"
+      },
+      {
+        "name": "Itozaki Anchorage, Japan",
+        "lat": 34.39,
+        "lng": 133.12,
+        "timestamp": "2026-12-11"
+      }
+    ],
+    "route_summary": "The vessel primarily operates on regional short-sea cargo routes within East Asia and Southeast Asia, regularly calling at ports across the Inland Sea of Japan (including Higashiharima, Niihama, and Onomichi-Itozaki) alongside regional rout",
+    "queried_at": "2026-12-19 05:47:21"
+  },
+  "352001447": {
+    "found": true,
+    "lat": 2.1285,
+    "lng": 102.0645,
+    "location": "Malacca Strait",
+    "date": "2026-12-13",
+    "destination": "Vadinar, India",
+    "corridor": "INDIA_ME",
+    "features": [
+      "india_coast",
+      "korea_transit",
+      "malacca_transit",
+      "south_china_sea_transit"
+    ],
+    "waypoints": [
+      {
+        "name": "Vadinar Anchorage, India",
+        "lat": 22.46,
+        "lng": 69.72,
+        "timestamp": "2026-11-15"
+      },
+      {
+        "name": "Incheon, South Korea",
+        "lat": 37.337,
+        "lng": 126.607,
+        "timestamp": "2026-12-01"
+      },
+      {
+        "name": "South China Sea",
+        "lat": 9.333,
+        "lng": 110.272,
+        "timestamp": "2026-12-11"
+      },
+      {
+        "name": "Malacca Strait",
+        "lat": 2.1285,
+        "lng": 102.0645,
+        "timestamp": "2026-12-13"
+      }
+    ],
+    "route_summary": "LUPINUS PLANET operates regular long-haul LPG trade voyages connecting East Asian import hubs (such as Incheon and Yeosu in South Korea) with West Coast India (Vadinar Terminal) via the Malacca Strait and Indian Ocean corridors.",
+    "queried_at": "2026-12-19 05:47:21"
   }
 }
