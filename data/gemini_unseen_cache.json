@@ -2304,5 +2304,368 @@
     ],
     "route_summary": "Following transpacific and East Asian operations, the vessel transited through the Malacca Strait in early December 2026 en route to Bangladesh, subsequently arriving and anchoring at Chittagong Roads in mid-December 2026.",
     "queried_at": "2026-12-19 20:03:07"
+  },
+  "352002711": {
+    "found": true,
+    "lat": 8.8872,
+    "lng": 122.4296,
+    "location": "Sulu Sea / Philippine Waters (en route Kemaman, Malaysia)",
+    "date": "2026-12-19",
+    "destination": "Kemaman, Malaysia",
+    "corridor": "REGIONAL",
+    "features": [
+      "southeast_asia_regional_trade",
+      "philippines_port_calls",
+      "brunei_port_calls",
+      "malaysia_transit"
+    ],
+    "waypoints": [
+      {
+        "name": "Muara, Brunei",
+        "lat": 4.97,
+        "lng": 115.07,
+        "timestamp": "2026-12-13"
+      },
+      {
+        "name": "Batangas, Philippines",
+        "lat": 13.75,
+        "lng": 121.05,
+        "timestamp": "2026-12-16"
+      },
+      {
+        "name": "Cebu, Philippines",
+        "lat": 10.31,
+        "lng": 123.91,
+        "timestamp": "2026-12-18"
+      }
+    ],
+    "route_summary": "SIGAS INGRID operates strictly as a regional LPG feeder tanker across Southeast Asia, shuttling regularly between terminals in Brunei (Muara / Pulau Muara Besar), the Philippines (Batangas, Sariaya, Castañas, Cebu), and Peninsular Malaysia ",
+    "queried_at": "2026-12-19 23:33:31"
+  },
+  "352002718": {
+    "found": true,
+    "lat": 21.7341,
+    "lng": 108.5782,
+    "location": "Port of Qinzhou, China",
+    "date": "2026-12-10",
+    "destination": "KAOHSIUNG",
+    "corridor": "CHINA_COAST",
+    "features": [
+      "china_port_call"
+    ],
+    "waypoints": [
+      {
+        "name": "Port of Qinzhou",
+        "lat": 21.7341,
+        "lng": 108.5782,
+        "timestamp": "2026-12-10"
+      },
+      {
+        "name": "Kaohsiung",
+        "lat": 22.61,
+        "lng": 120.28,
+        "timestamp": "2026-12-17"
+      }
+    ],
+    "route_summary": "Vessel was tracked calling at the port of Qinzhou along the southern coast of China before transiting through the South China Sea / Taiwan Strait corridor to arrive at the port of Kaohsiung.",
+    "queried_at": "2026-12-19 23:33:31"
+  },
+  "352002742": {
+    "found": true,
+    "lat": -1.5,
+    "lng": -48.75,
+    "location": "Vila do Conde / Barcarena, Brazil",
+    "date": "2026-12-16",
+    "destination": "Singapore (SGSIN)",
+    "corridor": "CAPE",
+    "features": [
+      "transatlantic_transit",
+      "cape_route"
+    ],
+    "waypoints": [
+      {
+        "name": "Vila do Conde",
+        "lat": -1.54,
+        "lng": -48.75,
+        "timestamp": "2026-12-11"
+      },
+      {
+        "name": "Singapore",
+        "lat": 1.29,
+        "lng": 103.85,
+        "timestamp": "2027-01-29"
+      }
+    ],
+    "route_summary": "The bulk carrier departed Vila do Conde, Brazil on 2026-12-11 bound for Singapore via the South Atlantic and Cape of Good Hope corridor, carrying a laden draught of 13.5 m. Historical operations consist of standard global bulk trade between",
+    "queried_at": "2026-12-19 23:33:31"
+  },
+  "352002746": {
+    "found": true,
+    "lat": 37.0,
+    "lng": 3.0,
+    "location": "Western Mediterranean Sea",
+    "date": "2026-12-17",
+    "destination": "Venezia, Italy",
+    "corridor": "CAPE",
+    "features": [
+      "cape_detour",
+      "india_coast"
+    ],
+    "waypoints": [
+      {
+        "name": "Mumbai, India",
+        "lat": 18.9438,
+        "lng": 72.8387,
+        "timestamp": "2026-10-01"
+      },
+      {
+        "name": "Mombasa, Kenya",
+        "lat": -4.0435,
+        "lng": 39.6682,
+        "timestamp": "2026-11-08"
+      },
+      {
+        "name": "Richards Bay, South Africa",
+        "lat": -28.7963,
+        "lng": 32.0383,
+        "timestamp": "2026-11-24"
+      },
+      {
+        "name": "Algeciras Anchorage, Spain",
+        "lat": 36.1408,
+        "lng": -5.4562,
+        "timestamp": "2026-12-15"
+      }
+    ],
+    "route_summary": "The vessel operates on international bulk trade routes connecting East Asia, the Indian subcontinent (Mumbai), East/South Africa, and Southern Europe. Following a voyage from Mombasa to Richards Bay, South Africa, the vessel rounded the Cap",
+    "queried_at": "2026-12-19 23:33:31"
+  },
+  "352002877": {
+    "found": true,
+    "lat": -25.5,
+    "lng": -48.5,
+    "location": "South Atlantic Ocean (en route from Paranagua)",
+    "date": "2026-12-09",
+    "destination": "Cigading, Indonesia",
+    "corridor": "CAPE",
+    "features": [
+      "cape_detour",
+      "china_port_call",
+      "middle_east_transit"
+    ],
+    "waypoints": [
+      {
+        "name": "Paranagua",
+        "lat": -25.5,
+        "lng": -48.5,
+        "timestamp": "2026-12-09"
+      },
+      {
+        "name": "Cigading",
+        "lat": -6.01,
+        "lng": 105.95,
+        "timestamp": "2027-01-08"
+      }
+    ],
+    "route_summary": "The vessel operates standard international dry-bulk trade routes (Kamsarmax class), notably trading agricultural and mineral commodities between South America (Paranagua, Brazil; Bahia Blanca, Argentina), the Middle East (Jebel Ali, UAE), C",
+    "queried_at": "2026-12-19 23:33:31"
+  },
+  "352002887": {
+    "found": true,
+    "lat": 1.0,
+    "lng": -88.0,
+    "location": "South America West Coast / Equatorial Eastern Pacific",
+    "date": "2026-12-17",
+    "destination": "Balboa, Panama (PA BLB)",
+    "corridor": "PANAMA",
+    "features": [
+      "transpacific_transit",
+      "south_america_west_coast",
+      "panama_approach"
+    ],
+    "waypoints": [
+      {
+        "name": "Chiba, Japan",
+        "lat": 35.6,
+        "lng": 140.1,
+        "timestamp": "2026-10-29"
+      },
+      {
+        "name": "North Pacific Ocean (Off Honshu)",
+        "lat": 35.2995,
+        "lng": 141.2356,
+        "timestamp": "2026-10-29"
+      },
+      {
+        "name": "Matarani, Peru",
+        "lat": -17.0033,
+        "lng": -72.1117,
+        "timestamp": "2026-12-14"
+      },
+      {
+        "name": "Off West Coast South America",
+        "lat": 1.0,
+        "lng": -88.0,
+        "timestamp": "2026-12-17"
+      }
+    ],
+    "route_summary": "Handysize bulk carrier operating primarily in transpacific and regional Asian trades (historically East Asia, South East Asia, South Asia, and Australia). Completed a transpacific passage from Chiba/Fukuyama, Japan across the Pacific to Mat",
+    "queried_at": "2026-12-19 23:33:31"
+  },
+  "352002915": {
+    "found": true,
+    "lat": 23.0,
+    "lng": 70.0,
+    "location": "Mundra Anchorage, Gulf of Kutch, West Coast India",
+    "date": "2026-12-18",
+    "destination": "MUNDRA",
+    "corridor": "INDIA_ME",
+    "features": [
+      "india_coast",
+      "gulf_of_kutch",
+      "regional_transit"
+    ],
+    "waypoints": [
+      {
+        "name": "Visakhapatnam",
+        "lat": 17.6868,
+        "lng": 83.2185,
+        "timestamp": "2026-12-01"
+      },
+      {
+        "name": "Mundra Anchorage",
+        "lat": 23.0,
+        "lng": 70.0,
+        "timestamp": "2026-12-15"
+      }
+    ],
+    "route_summary": "The vessel completed a coastal passage around the Indian subcontinent departing Visakhapatnam on 2026-12-01 and arriving at the Mundra Anchorage / Gulf of Kutch on 2026-12-15, where it remains at anchor.",
+    "queried_at": "2026-12-19 23:33:31"
+  },
+  "352002937": {
+    "found": true,
+    "lat": 3.7933,
+    "lng": 92.0533,
+    "location": "Andaman Sea / Northern Indian Ocean",
+    "date": "2026-12-04",
+    "destination": "To be nominated",
+    "corridor": "CAPE",
+    "features": [
+      "cape_detour",
+      "gulf_of_mexico_transit",
+      "panama_canal_transit"
+    ],
+    "waypoints": [
+      {
+        "name": "Panama Canal / Balboa",
+        "lat": 8.95,
+        "lng": -79.56,
+        "timestamp": "2026-08-17"
+      },
+      {
+        "name": "Singapore",
+        "lat": 1.29,
+        "lng": 103.85,
+        "timestamp": "2026-09-21"
+      },
+      {
+        "name": "Indian Ocean (South of Mauritius)",
+        "lat": -19.838,
+        "lng": 56.907,
+        "timestamp": "2026-09-30"
+      },
+      {
+        "name": "Port Neches / Beaumont, US Gulf",
+        "lat": 29.98,
+        "lng": -93.96,
+        "timestamp": "2026-10-28"
+      },
+      {
+        "name": "Andaman Sea / Indian Ocean",
+        "lat": 3.7933,
+        "lng": 92.0533,
+        "timestamp": "2026-12-04"
+      }
+    ],
+    "route_summary": "FUTURE JAPAN is a 2023-built VLGC/LPG tanker operating global long-haul voyages between the US Gulf (Port Neches/Beaumont), the Caribbean/Panama, and Asian hubs via the Indian Ocean and Cape of Good Hope corridor.",
+    "queried_at": "2026-12-19 23:33:31"
+  },
+  "352003006": {
+    "found": true,
+    "lat": 34.4536,
+    "lng": 133.4245,
+    "location": "Port of Fukuyama, Japan",
+    "date": "2026-12-15",
+    "destination": "FUKUYAMA, JAPAN",
+    "corridor": "REGIONAL",
+    "features": [
+      "southeast_asia_transit",
+      "japan_port_call",
+      "regional_trade"
+    ],
+    "waypoints": [
+      {
+        "name": "Strait of Singapore",
+        "lat": 1.25,
+        "lng": 103.85,
+        "timestamp": "2026-11-24"
+      },
+      {
+        "name": "Inland Sea / Port of Fukuyama approach",
+        "lat": 34.2135,
+        "lng": 133.2718,
+        "timestamp": "2026-12-10"
+      },
+      {
+        "name": "Fukuyama, Hiroshima",
+        "lat": 34.4536,
+        "lng": 133.4245,
+        "timestamp": "2026-12-15"
+      }
+    ],
+    "route_summary": "ATHENA HOPE operates primarily in regional Asian dry cargo trading between Southeast Asia (Singapore/Malaysia straits corridor) and Japanese ports (such as Yatsushiro and Fukuyama). No transits through the Arctic NSR, Suez, or Cape routes w",
+    "queried_at": "2026-12-19 23:33:31"
+  },
+  "352003032": {
+    "found": true,
+    "lat": 36.85,
+    "lng": 35.91,
+    "location": "Toros Anchorage, Turkey (East Mediterranean)",
+    "date": "2026-12-19",
+    "destination": "TR TGT (Toros)",
+    "corridor": "REGIONAL",
+    "features": [
+      "transatlantic_transit",
+      "mediterranean_transit",
+      "us_gulf_port_call"
+    ],
+    "waypoints": [
+      {
+        "name": "New Orleans (US MSY)",
+        "lat": 29.95,
+        "lng": -90.07,
+        "timestamp": "2026-11-24"
+      },
+      {
+        "name": "Straits of Florida / North Atlantic",
+        "lat": 25.81,
+        "lng": -77.52,
+        "timestamp": "2026-11-28"
+      },
+      {
+        "name": "Strait of Gibraltar",
+        "lat": 35.98,
+        "lng": -5.35,
+        "timestamp": "2026-12-12"
+      },
+      {
+        "name": "Toros Anchorage (TR TGT)",
+        "lat": 36.85,
+        "lng": 35.91,
+        "timestamp": "2026-12-19"
+      }
+    ],
+    "route_summary": "SANTA BRISA is an Ultramax bulk carrier engaged in transatlantic dry bulk trade. The vessel departed New Orleans in late November 2026, crossed the Atlantic via the Straits of Florida, transited the Strait of Gibraltar into the Mediterranea",
+    "queried_at": "2026-12-19 23:33:31"
   }
 }

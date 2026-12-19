@@ -2242,5 +2242,278 @@
     ],
     "route_summary": "Following departure from the Singapore Strait on 2026-11-06 bound for South Africa, the vessel transited across the southern Indian Ocean to Saldanha Bay (ZA SDB), departing Saldanha on 2026-11-28 laden for Qingdao, rounding the Cape of Goo",
     "queried_at": "2026-12-19 20:08:17"
+  },
+  "352586000|2026-11-13|49.38,-7.28->2026-11-28|39.24,-76.55": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [],
+    "features": [
+      "transatlantic",
+      "direct_transit"
+    ],
+    "route_summary": "Direct westbound North Atlantic crossing from the Western Approaches / Celtic Sea to Baltimore, MD, US with no intermediate port calls or canal transits.",
+    "queried_at": "2026-12-19 23:38:05"
+  },
+  "431006685|2026-12-04|37.54,137.81->2026-12-12|40.53,141.55": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [],
+    "features": [
+      "domestic_coastal_japan",
+      "tsugaru_strait_or_coastal_honshu"
+    ],
+    "route_summary": "SUMISE MARU NO. 23 is a Japanese domestic coastal cement carrier operating exclusively in Japanese home waters. The vessel navigated coastal domestic routes between the Sea of Japan off the Noto Peninsula/Toyama Bay (37.54°N, 137.81°E) and ",
+    "queried_at": "2026-12-19 23:38:12"
+  },
+  "374778000|2026-11-10|33.1,-119.34->2026-12-09|37.36,137.61": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Port of Kawasaki, Japan",
+        "lat": 35.516,
+        "lng": 139.75,
+        "timestamp": "2026-12-04 02:43"
+      },
+      {
+        "name": "Port of Kawasaki departure, Japan",
+        "lat": 35.516,
+        "lng": 139.75,
+        "timestamp": "2026-12-05 13:07"
+      }
+    ],
+    "features": [
+      "transpacific_transit",
+      "port_call_kawasaki",
+      "en_route_toyamashin"
+    ],
+    "route_summary": "Following departure from the Los Angeles / Long Beach area on 2026-11-10, CORE IMPERIAL completed a standard Great Circle transpacific crossing to Japan. The vessel arrived at the Port of Kawasaki on 2026-12-04 02:43 UTC, departed on 2026-1",
+    "queried_at": "2026-12-19 23:38:26"
+  },
+  "538007093|2026-11-07|27.81,-97.4->2026-12-18|35.48,139.94": {
+    "corridor": "PANAMA",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Panama Canal Pacific Anchorage",
+        "lat": 8.8172,
+        "lng": -79.5862,
+        "timestamp": "2026-11-17 05:26"
+      }
+    ],
+    "features": [
+      "gulf_of_mexico_transit",
+      "panama_canal_transit",
+      "transpacific_east_to_west"
+    ],
+    "route_summary": "Departed Corpus Christi, Texas on November 7, 2026, transited southbound through the Panama Canal, and cleared the Panama Canal Pacific Anchorage on November 17, 2026 before transiting across the Pacific Ocean directly to Tokyo Bay (Sodegau",
+    "queried_at": "2026-12-19 23:38:48"
+  },
+  "636021626|2026-11-06|-34.91,19.33->2026-11-27|1.29,103.99": {
+    "corridor": "CAPE",
+    "confidence": "high",
+    "waypoints": [],
+    "features": [
+      "cape_of_good_hope_transit",
+      "trans_indian_ocean",
+      "singapore_strait_arrival"
+    ],
+    "route_summary": "The vessel departed south of the Cape of Good Hope, South Africa on 2026-11-06 and completed a direct trans-Indian Ocean passage bound for Singapore/East Asia, arriving off the Singapore Strait on 2026-11-27 without intermediate port calls.",
+    "queried_at": "2026-12-19 23:38:57"
+  },
+  "352002842|2026-11-09|34.14,132.85->2026-11-14|25.24,121.04": {
+    "corridor": "STANDARD",
+    "confidence": "low",
+    "waypoints": [],
+    "features": [
+      "japan_inland_sea_to_taiwan_strait",
+      "low_terrestrial_ais_coverage"
+    ],
+    "route_summary": "Vessel departed the Seto Inland Sea near Imabari/Kure, Japan on 2026-11-09 and proceeded southwest towards the northern Taiwan Strait/East China Sea near northwest Taiwan by 2026-11-14. No intermediate port calls or publicly verifiable wayp",
+    "queried_at": "2026-12-19 23:39:01"
+  },
+  "352002842|2026-11-14|25.24,121.04->2026-11-21|1.22,103.91": {
+    "corridor": "CHINA_COAST",
+    "confidence": "low",
+    "waypoints": [],
+    "features": [
+      "taiwan_strait_departure",
+      "south_china_sea_transit",
+      "singapore_strait_arrival"
+    ],
+    "route_summary": "Vessel departed waters north of the Taiwan Strait on 2026-11-14 heading southbound through the South China Sea toward the Singapore Strait / Malacca Strait approach en route to Dumai (ID DUM), arriving off Singapore by 2026-11-21 without co",
+    "queried_at": "2026-12-19 23:39:06"
+  },
+  "352236000|2026-11-08|33.19,135.82->2026-11-20|13.7,100.57": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Japan Coast / Kii Peninsula",
+        "lat": 33.1889,
+        "lng": 135.8169,
+        "timestamp": "2026-11-08 22:19"
+      },
+      {
+        "name": "Sahathai Coastal Seaport / Bangkok, Thailand",
+        "lat": 13.7045,
+        "lng": 100.5729,
+        "timestamp": "2026-11-20 22:59"
+      }
+    ],
+    "features": [
+      "japan_to_thailand",
+      "direct_transit",
+      "south_china_sea",
+      "gulf_of_thailand"
+    ],
+    "route_summary": "Vessel ASIAN JOY departed southern Japan off the Kii Peninsula on 2026-11-08 and navigated a standard South China Sea / Gulf of Thailand maritime corridor directly to the Bangkok port area (Sahathai Coastal Seaport), arriving on 2026-11-20 ",
+    "queried_at": "2026-12-19 23:39:13"
+  },
+  "352236000|2026-11-27|13.7,100.58->2026-12-13|35.57,140.01": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Bangkok Departure",
+        "lat": 13.7034,
+        "lng": 100.5757,
+        "timestamp": "2026-11-30 13:56"
+      },
+      {
+        "name": "East China Sea / Ryukyu Archipelago Area",
+        "lat": 28.31,
+        "lng": 130.445,
+        "timestamp": "2026-12-10 11:55"
+      },
+      {
+        "name": "Chiba Anchorage / Arrival",
+        "lat": 35.5672,
+        "lng": 140.0086,
+        "timestamp": "2026-12-13 08:59"
+      }
+    ],
+    "features": [
+      "gulf_of_thailand",
+      "south_china_sea",
+      "luzon_strait",
+      "east_china_sea",
+      "ryukyu_islands"
+    ],
+    "route_summary": "Vessel departed Bangkok, Thailand on 2026-11-30, followed the standard maritime corridor through the Gulf of Thailand, South China Sea, and Luzon Strait into the East China Sea (passing near Amami Oshima / northern Ryukyu Islands around 28°",
+    "queried_at": "2026-12-19 23:39:20"
+  },
+  "352006380|2026-11-12|18.91,-106.85->2026-11-26|-23.49,-70.78": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [],
+    "features": [
+      "trans-pacific-coastal",
+      "direct-open-ocean-transit",
+      "eastern-pacific"
+    ],
+    "route_summary": "CL KIBOU departed the US Pacific Northwest (Portland, OR) on 2026-11-05 bound for Antofagasta, Chile. The vessel passed off western Mexico on 2026-11-12 (18.9052 N, 106.8460 W) and transited directly south-southeast across the Eastern Pacif",
+    "queried_at": "2026-12-19 23:39:29"
+  },
+  "352004892|2026-11-06|34.09,133.02->2026-11-28|6.0,116.08": {
+    "corridor": "CHINA_COAST",
+    "confidence": "medium",
+    "waypoints": [
+      {
+        "name": "Imabari / Seto Inland Sea",
+        "lat": 34.0931,
+        "lng": 133.0239,
+        "timestamp": "2026-11-06 00:00"
+      },
+      {
+        "name": "Kota Kinabalu (MY BKI)",
+        "lat": 5.9982,
+        "lng": 116.0811,
+        "timestamp": "2026-11-28 08:22"
+      }
+    ],
+    "features": [
+      "japan_to_borneo",
+      "east_china_sea",
+      "south_china_sea"
+    ],
+    "route_summary": "Departed Japan (Seto Inland Sea) in early November 2026 and proceeded southwards via the East China Sea and South China Sea corridors directly to Kota Kinabalu (Sabah, Malaysia), arriving on November 28, 2026.",
+    "queried_at": "2026-12-19 23:39:36"
+  },
+  "636025233|2026-11-09|37.47,126.59->2026-12-06|46.38,-124.58": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Dangjin, South Korea",
+        "lat": 36.993,
+        "lng": 126.602,
+        "timestamp": "2026-11-10 00:00"
+      },
+      {
+        "name": "Gamcheon / Busan, South Korea",
+        "lat": 35.074,
+        "lng": 129.006,
+        "timestamp": "2026-11-14 20:00"
+      }
+    ],
+    "features": [
+      "transpacific",
+      "south_korea_calls",
+      "columbia_river_approach"
+    ],
+    "route_summary": "Following departure from Incheon on November 9-10, 2026, VOLARE called at Dangjin before proceeding to Gamcheon/Busan, South Korea (arrived November 14, stayed ~3.2 days). The vessel then conducted a standard Transpacific crossing directly ",
+    "queried_at": "2026-12-19 23:39:43"
+  },
+  "309739000|2026-11-06|46.04,142.61->2026-11-14|32.32,136.24": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Prigorodnoye (Sakhalin)",
+        "lat": 46.0393,
+        "lng": 142.6069,
+        "timestamp": "2026-11-06 00:00"
+      },
+      {
+        "name": "Off south coast of Honshu / Sea of Kumano approach",
+        "lat": 32.3232,
+        "lng": 136.2389,
+        "timestamp": "2026-11-14 05:59"
+      }
+    ],
+    "features": [
+      "sakhalin_lng",
+      "prigorodnoye_departure",
+      "japan_lng_import",
+      "direct_nw_pacific_transit"
+    ],
+    "route_summary": "Following departure from the Prigorodnoye LNG terminal on Sakhalin on November 5–6, 2026, CYGNUS PASSAGE followed a standard direct route southbound through the northwest Pacific / Sea of Japan towards Japanese discharge terminals (en route",
+    "queried_at": "2026-12-19 23:39:57"
+  },
+  "309739000|2026-11-29|35.25,139.77->2026-12-07|46.07,142.61": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [],
+    "features": [
+      "japan_to_sakhalin",
+      "tokyo_bay_departure",
+      "prigorodnoye_arrival",
+      "direct_transit"
+    ],
+    "route_summary": "CYGNUS PASSAGE departed Tokyo Bay (Yokohama) on 2026-11-29 and performed a direct northbound transit along Japan to Prigorodnoye (Sakhalin II LNG terminal) in Aniva Bay, Russia, arriving on 2026-12-07.",
+    "queried_at": "2026-12-19 23:40:06"
+  },
+  "357530000|2026-11-07|29.34,-93.68->2026-11-23|50.34,0.22": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [],
+    "features": [
+      "transatlantic",
+      "gulf_of_mexico_to_english_channel",
+      "open_ocean_transit"
+    ],
+    "route_summary": "The vessel conducted a standard direct transatlantic voyage from the US Gulf Coast (Sabine Pass / Galveston area) across the North Atlantic to the English Channel and the southern North Sea, destined for Terneuzen and Sluiskil, Netherlands,",
+    "queried_at": "2026-12-19 23:40:10"
   }
 }
