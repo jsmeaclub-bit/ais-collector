@@ -590,8 +590,9 @@ def try_known_canal_shortcut(p1, p2, subdivide_fn=None):
         d2_e = haversine_nm(p2, e_pt)
         d1_e = haversine_nm(p1, e_pt)
         d2_w = haversine_nm(p2, w_pt)
-        we_ok = (d1_w <= r and d2_e <= r)
-        ew_ok = (d1_e <= r and d2_w <= r)
+        # 始点と終点が運河の反対側にある場合のみ発動（同じ湾内・河川内での誤発火を防止）
+        we_ok = (d1_w <= r and d2_e <= r and d1_w < d1_e and d2_e < d2_w)
+        ew_ok = (d1_e <= r and d2_w <= r and d1_e < d1_w and d2_w < d2_e)
         if not (we_ok or ew_ok):
             continue
         # 両方向が半径内の場合は進行方向（距離合計が短い側）を選択し、逆走ジグザグを防止
@@ -631,4 +632,27 @@ def query_gemini_route_error_fallback(
         prev_dest=prev_dest,
         curr_dest=curr_dest,
         sparse_zones=zones,
+    )
+
+
+# ==============================================================================
+# ③ スエズ運河通過ルート案の個別検証（Gemini Web/AIS 補完）
+# ==============================================================================
+def query_gemini_suez_verification(
+    mmsi, ship_info, t1, p1, t2, p2, prev_dest="", curr_dest=""
+):
+    """
+    通常ルート計算でスエズ運河・紅海通過案となった区間に対し、
+    その船舶の実際の公開AIS・寄港履歴を Gemini Search Grounding で個別照会する。
+    """
+    return query_gemini_sparse_waypoints(
+        mmsi=mmsi,
+        ship_info=ship_info,
+        t1=t1,
+        p1=p1,
+        t2=t2,
+        p2=p2,
+        prev_dest=prev_dest,
+        curr_dest=curr_dest,
+        sparse_zones=["SUEZ_TRANSIT_VERIFY"],
     )
