@@ -781,5 +781,394 @@
     ],
     "route_summary": "LNG EBISU operates primarily on regional Asia-Pacific LNG import/export routes, shuttling between Southeast Asian liquefaction/anchorage centers (such as Brunei Bay, Labuan, and Sipitang) and East Asian discharge terminals (including Yung A",
     "queried_at": "2026-12-18 21:59:52"
+  },
+  "311013700": {
+    "found": true,
+    "lat": 8.0,
+    "lng": 142.0,
+    "location": "North Pacific Ocean (Micronesia/Caroline Islands basin)",
+    "date": "2026-12-16",
+    "destination": "Port Moresby (PG POM)",
+    "corridor": "REGIONAL",
+    "features": [
+      "png_lng_project_dedicated_carrier",
+      "asia_pacific_lng_shuttle",
+      "japan_png_corridor"
+    ],
+    "waypoints": [
+      {
+        "name": "Tokyo Bay / Uraga Channel, Japan",
+        "lat": 35.25,
+        "lng": 139.75,
+        "timestamp": "2020-11-21"
+      },
+      {
+        "name": "Yeosu / South Coast, South Korea",
+        "lat": 34.66,
+        "lng": 127.97,
+        "timestamp": "2026-10-21"
+      },
+      {
+        "name": "North Pacific Ocean en route to PNG",
+        "lat": 8.0,
+        "lng": 142.0,
+        "timestamp": "2026-12-16"
+      }
+    ],
+    "route_summary": "SPIRIT OF HELA is a conventional LNG carrier long-term chartered for the Papua New Guinea (PNG LNG) project, managed by MOL LNG Transport. Its typical trading pattern operates on a shuttle route between PNG LNG terminal (Caution Bay/Port Mo",
+    "queried_at": "2026-12-19 01:43:13"
+  },
+  "311052700": {
+    "found": true,
+    "lat": 12.735,
+    "lng": -150.998,
+    "location": "North Pacific Ocean (en route Kawasaki to Balboa)",
+    "date": "2026-12-13",
+    "destination": "Balboa, Panama",
+    "corridor": "PANAMA",
+    "features": [
+      "transpacific_transit",
+      "panama_approach",
+      "east_asia_port_call"
+    ],
+    "waypoints": [
+      {
+        "name": "Iquique, Chile",
+        "lat": -20.2133,
+        "lng": -70.1503,
+        "timestamp": "2026-11-01"
+      },
+      {
+        "name": "San Antonio, Chile",
+        "lat": -33.5833,
+        "lng": -71.6167,
+        "timestamp": "2026-11-05"
+      },
+      {
+        "name": "Hitachinaka, Japan",
+        "lat": 36.3456,
+        "lng": 140.6128,
+        "timestamp": "2026-11-30"
+      },
+      {
+        "name": "Kawasaki, Japan",
+        "lat": 35.5308,
+        "lng": 139.7029,
+        "timestamp": "2026-12-01"
+      }
+    ],
+    "route_summary": "Operates primarily on transpacific deep-sea roll-on/roll-off liner circuits linking South America (Chile), East Asia (Japan), and Central/North America via the Panama Canal. After calls at San Antonio, Hitachinaka, and Kawasaki in November–",
+    "queried_at": "2026-12-19 01:43:13"
+  },
+  "311703000": {
+    "found": true,
+    "lat": 34.35,
+    "lng": 132.42,
+    "location": "Hiroshima, Japan",
+    "date": "2026-12-19",
+    "destination": "HIROSHIMA",
+    "corridor": "REGIONAL",
+    "features": [
+      "regional_feeder_service",
+      "japan_domestic_inland_sea",
+      "japan_korea_shuttle"
+    ],
+    "waypoints": [
+      {
+        "name": "Busan New Port",
+        "lat": 35.08,
+        "lng": 128.83,
+        "timestamp": "2026-12-14"
+      },
+      {
+        "name": "Tokuyamakudamatsu",
+        "lat": 34.05,
+        "lng": 131.77,
+        "timestamp": "2026-12-17"
+      },
+      {
+        "name": "Hiroshima",
+        "lat": 34.35,
+        "lng": 132.42,
+        "timestamp": "2026-12-19"
+      }
+    ],
+    "route_summary": "Operates strictly as a regional short-sea container feeder within East Asia, shuttling primarily between South Korea (Busan) and Japanese Seto Inland Sea ports (including Tokuyama-Kudamatsu and Hiroshima). No transits or operations observed",
+    "queried_at": "2026-12-19 01:43:13"
+  },
+  "312404000": {
+    "found": true,
+    "lat": 33.871,
+    "lng": 130.2651,
+    "location": "Kanmon Strait / Tsushima Strait approach, East Asia",
+    "date": "2026-12-15",
+    "destination": "Osaka, Japan",
+    "corridor": "REGIONAL",
+    "features": [
+      "china_port_call",
+      "east_asia_regional_trade",
+      "korea_port_call"
+    ],
+    "waypoints": [
+      {
+        "name": "Dalian, China",
+        "lat": 38.9285,
+        "lng": 121.644,
+        "timestamp": "2026-12-11"
+      },
+      {
+        "name": "Tsushima Strait / Northern Kyushu approach",
+        "lat": 33.871,
+        "lng": 130.2651,
+        "timestamp": "2026-12-15"
+      }
+    ],
+    "route_summary": "Operates strictly in regional East Asia short-sea dry cargo trade, regularly linking Chinese ports (e.g., Dalian, Qingdao) with South Korea (Pyeongtaek, Incheon) and Japan (Osaka), with no transits through Arctic NSR, Suez, or Cape routes.",
+    "queried_at": "2026-12-19 01:43:13"
+  },
+  "351034000": {
+    "found": true,
+    "lat": 34.4939,
+    "lng": -122.8733,
+    "location": "North Pacific Ocean (off California coast)",
+    "date": "2026-10-25",
+    "destination": "ZHOUSHAN",
+    "corridor": "CHINA_COAST",
+    "features": [
+      "china_port_call",
+      "transpacific_transit",
+      "latin_america_port_call"
+    ],
+    "waypoints": [
+      {
+        "name": "Fremantle",
+        "lat": -32.05,
+        "lng": 115.74,
+        "timestamp": "2026-09-03"
+      },
+      {
+        "name": "Lazaro Cardenas",
+        "lat": 17.96,
+        "lng": -102.2,
+        "timestamp": "2026-10-15"
+      },
+      {
+        "name": "Long Beach Anchorage",
+        "lat": 33.69,
+        "lng": -118.13,
+        "timestamp": "2026-10-21"
+      },
+      {
+        "name": "Zhoushan",
+        "lat": 29.98,
+        "lng": 122.2,
+        "timestamp": "2026-11-16"
+      },
+      {
+        "name": "Changbai Island",
+        "lat": 30.18,
+        "lng": 122.04,
+        "timestamp": "2026-12-08"
+      }
+    ],
+    "route_summary": "Operates primarily on transpacific and East Asian car carrier liner routes connecting China (Zhoushan, Changbai Island, Nansha), the Americas (Lazaro Cardenas, Long Beach), and Oceania (Fremantle). No transits reported via Arctic NSR or Sue",
+    "queried_at": "2026-12-19 01:43:13"
+  },
+  "351181000": {
+    "found": true,
+    "lat": 19.3428,
+    "lng": 105.8149,
+    "location": "Nghi Son, Vietnam",
+    "date": "2026-12-17",
+    "destination": "NGHI SON P/S",
+    "corridor": "REGIONAL",
+    "features": [
+      "vietnam_domestic_coastal",
+      "southeast_asia_bulk_cement_shuttle"
+    ],
+    "waypoints": [
+      {
+        "name": "Ho Chi Minh City",
+        "lat": 10.6453,
+        "lng": 106.7582,
+        "timestamp": "2026-11-28"
+      },
+      {
+        "name": "South China Sea off Central Vietnam",
+        "lat": 14.5276,
+        "lng": 109.1998,
+        "timestamp": "2026-11-30"
+      },
+      {
+        "name": "Nghi Son Port",
+        "lat": 19.3428,
+        "lng": 105.8149,
+        "timestamp": "2026-12-17"
+      }
+    ],
+    "route_summary": "EMINENCE operates on a domestic/regional coastal shuttle rotation in Vietnam, primarily moving bulk cement between Nghi Son and terminals in the Ho Chi Minh City area without venturing into deep-sea transit corridors (e.g., NSR, Cape, or Su",
+    "queried_at": "2026-12-19 01:43:13"
+  },
+  "351214000": {
+    "found": true,
+    "lat": 30.7329,
+    "lng": 133.6482,
+    "location": "Northwest Pacific / Japan Coast",
+    "date": "2026-12-15",
+    "destination": "SINGAPORE",
+    "corridor": "REGIONAL",
+    "features": [
+      "middle_east_transit",
+      "persian_gulf_port_call",
+      "east_asia_regional"
+    ],
+    "waypoints": [
+      {
+        "name": "Al Jubail",
+        "lat": 27.017,
+        "lng": 49.658,
+        "timestamp": "2026-12-12"
+      },
+      {
+        "name": "Chiba",
+        "lat": 35.607,
+        "lng": 140.106,
+        "timestamp": "2026-12-14"
+      },
+      {
+        "name": "Off South Coast of Japan",
+        "lat": 30.7329,
+        "lng": 133.6482,
+        "timestamp": "2026-12-15"
+      }
+    ],
+    "route_summary": "Chemical/products tanker trading between the Middle East Gulf (Al Jubail, Saudi Arabia) and East/Southeast Asian ports, currently en route from Chiba, Japan to Singapore via the East/South China Sea corridors.",
+    "queried_at": "2026-12-19 01:43:13"
+  },
+  "351224000": {
+    "found": true,
+    "lat": 6.13,
+    "lng": 1.28,
+    "location": "Lome, Togo",
+    "date": "2026-12-17",
+    "destination": "LOME",
+    "corridor": "REGIONAL",
+    "features": [
+      "china_port_call",
+      "brazil_trade_route",
+      "west_africa_call"
+    ],
+    "waypoints": [
+      {
+        "name": "Panjin / Yingkou, China",
+        "lat": 40.67,
+        "lng": 122.06,
+        "timestamp": "2026-04-29"
+      },
+      {
+        "name": "Fangcheng, China",
+        "lat": 21.61,
+        "lng": 108.35,
+        "timestamp": "2026-06-15"
+      },
+      {
+        "name": "South Atlantic Transit",
+        "lat": -25.05,
+        "lng": 13.48,
+        "timestamp": "2026-11-06"
+      },
+      {
+        "name": "Port of Lome, Togo",
+        "lat": 6.13,
+        "lng": 1.28,
+        "timestamp": "2026-12-17"
+      }
+    ],
+    "route_summary": "Supramax bulk carrier engaged in global bulk trade, operating along East Asian coastal discharge hubs (Yingkou, Panjin, Fangcheng in China), Atlantic routes between South America (Brazil - Itaqui/Trombetas), and West Africa (moored at Lome,",
+    "queried_at": "2026-12-19 01:43:13"
+  },
+  "351291000": {
+    "found": true,
+    "lat": 25.0,
+    "lng": 119.0,
+    "location": "China Coast / Taiwan Strait",
+    "date": "2026-12-16",
+    "destination": "Chiba, Japan",
+    "corridor": "CHINA_COAST",
+    "features": [
+      "china_port_call",
+      "vietnam_port_call",
+      "east_asia_regional_trade"
+    ],
+    "waypoints": [
+      {
+        "name": "Phu My, Vietnam",
+        "lat": 10.5731,
+        "lng": 107.0232,
+        "timestamp": "2026-12-08"
+      },
+      {
+        "name": "Hong Kong Anchorage",
+        "lat": 22.3,
+        "lng": 114.15,
+        "timestamp": "2026-12-03"
+      },
+      {
+        "name": "Fujian / Taiwan Strait (off Putian)",
+        "lat": 25.0,
+        "lng": 119.0,
+        "timestamp": "2026-12-16"
+      }
+    ],
+    "route_summary": "WINDS 3 operates as an intra-Asian general cargo/mini-bulker primarily trading between Southeast Asia (Vietnam), Southern/Eastern China (Hong Kong, Putian/Fujian coast), and Japan (Kashima, Chiba). No transits or operations observed along A",
+    "queried_at": "2026-12-19 01:43:13"
+  },
+  "351298000": {
+    "found": true,
+    "lat": 17.6868,
+    "lng": 83.2185,
+    "location": "Visakhapatnam Anchorage, India",
+    "date": "2026-12-17",
+    "destination": "Visakhapatnam, India",
+    "corridor": "CAPE",
+    "features": [
+      "india_port_call",
+      "cape_detour",
+      "transpacific_transatlantic_tramp"
+    ],
+    "waypoints": [
+      {
+        "name": "Barranquilla, Colombia",
+        "lat": 10.9639,
+        "lng": -74.7964,
+        "timestamp": "2026-11-06"
+      },
+      {
+        "name": "North Atlantic Ocean Transit",
+        "lat": 9.9395,
+        "lng": -56.1329,
+        "timestamp": "2026-11-11"
+      },
+      {
+        "name": "Equatorial Indian Ocean Transit",
+        "lat": 0.6255,
+        "lng": 77.2675,
+        "timestamp": "2026-12-13"
+      },
+      {
+        "name": "Bay of Bengal (off Sri Lanka)",
+        "lat": 4.1333,
+        "lng": 80.2633,
+        "timestamp": "2026-12-14"
+      },
+      {
+        "name": "Visakhapatnam Anchorage, India",
+        "lat": 17.6868,
+        "lng": 83.2185,
+        "timestamp": "2026-12-17"
+      }
+    ],
+    "route_summary": "Open-hatch bulk/general cargo carrier operating globally across East Asia, North America, the Caribbean, and South Asia. Departed Barranquilla, Colombia on November 6, 2026, routing across the Atlantic and around the Cape of Good Hope into ",
+    "queried_at": "2026-12-19 01:43:13"
   }
 }

@@ -693,5 +693,413 @@
     ],
     "route_summary": "Vessel completed a standard transpacific transit from Japan to Mexico, calling at Lazaro Cardenas from 2026-11-21 11:47 UTC to 2026-11-23 07:31 UTC before proceeding northwest along the Mexican coast toward Long Beach.",
     "queried_at": "2026-12-18 22:05:29"
+  },
+  "374678000|2026-11-29|31.07,-118.69->2026-12-14|35.46,139.7": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "North Pacific Ocean (Off California coast)",
+        "lat": 30.2653,
+        "lng": -123.5616,
+        "timestamp": "2026-11-29 16:48"
+      }
+    ],
+    "features": [
+      "transpacific_crossing",
+      "direct_route"
+    ],
+    "route_summary": "Following departure from Southern California (Long Beach area), ORION HIGHWAY sailed west-northwest directly across the North Pacific Ocean on a standard transpacific transit to Tokyo Bay/Yokohama, Japan.",
+    "queried_at": "2026-12-19 01:45:14"
+  },
+  "353332000|2026-11-07|31.99,-122.03->2026-11-22|34.42,134.38": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [],
+    "features": [
+      "transpacific_crossing",
+      "us_west_coast_to_japan",
+      "open_ocean_transit"
+    ],
+    "route_summary": "LAVENDER ACE conducted a direct non-stop westbound transpacific crossing from offshore California (departed US West Coast) across the North Pacific directly to the Seto Inland Sea / Honshu, Japan without calling at any intermediate ports or",
+    "queried_at": "2026-12-19 01:45:23"
+  },
+  "538006326|2026-11-06|25.32,121.07->2026-11-09|33.35,136.17": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Taipei (Port Call Arrival)",
+        "lat": 25.15,
+        "lng": 121.38,
+        "timestamp": "2026-11-06 05:29"
+      },
+      {
+        "name": "Taipei (Port Call Departure)",
+        "lat": 25.15,
+        "lng": 121.38,
+        "timestamp": "2026-11-06 14:25"
+      }
+    ],
+    "features": [
+      "taiwan_strait",
+      "port_call_taipei",
+      "east_china_sea_transit",
+      "inbound_japan"
+    ],
+    "route_summary": "Following observed departure off northwestern Taiwan on 2026-11-06 00:25 UTC, HAWAIIAN HIGHWAY called at the Port of Taipei (arrived 05:29 UTC, departed 14:25 UTC) before proceeding northeast across the East China Sea towards southern Honsh",
+    "queried_at": "2026-12-19 01:45:29"
+  },
+  "371377000|2026-11-06|-21.23,149.37->2026-11-20|34.08,135.0": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [],
+    "features": [
+      "direct_open_ocean_transit",
+      "south_to_north_pacific",
+      "coral_sea_to_japan"
+    ],
+    "route_summary": "Vessel departed the Hay Point offshore anchorage area, Queensland, Australia on 2026-11-06 and conducted a direct northward trans-Pacific voyage through open waters of the Coral Sea and western Pacific Ocean, arriving off Kii Channel/Wakaya",
+    "queried_at": "2026-12-19 01:45:42"
+  },
+  "371377000|2026-11-22|34.67,134.77->2026-12-18|30.76,-120.29": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "North Pacific Ocean",
+        "lat": 34.7569,
+        "lng": -133.4823,
+        "timestamp": "2026-12-15 22:43"
+      }
+    ],
+    "features": [
+      "transpacific_eastbound",
+      "direct_great_circle_route",
+      "higashiharima_to_long_beach"
+    ],
+    "route_summary": "Following departure from the Seto Inland Sea / Higashiharima area in Japan, LEGATO II transited eastward across the North Pacific directly toward Long Beach, California, reporting an intermediate position in the eastern North Pacific on Dec",
+    "queried_at": "2026-12-19 01:45:45"
+  },
+  "352003080|2026-11-16|36.34,18.0->2026-11-23|37.47,25.88": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Sea of Marmara (en route to Gebze)",
+        "lat": 40.7145,
+        "lng": 28.7399,
+        "timestamp": "2026-11-18 09:00"
+      }
+    ],
+    "features": [
+      "mediterranean_transit",
+      "dardanelles_transit",
+      "sea_of_marmara",
+      "gebze_call"
+    ],
+    "route_summary": "TRANS SEA sailed eastward from the Ionian Sea through the Aegean Sea and Dardanelles into the Sea of Marmara, reporting an AIS position at (40.7145, 28.7399) on 2026-11-18 en route to Gebze/Diliskelesi/Hereke, before departing back south in",
+    "queried_at": "2026-12-19 01:46:01"
+  },
+  "352003080|2026-11-23|37.47,25.88->2026-12-09|36.02,-5.16": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Aegean Sea (Start AIS)",
+        "lat": 37.4672,
+        "lng": 25.8766,
+        "timestamp": "2026-11-23 09:35"
+      },
+      {
+        "name": "Eastern Mediterranean (South of Cyprus)",
+        "lat": 33.1583,
+        "lng": 33.2383,
+        "timestamp": "2026-11-28 21:14"
+      },
+      {
+        "name": "Strait of Gibraltar approach (End AIS)",
+        "lat": 36.0191,
+        "lng": -5.1649,
+        "timestamp": "2026-12-09 01:23"
+      }
+    ],
+    "features": [
+      "mediterranean_transit",
+      "east_to_west_med",
+      "gibraltar_approach"
+    ],
+    "route_summary": "After departing Hereke/Gebze, Turkey in late November 2026, the vessel navigated through the Aegean and eastern Mediterranean (recorded south of Cyprus on November 28 at 33°09.5'N, 033°14.3'E), continuing westbound across the Mediterranean ",
+    "queried_at": "2026-12-19 01:46:07"
+  },
+  "355386000|2026-11-07|48.61,-125.82->2026-12-06|35.52,139.96": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Off Vancouver Island (Departure vicinity Roberts Bank)",
+        "lat": 48.6129,
+        "lng": -125.8244,
+        "timestamp": "2026-11-07 00:00"
+      },
+      {
+        "name": "Tokyo Bay / Chiba Approaches",
+        "lat": 35.5208,
+        "lng": 139.9605,
+        "timestamp": "2026-12-06 20:31"
+      }
+    ],
+    "features": [
+      "transpacific_crossing",
+      "roberts_bank_to_japan",
+      "tokyo_bay_arrival"
+    ],
+    "route_summary": "The bulk carrier ANDREA PALLADIO completed a standard Great Circle Transpacific eastbound-to-westbound crossing from Roberts Bank / Pacific Northwest waters across the North Pacific directly to Tokyo Bay / Chiba, Japan.",
+    "queried_at": "2026-12-19 01:46:15"
+  },
+  "636019353|2026-11-06|-22.66,151.76->2026-12-01|35.37,139.87": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Hay Point (Dalrymple Bay Coal Terminal), Australia",
+        "lat": -21.28,
+        "lng": 149.3,
+        "timestamp": "2026-11-16 07:20"
+      },
+      {
+        "name": "Hay Point (Dalrymple Bay Coal Terminal), Australia",
+        "lat": -21.28,
+        "lng": 149.3,
+        "timestamp": "2026-11-17 18:46"
+      },
+      {
+        "name": "Kimitsu, Tokyo Bay, Japan",
+        "lat": 35.3658,
+        "lng": 139.8693,
+        "timestamp": "2026-12-01 18:14"
+      }
+    ],
+    "features": [
+      "australia_japan_coal_route",
+      "coral_sea_transit",
+      "western_pacific",
+      "tokyo_bay_arrival"
+    ],
+    "route_summary": "After departing Newcastle on November 3, the vessel proceeded northward along the Australian east coast, calling at Dalrymple Bay / Hay Point Coal Terminal from November 16 to November 17, 2026 to load cargo. It then navigated northbound ac",
+    "queried_at": "2026-12-19 01:46:23"
+  },
+  "354959000|2026-11-13|34.03,137.0->2026-12-14|-5.51,111.23": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Kinuura, Japan",
+        "lat": 34.86,
+        "lng": 136.95,
+        "timestamp": "2026-11-17 00:00"
+      },
+      {
+        "name": "Nagoya, Japan",
+        "lat": 35.05,
+        "lng": 136.88,
+        "timestamp": "2026-11-25 00:00"
+      },
+      {
+        "name": "Off Kushimoto / Philippine Sea",
+        "lat": 33.257,
+        "lng": 135.828,
+        "timestamp": "2026-11-25 16:29"
+      },
+      {
+        "name": "South China Sea (off western Luzon)",
+        "lat": 15.497,
+        "lng": 119.393,
+        "timestamp": "2026-12-02 05:21"
+      },
+      {
+        "name": "Jakarta Anchorage, Indonesia",
+        "lat": -6.05,
+        "lng": 106.88,
+        "timestamp": "2026-12-13 05:17"
+      }
+    ],
+    "features": [
+      "japan_domestic_calls",
+      "philippine_sea",
+      "south_china_sea_transit",
+      "java_sea",
+      "indonesia_port_call"
+    ],
+    "route_summary": "Following departure from Japan's south coast, NAGATO called at Kinuura and Nagoya through late November 2026 before southbound ocean transit across the Philippine Sea, South China Sea, and Karimata/Java Sea to Jakarta/Ciwandan, heading onwa",
+    "queried_at": "2026-12-19 01:46:31"
+  },
+  "431775000|2026-11-06|-21.22,149.66->2026-11-29|35.37,139.87": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [],
+    "features": [
+      "Australia-Japan",
+      "direct_Pacific_transit",
+      "Hay_Point_to_Kimitsu",
+      "coal_bulk_trade"
+    ],
+    "route_summary": "Vessel departed the Hay Point/Dalrymple Bay coal terminal anchorage in Queensland, Australia and undertook a direct open-ocean transit across the Western Pacific/Coral Sea to Tokyo Bay (Kimitsu), Japan, with no intermediate port calls or pu",
+    "queried_at": "2026-12-19 01:46:42"
+  },
+  "538012214|2026-11-05|-22.81,152.81->2026-12-12|48.53,-125.74": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Dongjiangkou (Arrival)",
+        "lat": 31.97,
+        "lng": 120.31,
+        "timestamp": "2026-11-21 01:10"
+      },
+      {
+        "name": "Dongjiangkou (Departure)",
+        "lat": 31.97,
+        "lng": 120.31,
+        "timestamp": "2026-11-23 10:26"
+      },
+      {
+        "name": "Tsugaru Strait / North Pacific Ocean",
+        "lat": 41.6868,
+        "lng": 141.7278,
+        "timestamp": "2026-11-27 12:58"
+      }
+    ],
+    "features": [
+      "east-coast-australia-departure",
+      "china-port-call",
+      "dongjiangkou",
+      "tsugaru-strait",
+      "transpacific-crossing",
+      "pacific-northwest-arrival"
+    ],
+    "route_summary": "Departed eastern Australia (off Gladstone), transited north to call at Dongjiangkou, China (arrived 2026-11-21, departed 2026-11-23), then navigated east via the Tsugaru Strait on 2026-11-27 across the North Pacific toward the Pacific North",
+    "queried_at": "2026-12-19 01:46:48"
+  },
+  "357965000|2026-11-13|33.38,136.84->2026-12-09|-9.29,123.57": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Nagoya Departure / Kumano-nada",
+        "lat": 33.3811,
+        "lng": 136.8358,
+        "timestamp": "2026-11-13 04:01"
+      },
+      {
+        "name": "Cape Lambert (Port Walcott), Australia",
+        "lat": -20.59,
+        "lng": 117.18,
+        "timestamp": "2026-11-24 12:00"
+      },
+      {
+        "name": "Port Walcott Departure",
+        "lat": -20.59,
+        "lng": 117.18,
+        "timestamp": "2026-12-06 12:25"
+      },
+      {
+        "name": "Savu Sea / Ombai Strait Approach",
+        "lat": -9.2903,
+        "lng": 123.568,
+        "timestamp": "2026-12-09 01:23"
+      },
+      {
+        "name": "Banda Sea (North of Ombai)",
+        "lat": -6.2417,
+        "lng": 125.4717,
+        "timestamp": "2026-12-09 20:32"
+      }
+    ],
+    "features": [
+      "japan_australia_ore_route",
+      "port_walcott_call",
+      "cape_lambert",
+      "indonesian_archipelagic_sea_lanes"
+    ],
+    "route_summary": "Departed Nagoya, Japan on 2026-11-13 in ballast, transiting directly to Cape Lambert (Port Walcott), Australia, where the vessel arrived on 2026-11-24. After loading iron ore, departed Port Walcott on 2026-12-06 bound for Kashima, Japan, na",
+    "queried_at": "2026-12-19 01:46:59"
+  },
+  "352006842|2026-11-14|54.21,-131.04->2026-12-14|33.53,136.24": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Coastal Waters of Southeast Alaska and British Columbia",
+        "lat": 54.3201,
+        "lng": -131.1682,
+        "timestamp": "2026-11-14 16:02"
+      },
+      {
+        "name": "Philippine Sea / Off Izu Islands",
+        "lat": 34.6405,
+        "lng": 139.5753,
+        "timestamp": "2026-12-07 21:04"
+      },
+      {
+        "name": "Port of Tsukumi",
+        "lat": 33.0833,
+        "lng": 131.8667,
+        "timestamp": "2026-12-10 02:42"
+      },
+      {
+        "name": "Port of Tsukumi (departure)",
+        "lat": 33.0833,
+        "lng": 131.8667,
+        "timestamp": "2026-12-13 04:04"
+      },
+      {
+        "name": "South of Kii Peninsula / Philippine Sea",
+        "lat": 33.1749,
+        "lng": 135.8005,
+        "timestamp": "2026-12-14 01:21"
+      },
+      {
+        "name": "South of Kii Peninsula",
+        "lat": 33.3094,
+        "lng": 135.9645,
+        "timestamp": "2026-12-14 02:25"
+      }
+    ],
+    "features": [
+      "transpacific_great_circle",
+      "canada_to_japan",
+      "port_call_tsukumi",
+      "coastal_japan"
+    ],
+    "route_summary": "LILAC K conducted a standard North Pacific crossing from Roberts Bank (Canada) to Tsukumi (Japan), arriving on 2026-12-10. After discharging/calling at Tsukumi, the vessel departed on 2026-12-13 towards Yokkaichi / Nagoya, tracking northeas",
+    "queried_at": "2026-12-19 01:47:11"
+  },
+  "538008776|2026-11-08|48.66,-126.75->2026-12-08|1.28,103.97": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Bering Sea / North Pacific great circle transit",
+        "lat": 54.4017,
+        "lng": 178.7983,
+        "timestamp": "2026-11-17 12:16"
+      },
+      {
+        "name": "North Pacific Ocean off Honshu, Japan",
+        "lat": 34.6935,
+        "lng": 140.4051,
+        "timestamp": "2026-11-26 19:43"
+      }
+    ],
+    "features": [
+      "transpacific_great_circle",
+      "bering_sea_transit",
+      "off_japan",
+      "philippine_sea",
+      "singapore_arrival"
+    ],
+    "route_summary": "Departed Vancouver on 2026-11-07/08, transited the North Pacific Ocean via the great circle route passing through the southern Bering Sea/Aleutians (54.40°N, 178.80°E) on November 17, proceeded southwest past eastern Japan (34.69°N, 140.41°",
+    "queried_at": "2026-12-19 01:47:20"
   }
 }
