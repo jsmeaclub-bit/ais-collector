@@ -1489,5 +1489,378 @@
     ],
     "route_summary": "Departed Tokyo Bay/Yokohama area on 2026-11-29, called at Hitachinaka, Japan (departing 2026-12-01 20:12 UTC), and executed a standard North Pacific crossing toward the Strait of Juan de Fuca bound for Tacoma, Washington.",
     "queried_at": "2026-12-19 05:52:35"
+  },
+  "352003313|2026-11-09|36.03,-5.37->2026-12-16|35.37,139.89": {
+    "corridor": "CAPE",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Strait of Gibraltar (Outbound Atlantic)",
+        "lat": 36.032,
+        "lng": -5.3744,
+        "timestamp": "2026-11-09 15:37"
+      },
+      {
+        "name": "Singapore Strait",
+        "lat": 1.2635,
+        "lng": 103.8483,
+        "timestamp": "2026-12-07 13:25"
+      },
+      {
+        "name": "South China Sea off Eastern Singapore / Malaysia",
+        "lat": 1.3718,
+        "lng": 104.4139,
+        "timestamp": "2026-12-08 06:21"
+      },
+      {
+        "name": "South China Sea",
+        "lat": 2.2717,
+        "lng": 105.1083,
+        "timestamp": "2026-12-08 10:27"
+      },
+      {
+        "name": "Tokyo Bay / Kisarazu / Kimitsu",
+        "lat": 35.373,
+        "lng": 139.892,
+        "timestamp": "2026-12-16 21:28"
+      }
+    ],
+    "features": [
+      "westbound_med_exit",
+      "cape_of_good_hope_transit",
+      "indian_ocean_crossing",
+      "singapore_port_call",
+      "south_china_sea_transit",
+      "tokyo_bay_arrival"
+    ],
+    "route_summary": "After departing Livorno and Barcelona in early November 2026, CERULEAN ACE exited the Mediterranean westward past Gibraltar into the Atlantic on 2026-11-09. Rounding the Cape of Good Hope across the Indian Ocean (a ~11,770 nm voyage), the v",
+    "queried_at": "2026-12-19 14:44:38"
+  },
+  "372610000|2026-11-11|-26.96,153.22->2026-11-23|35.37,139.89": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Kisarazu",
+        "lat": 35.3815,
+        "lng": 139.8825,
+        "timestamp": "2026-11-22 21:43"
+      }
+    ],
+    "features": [
+      "trans-Pacific",
+      "direct_ocean_transit",
+      "australia_to_japan"
+    ],
+    "route_summary": "Following departure from Brisbane on 2026-11-11, LUNA SPIRIT sailed direct across the Western Pacific Ocean to Tokyo Bay, arriving at the Port of Kisarazu, Japan on 2026-11-22 at 21:43 UTC without intermediate port calls.",
+    "queried_at": "2026-12-19 14:44:54"
+  },
+  "636021548|2026-11-13|54.31,-131.14->2026-12-12|35.5,139.73": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Port of Kashima, Japan",
+        "lat": 35.9284,
+        "lng": 140.7006,
+        "timestamp": "2026-12-04 22:24"
+      },
+      {
+        "name": "Kawasaki, Japan",
+        "lat": 35.5,
+        "lng": 139.7317,
+        "timestamp": "2026-12-09 04:05"
+      }
+    ],
+    "features": [
+      "transpacific_crossing",
+      "standard_great_circle",
+      "japan_coastal"
+    ],
+    "route_summary": "Following departure from Western Canada / Dixon Entrance area, SALVIA ISLAND performed a standard transpacific transit directly to Kashima, Japan (arrived Dec 4/5, 2026), followed by a short coastal passage to Kawasaki (arrived Dec 9, 2026)",
+    "queried_at": "2026-12-19 14:45:02"
+  },
+  "636022630|2026-11-06|27.82,-97.42->2026-12-16|-35.16,19.32": {
+    "corridor": "CAPE",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Corpus Christi, Texas, USA",
+        "lat": 27.8152,
+        "lng": -97.416,
+        "timestamp": "2026-11-06 12:04"
+      },
+      {
+        "name": "Port Allen, Louisiana, USA",
+        "lat": 30.4542,
+        "lng": -91.2078,
+        "timestamp": "2026-11-14 00:54"
+      },
+      {
+        "name": "Caribbean Sea (South of Cayman Islands / Jamaica)",
+        "lat": 19.465,
+        "lng": -80.941,
+        "timestamp": "2026-11-17 16:03"
+      },
+      {
+        "name": "Caribbean Sea / Lesser Antilles Passage",
+        "lat": 14.164,
+        "lng": -60.6553,
+        "timestamp": "2026-11-23 01:20"
+      },
+      {
+        "name": "Cape of Good Hope / South Africa",
+        "lat": -35.1648,
+        "lng": 19.3166,
+        "timestamp": "2026-12-16 09:25"
+      }
+    ],
+    "features": [
+      "US_GULF",
+      "CARIBBEAN_TRANSIT",
+      "SOUTH_ATLANTIC_CROSSING",
+      "CAPE_OF_GOOD_HOPE",
+      "EN_ROUTE_SINGAPORE"
+    ],
+    "route_summary": "Following departure from Corpus Christi and Baton Rouge/Port Allen (Louisiana) in mid-November 2026, ACRUX ORCHID transited east-southeast through the Caribbean Sea past the Windward/Lesser Antilles and sailed across the South Atlantic Ocea",
+    "queried_at": "2026-12-19 14:45:10"
+  },
+  "431804000|2026-11-10|-23.54,151.54->2026-11-22|35.07,139.74": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [],
+    "features": [
+      "direct_pacific_transit",
+      "australia_to_japan",
+      "bulk_carrier_voyage"
+    ],
+    "route_summary": "Following departure from Gladstone Harbor, Australia on 10 November 2026, the vessel sailed a direct standard open-ocean route across the Western Pacific (Coral Sea and Philippine Sea) to Tokyo Bay (Uraga Channel/Kimitsu), Japan, arriving o",
+    "queried_at": "2026-12-19 14:45:21"
+  },
+  "636020004|2026-11-07|-23.82,151.25->2026-11-24|34.27,132.95": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Gladstone Departure",
+        "lat": -23.8248,
+        "lng": 151.2522,
+        "timestamp": "2026-11-07 06:53"
+      },
+      {
+        "name": "Takehara Arrival / Moored",
+        "lat": 34.3335,
+        "lng": 132.9572,
+        "timestamp": "2026-11-24 01:20"
+      }
+    ],
+    "features": [
+      "direct_transpacific_open_ocean",
+      "gladstone_to_takehara",
+      "standard_pacific_route"
+    ],
+    "route_summary": "Vessel departed Gladstone, Australia on 2026-11-07 carrying cargo directly across the Western Pacific to Takehara (Seto Inland Sea), Japan, arriving on 2026-11-24 without intermediate canal or port calls.",
+    "queried_at": "2026-12-19 14:45:27"
+  },
+  "357900000|2026-11-10|33.26,-121.68->2026-11-23|35.46,139.69": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [],
+    "features": [
+      "transpacific",
+      "direct_transit",
+      "north_pacific_passage"
+    ],
+    "route_summary": "Direct nonstop transpacific voyage from the US West Coast (Los Angeles / USLAX) across the North Pacific to Japan (Tokyo Bay / JPIRK) with no intermediate port calls or canal transits.",
+    "queried_at": "2026-12-19 14:45:38"
+  },
+  "538012380|2026-11-08|33.17,136.4->2026-12-09|-34.69,19.03": {
+    "corridor": "CAPE",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Indian Ocean",
+        "lat": -13.0569,
+        "lng": 67.4724,
+        "timestamp": "2026-11-20 00:00"
+      },
+      {
+        "name": "Port Louis, Mauritius",
+        "lat": -20.15,
+        "lng": 57.5,
+        "timestamp": "2026-11-29 11:00"
+      }
+    ],
+    "features": [
+      "japan_to_indian_ocean",
+      "mauritius_call",
+      "cape_of_good_hope_transit"
+    ],
+    "route_summary": "Departed Japan (Tokyo/Aomi) in early November 2026, sailed across the Indian Ocean via position 13.06°S, 67.47°E towards Mauritius, called at Port Louis on 2026-11-29, and proceeded past the Cape of Good Hope en route toward the Atlantic.",
+    "queried_at": "2026-12-19 14:45:44"
+  },
+  "351340000|2026-11-20|-26.75,153.18->2026-12-08|33.64,136.7": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Brisbane Departure",
+        "lat": -27.38,
+        "lng": 153.17,
+        "timestamp": "2026-11-20 12:22"
+      }
+    ],
+    "features": [
+      "trans-pacific-route",
+      "direct-oceanic-transit",
+      "australia-to-japan"
+    ],
+    "route_summary": "PALMELA departed Brisbane, Australia on 2026-11-20 following Australian port calls (Melbourne, Port Kembla, Brisbane) and sailed directly northward across the Western Pacific Ocean toward Japan, arriving off the coast of Honshu/Kumano Sea b",
+    "queried_at": "2026-12-19 14:45:55"
+  },
+  "352898766|2026-11-06|25.22,121.04->2026-11-20|22.33,114.09": {
+    "corridor": "CHINA_COAST",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Kaohsiung, Taiwan",
+        "lat": 22.61,
+        "lng": 120.28,
+        "timestamp": "2026-11-06 16:29"
+      },
+      {
+        "name": "Subic Bay, Philippines",
+        "lat": 14.805,
+        "lng": 120.263,
+        "timestamp": "2026-11-09 10:51"
+      },
+      {
+        "name": "Cebu City, Philippines",
+        "lat": 10.31,
+        "lng": 123.91,
+        "timestamp": "2026-11-12 08:25"
+      },
+      {
+        "name": "South China Sea (West of Luzon)",
+        "lat": 14.9,
+        "lng": 119.7,
+        "timestamp": "2026-11-14 13:53"
+      },
+      {
+        "name": "Kaohsiung, Taiwan",
+        "lat": 22.61,
+        "lng": 120.28,
+        "timestamp": "2026-11-15 22:46"
+      }
+    ],
+    "features": [
+      "taiwan_strait",
+      "philippine_feeder_loop",
+      "luzon_strait",
+      "south_china_sea"
+    ],
+    "route_summary": "Following departure from Taipei on November 6, 2026, EVER CONNECT operated on Evergreen's North East Asia - South East Asia feeder service, calling at Kaohsiung, Subic Bay, and Cebu before returning north across the South China Sea to Kaohs",
+    "queried_at": "2026-12-19 14:46:05"
+  },
+  "351260000|2026-11-06|-23.78,151.54->2026-11-21|34.06,134.98": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Gladstone, Australia (Departure)",
+        "lat": -23.7824,
+        "lng": 151.5356,
+        "timestamp": "2026-11-06 00:00"
+      },
+      {
+        "name": "Kii Channel / Approach to Higashiharima, Japan",
+        "lat": 34.0609,
+        "lng": 134.9818,
+        "timestamp": "2026-11-21 23:51"
+      }
+    ],
+    "features": [
+      "AUSTRALIA_TO_JAPAN",
+      "DIRECT_WESTERN_PACIFIC_TRANSIT",
+      "GLADSTONE_TO_HIGASHIHARIMA"
+    ],
+    "route_summary": "ENERGY GLORY departed Gladstone, Australia on 2026-11-06 carrying coal/bulk cargo on a direct Western Pacific voyage to Higashiharima, Japan, arriving at the port approaches on 2026-11-21/2026-11-22 across 3,637 nautical miles at an average",
+    "queried_at": "2026-12-19 14:46:15"
+  },
+  "373228000|2026-11-05|33.3,136.13->2026-11-11|25.24,120.76": {
+    "corridor": "CHINA_COAST",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Port of Nagoya",
+        "lat": 35.08,
+        "lng": 136.88,
+        "timestamp": "2026-11-05 09:25"
+      },
+      {
+        "name": "Off Honshu / Kii Peninsula",
+        "lat": 33.296,
+        "lng": 136.1282,
+        "timestamp": "2026-11-05 17:52"
+      },
+      {
+        "name": "Port of Shanghai",
+        "lat": 31.35,
+        "lng": 121.6,
+        "timestamp": "2026-11-10 05:29"
+      },
+      {
+        "name": "Port of Shanghai (Departure)",
+        "lat": 31.35,
+        "lng": 121.6,
+        "timestamp": "2026-11-10 16:53"
+      },
+      {
+        "name": "Taiwan Strait",
+        "lat": 25.2394,
+        "lng": 120.7627,
+        "timestamp": "2026-11-11 21:44"
+      }
+    ],
+    "features": [
+      "japan_to_china",
+      "shanghai_port_call",
+      "east_china_sea_transit",
+      "taiwan_strait_southbound"
+    ],
+    "route_summary": "Departed Nagoya, sailed southwest past the Kii Peninsula across the East China Sea to call at Shanghai on 2026-11-10, before departing southward into the northern Taiwan Strait toward Southeast Asia.",
+    "queried_at": "2026-12-19 14:46:21"
+  },
+  "373228000|2026-11-11|25.24,120.76->2026-11-19|1.23,103.92": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [],
+    "features": [
+      "taiwan_strait",
+      "south_china_sea_transit",
+      "singapore_arrival"
+    ],
+    "route_summary": "Vessel departed the northern Taiwan Strait on 2026-11-11 and completed a direct standard transit through the South China Sea without intermediate port calls, arriving at Singapore Eastern Bunkering Anchorage (SGSIN PEBGA) on 2026-11-19.",
+    "queried_at": "2026-12-19 14:46:31"
+  },
+  "431824000|2026-11-05|46.27,-125.69->2026-11-22|34.8,140.05": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [],
+    "features": [],
+    "route_summary": "Between 2026-11-05 and 2026-11-22, the vessel conducted a standard trans-Pacific crossing from off the US West Coast/Pacific Northwest directly across the North Pacific to Japan (entering Tokyo Bay/Boso Peninsula approach), with no intermed",
+    "queried_at": "2026-12-19 14:46:37"
+  },
+  "636018494|2026-11-05|35.32,139.72->2026-11-28|8.95,-79.57": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [],
+    "features": [
+      "transpacific_crossing",
+      "direct_ocean_transit",
+      "yokohama_to_balboa"
+    ],
+    "route_summary": "Departed Yokohama/Tokyo Bay on 2026-11-05/06 and completed a direct, nonstop trans-Pacific crossing to Balboa, Panama (arriving late November 2026) without intermediate port calls or passage through Arctic/NSR, Suez, or Cape routes.",
+    "queried_at": "2026-12-19 14:46:43"
   }
 }
