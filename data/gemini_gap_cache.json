@@ -1862,5 +1862,385 @@
     ],
     "route_summary": "Departed Yokohama/Tokyo Bay on 2026-11-05/06 and completed a direct, nonstop trans-Pacific crossing to Balboa, Panama (arriving late November 2026) without intermediate port calls or passage through Arctic/NSR, Suez, or Cape routes.",
     "queried_at": "2026-12-19 14:46:43"
+  },
+  "636018494|2026-11-29|8.95,-79.57->2026-12-15|-33.41,-72.12": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Port of Callao",
+        "lat": -12.05,
+        "lng": -77.15,
+        "timestamp": "2026-12-11 03:48"
+      },
+      {
+        "name": "Callao Anchorage Departure",
+        "lat": -12.05,
+        "lng": -77.15,
+        "timestamp": "2026-12-12 05:10"
+      }
+    ],
+    "features": [
+      "panama_to_chile",
+      "south_america_west_coast",
+      "callao_port_call"
+    ],
+    "route_summary": "After clearing the Pacific approach of the Panama Canal in late November 2026, LYDDEN sailed south along the West Coast of South America to Callao, Peru (calling December 11–12, 2026), before proceeding south towards San Antonio, Chile.",
+    "queried_at": "2026-12-19 20:05:56"
+  },
+  "431401887|2026-11-22|40.62,141.53->2026-12-08|35.54,139.87": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [],
+    "features": [
+      "japan_coastal",
+      "honshu_east_coast",
+      "cement_carrier"
+    ],
+    "route_summary": "Standard Japanese domestic coastal passage along eastern Honshu from off Hachinohe to Tokyo Bay. No intermediate AIS positions or port calls with verified coordinates were publicly reported for the specified timeframe.",
+    "queried_at": "2026-12-19 20:06:05"
+  },
+  "431401887|2026-12-08|35.54,139.87->2026-12-18|39.77,140.05": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Wakamatsu (departure)",
+        "lat": 33.91,
+        "lng": 130.81,
+        "timestamp": "2026-12-12 10:11"
+      },
+      {
+        "name": "Akitafunagawa (arrival)",
+        "lat": 39.7693,
+        "lng": 140.0489,
+        "timestamp": "2026-12-17 06:03"
+      }
+    ],
+    "features": [
+      "japan_coastal",
+      "domestic_voyage",
+      "tokyo_bay_to_sea_of_japan"
+    ],
+    "route_summary": "CHIKUZEN MARU maintained standard domestic coastal trading routes around Japan, departing Tokyo Bay heading initially toward Onahama/western Japan, calling at Wakamatsu on December 12 before proceeding along the Sea of Japan coast to Akitaf",
+    "queried_at": "2026-12-19 20:06:09"
+  },
+  "636022841|2026-11-06|34.21,133.27->2026-11-19|48.91,-127.54": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [],
+    "features": [
+      "TRANS_PACIFIC",
+      "JAPAN_TO_PNW"
+    ],
+    "route_summary": "Vessel departed the Seto Inland Sea, transited east past Chiba/Choshi, Japan on 2026-11-08, and conducted a direct trans-Pacific crossing to the Pacific Northwest en route to New Westminster, Canada (CA NWE), arriving off Vancouver Island o",
+    "queried_at": "2026-12-19 20:06:30"
+  },
+  "432712000|2026-11-06|37.19,-124.38->2026-12-14|9.27,-79.92": {
+    "corridor": "PANAMA",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Benicia / San Francisco Bay departure",
+        "lat": 37.1894,
+        "lng": -124.3777,
+        "timestamp": "2026-11-06 00:00"
+      },
+      {
+        "name": "Toyohashi (arrival)",
+        "lat": 34.725,
+        "lng": 137.315,
+        "timestamp": "2026-11-19 21:17"
+      },
+      {
+        "name": "Toyohashi (departure)",
+        "lat": 34.725,
+        "lng": 137.315,
+        "timestamp": "2026-11-21 09:01"
+      },
+      {
+        "name": "Panama Canal Pacific Anchorage (departure)",
+        "lat": 8.892,
+        "lng": -79.515,
+        "timestamp": "2026-12-14 11:46"
+      },
+      {
+        "name": "Panama Canal Atlantic entrance (Colon)",
+        "lat": 9.2747,
+        "lng": -79.9224,
+        "timestamp": "2026-12-14 21:36"
+      }
+    ],
+    "features": [
+      "transpacific_transit",
+      "port_call_toyohashi",
+      "panama_canal_transit"
+    ],
+    "route_summary": "Following departure from California (Benicia) on November 6, 2026, ZEUS LEADER crossed the North Pacific to call at Toyohashi, Japan (Nov 19–21). The vessel then transited eastbound across the Pacific Ocean towards Panama, departing Panama ",
+    "queried_at": "2026-12-19 20:06:38"
+  },
+  "371163000|2026-11-10|35.43,139.75->2026-12-06|1.26,104.01": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Kashima Port, Japan",
+        "lat": 35.925,
+        "lng": 140.705,
+        "timestamp": "2026-11-13 21:04"
+      },
+      {
+        "name": "Gwangyang Port, South Korea",
+        "lat": 34.908,
+        "lng": 127.75,
+        "timestamp": "2026-11-18 19:33"
+      },
+      {
+        "name": "Pohang Port, South Korea",
+        "lat": 36.016,
+        "lng": 129.408,
+        "timestamp": "2026-11-26 16:52"
+      }
+    ],
+    "features": [
+      "japan_kashima_port_call",
+      "south_korea_gwangyang_port_call",
+      "south_korea_pohang_departure",
+      "southbound_east_asia_standard_route",
+      "singapore_strait_transit"
+    ],
+    "route_summary": "Following departure from Tokyo Bay/Yokohama on 2026-11-10, SERENE OCEAN called at Kashima, Japan (departed 2026-11-13 21:04 UTC), proceeded to Gwangyang, South Korea (departed 2026-11-18 19:33 UTC), and then berthed at Pohang, South Korea (",
+    "queried_at": "2026-12-19 20:06:50"
+  },
+  "352002433|2026-11-08|-23.99,-46.33->2026-11-19|18.68,-22.23": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [],
+    "features": [
+      "transatlantic_transit",
+      "brazil_to_portugal",
+      "open_ocean"
+    ],
+    "route_summary": "Following departure from Santos, Brazil on 2026-11-08, ROYAL PEARL sailed northeast across the Atlantic Ocean toward Portugal, passing northwest of Cape Verde by 2026-11-19 with no intermediate port calls or canal transits.",
+    "queried_at": "2026-12-19 20:06:59"
+  },
+  "636023332|2026-11-06|1.17,103.75->2026-11-10|25.02,120.84": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Singapore Strait departure",
+        "lat": 1.1693,
+        "lng": 103.7521,
+        "timestamp": "2026-11-06 00:00"
+      },
+      {
+        "name": "Taiwan Strait approaching Port of Taipei",
+        "lat": 24.889,
+        "lng": 120.733,
+        "timestamp": "2026-11-10 16:30"
+      },
+      {
+        "name": "Taipei offshore arrival waters",
+        "lat": 25.0167,
+        "lng": 120.8419,
+        "timestamp": "2026-11-10 17:56"
+      }
+    ],
+    "features": [
+      "Singapore_Strait",
+      "South_China_Sea_Transit",
+      "Taiwan_Strait",
+      "Taipei_Arrival"
+    ],
+    "route_summary": "The vessel departed the Singapore anchorage area on 2026-11-06 bound for Taipei (TWTPE), navigating north-northeast through the South China Sea directly into the Taiwan Strait to arrive off Taipei on 2026-11-10.",
+    "queried_at": "2026-12-19 20:07:09"
+  },
+  "636023332|2026-11-11|25.2,121.31->2026-11-14|33.4,136.28": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Taipei Port departure",
+        "lat": 25.15,
+        "lng": 121.37,
+        "timestamp": "2026-11-11 04:47"
+      }
+    ],
+    "features": [
+      "taiwan_strait_departure",
+      "east_china_sea_transit",
+      "south_coast_japan_transit"
+    ],
+    "route_summary": "Following departure from Taipei Port on 2026-11-11 at 04:47 UTC, the vessel proceeded northeastward across the East China Sea towards the southern coast of Honshu, Japan, passing south of the Kii Peninsula by 2026-11-14 12:24 UTC along stan",
+    "queried_at": "2026-12-19 20:07:14"
+  },
+  "636017295|2026-11-15|-41.26,173.27->2026-11-29|34.06,134.99": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Port of Nelson, New Zealand",
+        "lat": -41.2597,
+        "lng": 173.2739,
+        "timestamp": "2026-11-17 06:29"
+      },
+      {
+        "name": "Kii Channel / Approach to Osaka Bay",
+        "lat": 34.0634,
+        "lng": 134.99,
+        "timestamp": "2026-11-29 03:03"
+      },
+      {
+        "name": "Port of Sakai-Senboku, Japan",
+        "lat": 34.5123,
+        "lng": 135.3823,
+        "timestamp": "2026-11-29 05:54"
+      }
+    ],
+    "features": [
+      "trans-pacific-direct",
+      "south-pacific-to-japan",
+      "toyofuji-car-carrier-service"
+    ],
+    "route_summary": "Departed Nelson, New Zealand on 2026-11-17 following car carrier discharge operations, sailed direct northbound across the Western Pacific via standard oceanic corridor past Micronesia/Melanesia to Japan, arriving at the Kii Channel entranc",
+    "queried_at": "2026-12-19 20:07:22"
+  },
+  "636017295|2026-11-29|34.06,134.99->2026-12-14|-26.83,153.44": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Sakai-Senboku",
+        "lat": 34.56,
+        "lng": 135.43,
+        "timestamp": "2026-11-29 05:54"
+      },
+      {
+        "name": "Nagoya",
+        "lat": 35.05,
+        "lng": 136.85,
+        "timestamp": "2026-12-01 00:21"
+      },
+      {
+        "name": "Yokohama",
+        "lat": 35.44,
+        "lng": 139.66,
+        "timestamp": "2026-12-04 23:24"
+      },
+      {
+        "name": "North Pacific Ocean (off Uraga Channel)",
+        "lat": 35.0057,
+        "lng": 139.7007,
+        "timestamp": "2026-12-05 08:26"
+      },
+      {
+        "name": "Northwest Pacific Ocean (south of Izu/Ogasawara Islands)",
+        "lat": 28.1019,
+        "lng": 141.7812,
+        "timestamp": "2026-12-06 15:24"
+      }
+    ],
+    "features": [
+      "japan_coastal_loading",
+      "direct_transpacific_transit",
+      "southbound_to_east_australia"
+    ],
+    "route_summary": "Following departure from the Kii Channel area on 2026-11-29, TRANS FUTURE 7 conducted coastal loading port calls at Sakai-Senboku, Nagoya, and Yokohama before departing south-southeast across the western Pacific Ocean directly towards Brisb",
+    "queried_at": "2026-12-19 20:07:29"
+  },
+  "354004000|2026-11-09|30.3,-120.33->2026-11-26|35.47,139.68": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Port of Nakanoseki (Arrival)",
+        "lat": 34.0026,
+        "lng": 131.5589,
+        "timestamp": "2026-11-23 21:43"
+      },
+      {
+        "name": "Port of Nakanoseki (Departure)",
+        "lat": 34.0026,
+        "lng": 131.5589,
+        "timestamp": "2026-11-24 09:13"
+      },
+      {
+        "name": "Yokohama (Arrival)",
+        "lat": 35.4684,
+        "lng": 139.6804,
+        "timestamp": "2026-11-25 21:20"
+      }
+    ],
+    "features": [
+      "transpacific_transit",
+      "westbound",
+      "nakanoseki_port_call",
+      "yokohama_arrival"
+    ],
+    "route_summary": "Following departure from the US West Coast (Los Angeles), WALRUS ACE performed a standard westbound transpacific voyage across the North Pacific to Japan, calling at Nakanoseki (Yamaguchi Prefecture) on 2026-11-23/24 before proceeding to Yo",
+    "queried_at": "2026-12-19 20:07:51"
+  },
+  "354004000|2026-11-27|35.41,139.72->2026-12-12|47.26,-122.39": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [],
+    "features": [
+      "transpacific_crossing",
+      "direct_oceanic_transit"
+    ],
+    "route_summary": "Following departure from Tokyo Bay / Yokohama area on 2026-11-27, WALRUS ACE undertook a direct transpacific voyage across the North Pacific directly to Tacoma, WA, arriving on 2026-12-12 without intermediate port calls or strait deviations",
+    "queried_at": "2026-12-19 20:07:57"
+  },
+  "431605000|2026-11-19|15.84,-18.01->2026-12-10|1.15,103.8": {
+    "corridor": "CAPE",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Off Cape Agulhas, South Africa",
+        "lat": -35.0737,
+        "lng": 19.6432,
+        "timestamp": "2026-11-27 18:46"
+      }
+    ],
+    "features": [
+      "cape_of_good_hope_transit",
+      "south_atlantic_to_indian_ocean",
+      "direct_passage_to_singapore"
+    ],
+    "route_summary": "Departed North-West Europe (Vlissingen/Brixham) heading south through the Atlantic, rounded the Cape of Good Hope past Cape Agulhas on 2026-11-27, and crossed the southern Indian Ocean directly to the Singapore Strait without transiting the",
+    "queried_at": "2026-12-19 20:08:08"
+  },
+  "538003760|2026-11-06|1.28,103.92->2026-11-29|-34.93,19.02": {
+    "corridor": "CAPE",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Singapore Strait / Malacca Strait entry",
+        "lat": 1.2791,
+        "lng": 103.9212,
+        "timestamp": "2026-11-06 00:00"
+      },
+      {
+        "name": "Port of Saldanha (ZA SDB)",
+        "lat": -33.02,
+        "lng": 17.95,
+        "timestamp": "2026-11-28 12:50"
+      },
+      {
+        "name": "Off Cape Agulhas / South African Coast",
+        "lat": -34.9327,
+        "lng": 19.0232,
+        "timestamp": "2026-11-29 03:03"
+      }
+    ],
+    "features": [
+      "trans-indian-ocean",
+      "cape-route",
+      "saldanha-bay-call",
+      "outbound-qingdao"
+    ],
+    "route_summary": "Following departure from the Singapore Strait on 2026-11-06 bound for South Africa, the vessel transited across the southern Indian Ocean to Saldanha Bay (ZA SDB), departing Saldanha on 2026-11-28 laden for Qingdao, rounding the Cape of Goo",
+    "queried_at": "2026-12-19 20:08:17"
   }
 }
