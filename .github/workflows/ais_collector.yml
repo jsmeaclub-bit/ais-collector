@@ -46,6 +46,17 @@ jobs:
             echo "No changes detected in data directory."
           else
             git commit -m "Auto-update fleet data and tracks [skip ci]"
-            git pull --rebase -X theirs origin main
-            git push origin main
+            pushed=false
+            for i in 1 2 3; do
+              if git pull --rebase -X theirs origin main && git push origin main; then
+                pushed=true
+                break
+              fi
+              echo "Git sync failed (attempt $i/3). Retrying in 15s..."
+              sleep 15
+            done
+            if [ "$pushed" != "true" ]; then
+              echo "Git push failed after 3 attempts."
+              exit 1
+            fi
           fi
