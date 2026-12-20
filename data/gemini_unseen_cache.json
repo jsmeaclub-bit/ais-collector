@@ -2667,5 +2667,347 @@
     ],
     "route_summary": "SANTA BRISA is an Ultramax bulk carrier engaged in transatlantic dry bulk trade. The vessel departed New Orleans in late November 2026, crossed the Atlantic via the Straits of Florida, transited the Strait of Gibraltar into the Mediterranea",
     "queried_at": "2026-12-19 23:33:31"
+  },
+  "352003035": {
+    "found": true,
+    "lat": -6.2017,
+    "lng": 148.0067,
+    "location": "Bismarck Sea / Solomon Sea passage off Papua New Guinea",
+    "date": "2026-12-16",
+    "destination": "AU NTL (Newcastle, Australia)",
+    "corridor": "REGIONAL",
+    "features": [
+      "east_asia_port_call",
+      "south_korea_port_call",
+      "cape_size_coal_ore_trade"
+    ],
+    "waypoints": [
+      {
+        "name": "Dangjin, South Korea",
+        "lat": 36.99,
+        "lng": 126.65,
+        "timestamp": "2026-12-07"
+      },
+      {
+        "name": "Bismarck Sea off PNG",
+        "lat": -6.2017,
+        "lng": 148.0067,
+        "timestamp": "2026-12-16"
+      }
+    ],
+    "route_summary": "Capesize bulk carrier operating in trans-Pacific / Asia-Pacific raw materials trade (coal and iron ore), having departed Dangjin, South Korea and transiting south through western Pacific archipelagic waters bound for Newcastle, Australia.",
+    "queried_at": "2026-12-20 05:41:43"
+  },
+  "352003136": {
+    "found": true,
+    "lat": 37.42,
+    "lng": 122.64,
+    "location": "Longyan Port (CNLGY), Shandong, China",
+    "date": "2026-12-18",
+    "destination": "CNLGY",
+    "corridor": "CHINA_COAST",
+    "features": [
+      "china_port_call"
+    ],
+    "waypoints": [
+      {
+        "name": "Salaverry, Peru",
+        "lat": -8.225,
+        "lng": -78.977,
+        "timestamp": "2026-11-05"
+      },
+      {
+        "name": "Dangjin, South Korea",
+        "lat": 36.985,
+        "lng": 126.602,
+        "timestamp": "2026-12-13"
+      },
+      {
+        "name": "Longyan Port, China",
+        "lat": 37.42,
+        "lng": 122.64,
+        "timestamp": "2026-12-18"
+      }
+    ],
+    "route_summary": "Handysize bulk carrier completed a trans-Pacific voyage from Salaverry, Peru to Dangjin, South Korea in mid-December 2026, subsequently shifting across the Yellow Sea to moor at Longyan Port (Rongcheng/Weihai, Shandong), China.",
+    "queried_at": "2026-12-20 05:41:43"
+  },
+  "352003161": {
+    "found": true,
+    "lat": -33.85,
+    "lng": 25.7849,
+    "location": "Port Elizabeth Anchorage, South Africa",
+    "date": "2026-12-15",
+    "destination": "SINGAPORE",
+    "corridor": "CAPE",
+    "features": [
+      "cape_detour",
+      "south_africa_port_call",
+      "indian_ocean_transit"
+    ],
+    "waypoints": [
+      {
+        "name": "Port Elizabeth Berth",
+        "lat": -33.9615,
+        "lng": 25.6363,
+        "timestamp": "2026-12-07"
+      },
+      {
+        "name": "Port Elizabeth Anchorage",
+        "lat": -33.85,
+        "lng": 25.7849,
+        "timestamp": "2026-12-15"
+      }
+    ],
+    "route_summary": "GLOBAL FANFARE is an Ultramax bulk carrier operating deep-sea tramp trade. Following a port call and loading operation at Port Elizabeth, South Africa, the vessel shifted to the anchorage area before getting underway across the Indian Ocean",
+    "queried_at": "2026-12-20 05:41:43"
+  },
+  "352003165": {
+    "found": true,
+    "lat": -15.0,
+    "lng": -21.0,
+    "location": "South Atlantic Ocean / West Africa Offshore",
+    "date": "2026-12-15",
+    "destination": "New Orleans (US MSY)",
+    "corridor": "CAPE",
+    "features": [
+      "cape_detour",
+      "indonesia_port_call",
+      "transoceanic_transit"
+    ],
+    "waypoints": [
+      {
+        "name": "Bontang, Indonesia",
+        "lat": 0.13,
+        "lng": 117.5,
+        "timestamp": "2026-11-13"
+      },
+      {
+        "name": "Cape of Good Hope / South Atlantic waters",
+        "lat": -34.8575,
+        "lng": 18.8175,
+        "timestamp": "2026-12-05"
+      },
+      {
+        "name": "Mid South Atlantic Ocean",
+        "lat": -15.0,
+        "lng": -21.0,
+        "timestamp": "2026-12-15"
+      }
+    ],
+    "route_summary": "Following departure from Bontang, Indonesia in mid-November 2026, the bulk carrier rounded the Cape of Good Hope, transiting the South Atlantic Ocean en route to New Orleans, USA via the Cape corridor.",
+    "queried_at": "2026-12-20 05:41:43"
+  },
+  "352003256": {
+    "found": true,
+    "lat": 31.8233,
+    "lng": 127.5317,
+    "location": "East China Sea / off Kyushu",
+    "date": "2026-12-17",
+    "destination": "LIRQUEN",
+    "corridor": "CHINA_COAST",
+    "features": [
+      "china_port_call",
+      "transpacific_transit"
+    ],
+    "waypoints": [
+      {
+        "name": "Shanghai",
+        "lat": 31.2304,
+        "lng": 121.4737,
+        "timestamp": "2026-11-04"
+      },
+      {
+        "name": "Bayuquan",
+        "lat": 40.2667,
+        "lng": 122.1,
+        "timestamp": "2026-11-20"
+      },
+      {
+        "name": "Tianjin Xingang",
+        "lat": 38.9833,
+        "lng": 117.75,
+        "timestamp": "2026-12-09"
+      }
+    ],
+    "route_summary": "Active bulk carrier operating coastal and regional voyages connecting northern and eastern Chinese ports (Shanghai, Bayuquan, Tianjin Xingang) before departing the East China Sea on an outbound transpacific route bound for Lirquen, Chile.",
+    "queried_at": "2026-12-20 05:41:43"
+  },
+  "352003337": {
+    "found": true,
+    "lat": 30.0,
+    "lng": 122.0,
+    "location": "East China Sea / East Asia",
+    "date": "2026-12-19",
+    "destination": "Longkou, China",
+    "corridor": "CHINA_COAST",
+    "features": [
+      "china_port_call",
+      "japan_coast_transit",
+      "regional_asia_pacific"
+    ],
+    "waypoints": [
+      {
+        "name": "Hiroshima, Japan",
+        "lat": 34.35,
+        "lng": 132.43,
+        "timestamp": "2026-12-17"
+      },
+      {
+        "name": "Longkou, China",
+        "lat": 37.633,
+        "lng": 120.283,
+        "timestamp": "2026-12-20"
+      }
+    ],
+    "route_summary": "Vessel operates primarily on regional Asia-Pacific trade routes connecting Japan, China, and the Southwest Pacific (Papua New Guinea). Recently departed Hiroshima, Japan on December 17, 2026, transiting East Asian coastal waters en route to",
+    "queried_at": "2026-12-20 05:41:43"
+  },
+  "352003435": {
+    "found": true,
+    "lat": -11.9933,
+    "lng": -77.2333,
+    "location": "Callao Anchorage, Peru",
+    "date": "2026-12-16",
+    "destination": "Callao Anch, PERU",
+    "corridor": "REGIONAL",
+    "features": [
+      "china_port_call",
+      "transpacific_transit",
+      "south_america_west_coast"
+    ],
+    "waypoints": [
+      {
+        "name": "Dongjiakou, China",
+        "lat": 35.61,
+        "lng": 119.78,
+        "timestamp": "2026-10-13"
+      },
+      {
+        "name": "Donghae / Incheon, South Korea",
+        "lat": 37.48,
+        "lng": 126.61,
+        "timestamp": "2026-11-04"
+      },
+      {
+        "name": "Callao Anchorage, Peru",
+        "lat": -11.99,
+        "lng": -77.23,
+        "timestamp": "2026-12-06"
+      }
+    ],
+    "route_summary": "Handymax bulk carrier operating primary trading loops between East Asia and South America. Prior to transiting across the Pacific to Callao, Peru in November-December 2026, the vessel called at Dongjiakou, China and Donghae/Incheon, South K",
+    "queried_at": "2026-12-20 05:41:43"
+  },
+  "352003500": {
+    "found": true,
+    "lat": 38.0,
+    "lng": 122.0,
+    "location": "Yellow Sea / Bohai Strait approach, China Coast",
+    "date": "2026-12-15",
+    "destination": "Amrun, Australia",
+    "corridor": "CHINA_COAST",
+    "features": [
+      "china_port_call"
+    ],
+    "waypoints": [
+      {
+        "name": "Amrun, Australia",
+        "lat": -12.93,
+        "lng": 141.63,
+        "timestamp": "2026-11-26"
+      },
+      {
+        "name": "Jingtang, China",
+        "lat": 39.21,
+        "lng": 119.01,
+        "timestamp": "2026-12-11"
+      },
+      {
+        "name": "Jingtang Departure",
+        "lat": 39.21,
+        "lng": 119.01,
+        "timestamp": "2026-12-15"
+      }
+    ],
+    "route_summary": "Operates regular shuttle/bulk trade routes between northern Chinese ports (e.g., Jingtang, Longkou) and northern Australia (Amrun/Weipa bauxite trade corridor). Departed Jingtang on December 15, 2026, transiting southward across the Yellow ",
+    "queried_at": "2026-12-20 05:41:43"
+  },
+  "352003545": {
+    "found": false,
+    "lat": null,
+    "lng": null,
+    "location": "Port of Dampier, Western Australia",
+    "date": "2026-12-17",
+    "destination": "AU DAM",
+    "corridor": "REGIONAL",
+    "features": [
+      "china_port_call"
+    ],
+    "waypoints": [
+      {
+        "name": "Philippine Sea",
+        "lat": 23.4742,
+        "lng": 122.8929,
+        "timestamp": "2026-12-04"
+      },
+      {
+        "name": "Port of Dampier",
+        "lat": 0.0,
+        "lng": 0.0,
+        "timestamp": "2026-12-17"
+      }
+    ],
+    "route_summary": "Capesize bulk carrier operating predominantly in the Asia-Pacific dry bulk / iron ore trade, regularly running voyages between Western Australia loading ports (Dampier, Port Walcott) and major industrial import terminals across China (Zhous",
+    "queried_at": "2026-12-20 05:41:43"
+  },
+  "352003587": {
+    "found": true,
+    "lat": 42.5617,
+    "lng": 144.1233,
+    "location": "Kushiro, Japan (approaching/arrived)",
+    "date": "2026-12-18",
+    "destination": "JP KUH",
+    "corridor": "REGIONAL",
+    "features": [
+      "japan_coastal_transit",
+      "southeast_asia_transits",
+      "south_asia_port_call",
+      "singapore_strait_transit"
+    ],
+    "waypoints": [
+      {
+        "name": "Trincomalee",
+        "lat": 8.57,
+        "lng": 81.23,
+        "timestamp": "2026-11-26"
+      },
+      {
+        "name": "Singapore Strait",
+        "lat": 1.28,
+        "lng": 103.85,
+        "timestamp": "2026-12-02"
+      },
+      {
+        "name": "South China Sea",
+        "lat": 9.8782,
+        "lng": 111.564,
+        "timestamp": "2026-12-06"
+      },
+      {
+        "name": "Shibushi",
+        "lat": 31.47,
+        "lng": 131.11,
+        "timestamp": "2026-12-14"
+      },
+      {
+        "name": "Off Kushiro",
+        "lat": 42.5617,
+        "lng": 144.1233,
+        "timestamp": "2026-12-18"
+      }
+    ],
+    "route_summary": "Operates primarily across regional Indo-Pacific trade corridors connecting South Asia (Sri Lanka), Southeast Asia (Singapore), and coastal Japan. Recent voyages involve hauling cargo from Trincomalee across the Malacca/Singapore Straits and",
+    "queried_at": "2026-12-20 05:41:43"
   }
 }

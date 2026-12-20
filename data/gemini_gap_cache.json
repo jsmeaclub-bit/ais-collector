@@ -2515,5 +2515,335 @@
     ],
     "route_summary": "The vessel conducted a standard direct transatlantic voyage from the US Gulf Coast (Sabine Pass / Galveston area) across the North Atlantic to the English Channel and the southern North Sea, destined for Terneuzen and Sluiskil, Netherlands,",
     "queried_at": "2026-12-19 23:40:10"
+  },
+  "352004516|2026-11-08|33.48,136.22->2026-11-21|1.28,104.17": {
+    "corridor": "CHINA_COAST",
+    "confidence": "low",
+    "waypoints": [],
+    "features": [
+      "japan_to_singapore_transit",
+      "south_china_sea_passage",
+      "no_intermediate_terrestrial_records"
+    ],
+    "route_summary": "Vessel GLORIETTA departed the southern coast of Honshu, Japan (off Wakayama/Kumano Sea) around 2026-11-08 and arrived at the eastern approaches of the Singapore Strait by 2026-11-21, following a standard China Coast / South China Sea open-s",
+    "queried_at": "2026-12-20 05:44:32"
+  },
+  "371016000|2026-11-06|1.25,104.06->2026-12-01|-19.36,147.74": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Singapore",
+        "lat": 1.2544,
+        "lng": 104.0639,
+        "timestamp": "2026-11-06 05:50"
+      },
+      {
+        "name": "Laem Chabang",
+        "lat": 13.0827,
+        "lng": 100.8844,
+        "timestamp": "2026-11-08 05:49"
+      },
+      {
+        "name": "Laem Chabang",
+        "lat": 13.0827,
+        "lng": 100.8844,
+        "timestamp": "2026-11-21 22:45"
+      },
+      {
+        "name": "Off Townsville / Great Barrier Reef Passage",
+        "lat": -19.3631,
+        "lng": 147.7355,
+        "timestamp": "2026-12-01 20:10"
+      }
+    ],
+    "features": [
+      "singapore_departure",
+      "gulf_of_thailand",
+      "laem_chabang_calls",
+      "coral_sea_australia_transit"
+    ],
+    "route_summary": "Following departure from Singapore on 2026-11-06, POSITIVE LEADER proceeded north into the Gulf of Thailand, calling at Laem Chabang on 2026-11-08 and again on 2026-11-21 to 2026-11-22, before transiting southeast through standard maritime ",
+    "queried_at": "2026-12-20 05:44:42"
+  },
+  "432723000|2026-11-10|33.28,136.14->2026-12-16|36.46,14.5": {
+    "corridor": "CAPE",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Singapore Port Arrival",
+        "lat": 1.29,
+        "lng": 103.85,
+        "timestamp": "2026-11-17 22:06"
+      },
+      {
+        "name": "Singapore Port Departure",
+        "lat": 1.29,
+        "lng": 103.85,
+        "timestamp": "2026-11-18 07:38"
+      },
+      {
+        "name": "Alboran Sea / Western Mediterranean Entry",
+        "lat": 36.0,
+        "lng": -4.0,
+        "timestamp": "2026-12-15 00:00"
+      }
+    ],
+    "features": [
+      "singapore_call",
+      "cape_of_good_hope_transit",
+      "gibraltar_entry",
+      "alboran_sea",
+      "mediterranean_eastbound"
+    ],
+    "route_summary": "Departed Japan on November 10, called and bunkered at Singapore on November 17-18, then routed westward via the Cape of Good Hope around Africa into the Atlantic, entering the Mediterranean Sea through the Strait of Gibraltar and the Albora",
+    "queried_at": "2026-12-20 05:44:52"
+  },
+  "356613000|2026-11-08|14.58,120.97->2026-11-23|33.62,136.34": {
+    "corridor": "CHINA_COAST",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Manila Anchorage / Departure",
+        "lat": 14.5811,
+        "lng": 120.9689,
+        "timestamp": "2026-11-08 22:19"
+      },
+      {
+        "name": "Nansha Port, China",
+        "lat": 22.65,
+        "lng": 113.67,
+        "timestamp": "2026-11-23 07:25"
+      },
+      {
+        "name": "Kumano-nada Sea, Japan Approaches",
+        "lat": 33.6221,
+        "lng": 136.3372,
+        "timestamp": "2026-11-23 09:35"
+      }
+    ],
+    "features": [
+      "manila_departure",
+      "south_china_sea_transit",
+      "nansha_call",
+      "japan_approaches"
+    ],
+    "route_summary": "Departed Manila on 2026-11-08, transited the South China Sea calling at Nansha, China on 2026-11-23 before heading up to the southern coast of Honshu, Japan en route to Nagoya and Yokohama.",
+    "queried_at": "2026-12-20 05:45:04"
+  },
+  "354475000|2026-11-07|33.5,136.13->2026-11-16|1.18,103.79": {
+    "corridor": "STANDARD",
+    "confidence": "low",
+    "waypoints": [],
+    "features": [
+      "japan_to_singapore",
+      "south_china_sea_transit",
+      "no_intermediate_calls_reported"
+    ],
+    "route_summary": "Vessel departed waters off southern Japan following a port call in Yokohama/Kawasaki and transited directly via the East China Sea / South China Sea standard shipping route to the Singapore Strait (anchorage off Singapore / Sembawang), arri",
+    "queried_at": "2026-12-20 05:45:09"
+  },
+  "354475000|2026-11-19|1.26,104.17->2026-12-13|34.12,132.99": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Singapore Strait / Sembawang departure",
+        "lat": 1.2586,
+        "lng": 104.1658,
+        "timestamp": "2026-11-19 08:35"
+      },
+      {
+        "name": "South China Sea",
+        "lat": 15.3444,
+        "lng": 115.4149,
+        "timestamp": "2026-11-23 12:00"
+      },
+      {
+        "name": "Port of Otake / Inland Sea, Japan",
+        "lat": 34.201,
+        "lng": 132.2475,
+        "timestamp": "2026-12-06 23:18"
+      },
+      {
+        "name": "Approach to Mizushima / Seto Inland Sea",
+        "lat": 34.1209,
+        "lng": 132.9864,
+        "timestamp": "2026-12-13 08:59"
+      }
+    ],
+    "features": [
+      "singapore_to_japan",
+      "south_china_sea_transit",
+      "inland_sea_japan",
+      "otake_iwakuni_mizushima"
+    ],
+    "route_summary": "Following departure from Singapore on 2026-11-19, CRANE STELLA proceeded north-northeast through the South China Sea directly toward Japan's Seto Inland Sea, calling in the Otake/Iwakuni area before continuing to Mizushima.",
+    "queried_at": "2026-12-20 05:45:15"
+  },
+  "374207000|2026-11-06|22.31,114.09->2026-11-15|13.69,100.59": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Hong Kong / Huizhou Coastal Waters",
+        "lat": 22.4038,
+        "lng": 114.7196,
+        "timestamp": "2026-11-06 15:53"
+      },
+      {
+        "name": "Northern South China Sea en route Bangkok",
+        "lat": 21.1817,
+        "lng": 114.4883,
+        "timestamp": "2026-11-08 11:57"
+      }
+    ],
+    "features": [
+      "south_china_sea_transit",
+      "gulf_of_thailand",
+      "hong_kong_departure",
+      "bangkok_arrival"
+    ],
+    "route_summary": "Departed the Hong Kong / Pearl River Estuary area on 2026-11-06 heading into the northern South China Sea toward Huizhou and subsequently southward across the South China Sea directly toward the Gulf of Thailand, reaching Bangkok on 2026-11",
+    "queried_at": "2026-12-20 05:45:32"
+  },
+  "374494000|2026-11-06|27.92,-15.09->2026-11-15|-34.26,17.98": {
+    "corridor": "CAPE",
+    "confidence": "high",
+    "waypoints": [],
+    "features": [
+      "cape_route",
+      "south_atlantic_transit",
+      "europe_to_asia_voyage",
+      "nonstop_open_ocean"
+    ],
+    "route_summary": "GLOBAL HIGHWAY conducted a nonstop open-ocean passage southbound across the Atlantic Ocean from waters off the Canary Islands toward the Cape of Good Hope, bypassing the Red Sea/Suez Canal on a voyage connecting Europe to Asia.",
+    "queried_at": "2026-12-20 05:45:42"
+  },
+  "357353000|2026-11-06|45.77,-124.61->2026-12-03|34.16,132.92": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [],
+    "features": [
+      "transpacific_crossing",
+      "north_pacific_route",
+      "direct_open_ocean_transit"
+    ],
+    "route_summary": "Direct transpacific crossing from off the US Pacific Northwest coast across the North Pacific Ocean to the Seto Inland Sea, Japan, arriving prior to port calls at Nishinomiya and Higashiharima with no intermediate port stops or strait trans",
+    "queried_at": "2026-12-20 05:45:49"
+  },
+  "352003153|2026-11-09|33.47,135.93->2026-11-13|25.38,121.43": {
+    "corridor": "CHINA_COAST",
+    "confidence": "low",
+    "waypoints": [],
+    "features": [
+      "japan_to_taiwan_transit",
+      "east_china_sea"
+    ],
+    "route_summary": "Vessel departed off southern Honshu, Japan (33.4717°N, 135.9278°E) on 2026-11-09 and arrived off northern Taiwan / East China Sea approach (25.3785°N, 121.4299°E) on 2026-11-13. No intermediate terrestrial AIS positions or port calls were p",
+    "queried_at": "2026-12-20 05:45:54"
+  },
+  "352003153|2026-11-17|22.31,114.06->2026-12-01|35.33,139.74": {
+    "corridor": "CHINA_COAST",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Ha Kwai Chung, Hong Kong",
+        "lat": 22.3144,
+        "lng": 114.0609,
+        "timestamp": "2026-11-17 18:34"
+      },
+      {
+        "name": "Cua Lo, Vietnam",
+        "lat": 18.82,
+        "lng": 105.72,
+        "timestamp": "2026-11-20 00:00"
+      },
+      {
+        "name": "Cua Lo, Vietnam",
+        "lat": 18.82,
+        "lng": 105.72,
+        "timestamp": "2026-11-22 00:00"
+      },
+      {
+        "name": "Tokyo Bay / Sodegaura approach, Japan",
+        "lat": 35.3253,
+        "lng": 139.7353,
+        "timestamp": "2026-12-01 20:10"
+      }
+    ],
+    "features": [
+      "Hong Kong departure",
+      "Gulf of Tonkin transit",
+      "intermediate port call Cua Lo Vietnam",
+      "South China Sea and East China Sea trans"
+    ],
+    "route_summary": "WIND BELL departed Ha Kwai Chung (Hong Kong) on 2026-11-18 in ballast, called at Cua Lo, Vietnam from 2026-11-20 to 2026-11-22, and subsequently transited laden via the East Asian coastal corridor to Sodegaura in Tokyo Bay, arriving around ",
+    "queried_at": "2026-12-20 05:46:02"
+  },
+  "352003153|2026-12-06|33.88,136.4->2026-12-18|22.14,114.4": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Approaches to Nagoya / Ise Bay",
+        "lat": 34.9517,
+        "lng": 136.7517,
+        "timestamp": "2026-12-08 00:32"
+      },
+      {
+        "name": "Port of Nagoya",
+        "lat": 35.08,
+        "lng": 136.88,
+        "timestamp": "2026-12-11 07:04"
+      }
+    ],
+    "features": [
+      "port_call_nagoya",
+      "southbound_taiwan_strait_corridor",
+      "arrival_hong_kong_anchorage"
+    ],
+    "route_summary": "Following observed positions off the Kii Peninsula on 2026-12-06, WIND BELL entered Ise Bay and called at Nagoya from 2026-12-07 09:48 UTC until departure on 2026-12-11 07:04 UTC. The vessel subsequently proceeded southwest past Taiwan towa",
+    "queried_at": "2026-12-20 05:46:08"
+  },
+  "351733000|2026-11-20|49.07,-5.32->2026-12-18|1.28,103.75": {
+    "corridor": "CAPE",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "South of Madagascar / SW Indian Ocean",
+        "lat": -29.05,
+        "lng": 41.5267,
+        "timestamp": "2026-12-07 17:37"
+      }
+    ],
+    "features": [
+      "cape_of_good_hope_transit",
+      "south_atlantic_to_indian_ocean",
+      "non_suez_route"
+    ],
+    "route_summary": "CHESAPEAKE HIGHWAY transited from Northern Europe to Singapore via the Cape of Good Hope corridor, confirmed by an intermediate AIS position in the southwest Indian Ocean south of Madagascar on 2026-12-07.",
+    "queried_at": "2026-12-20 05:46:13"
+  },
+  "370391000|2026-11-16|33.97,133.26->2026-11-22|25.31,121.33": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [],
+    "features": [
+      "japan_to_taiwan",
+      "east_china_sea_transit",
+      "niihama_departure",
+      "keelung_approach"
+    ],
+    "route_summary": "Vessel departed Niihama, Japan (33.9693°N, 133.2635°E) following port operations, transited the Seto Inland Sea/Bungo or Kanmon channel into the East China Sea along standard regional shipping lanes directly toward northern Taiwan, reaching",
+    "queried_at": "2026-12-20 05:46:26"
+  },
+  "370391000|2026-11-26|25.22,121.19->2026-12-04|34.03,133.22": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [],
+    "features": [],
+    "route_summary": "YUSHO MERMAID II departed waters north of Taiwan on 2026-11-26 and proceeded directly across the East China Sea towards the Seto Inland Sea, arriving off Niihama/Kikuma (JP IHA), Japan on 2026-12-04 without calling at any intermediate ports",
+    "queried_at": "2026-12-20 05:46:33"
   }
 }
