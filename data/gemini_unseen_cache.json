@@ -3009,5 +3009,397 @@
     ],
     "route_summary": "Operates primarily across regional Indo-Pacific trade corridors connecting South Asia (Sri Lanka), Southeast Asia (Singapore), and coastal Japan. Recent voyages involve hauling cargo from Trincomalee across the Malacca/Singapore Straits and",
     "queried_at": "2026-12-20 05:41:43"
+  },
+  "352003653": {
+    "found": true,
+    "lat": 34.0,
+    "lng": 137.0,
+    "location": "Japanese Coast / Enshu Sea, Japan",
+    "date": "2026-12-16",
+    "destination": "Kawasaki, Japan",
+    "corridor": "REGIONAL",
+    "features": [
+      "china_port_call",
+      "regional_east_asia_trade"
+    ],
+    "waypoints": [
+      {
+        "name": "Tianjin Xingang, China",
+        "lat": 38.98,
+        "lng": 117.75,
+        "timestamp": "2026-11-20"
+      },
+      {
+        "name": "Fukuyama, Japan",
+        "lat": 34.46,
+        "lng": 133.41,
+        "timestamp": "2026-12-10"
+      },
+      {
+        "name": "Kawasaki, Japan",
+        "lat": 35.52,
+        "lng": 139.75,
+        "timestamp": "2026-12-13"
+      }
+    ],
+    "route_summary": "The vessel operates in East Asian regional bulk trade, regularly transiting between Chinese ports (such as Tianjin Xingang) and Japanese industrial ports including Fukuyama and Kawasaki.",
+    "queried_at": "2026-12-20 14:53:53"
+  },
+  "352003759": {
+    "found": true,
+    "lat": 6.269,
+    "lng": 79.57,
+    "location": "Indian Ocean / Laccadive Sea (off Sri Lanka)",
+    "date": "2026-12-15",
+    "destination": "Cape Cuvier, Australia",
+    "corridor": "INDIA_ME",
+    "features": [
+      "india_coast_port_call",
+      "indian_ocean_transit"
+    ],
+    "waypoints": [
+      {
+        "name": "Jakhau, India",
+        "lat": 23.23,
+        "lng": 68.61,
+        "timestamp": "2026-12-01"
+      },
+      {
+        "name": "Tuticorin (V.O. Chidambaranar), India",
+        "lat": 8.748,
+        "lng": 78.196,
+        "timestamp": "2026-12-14"
+      },
+      {
+        "name": "Laccadive Sea / Indian Ocean",
+        "lat": 6.269,
+        "lng": 79.57,
+        "timestamp": "2026-12-15"
+      }
+    ],
+    "route_summary": "Following port operations along the coast of India (including calls at Jakhau and Tuticorin), the Ultramax bulk carrier QC ISABELLA departed Tuticorin on December 14, 2026, transiting southeast through the Laccadive Sea across the Indian Oc",
+    "queried_at": "2026-12-20 14:53:53"
+  },
+  "352003788": {
+    "found": true,
+    "lat": 33.0,
+    "lng": 135.0,
+    "location": "Japanese waters / East Asia off Tachibana",
+    "date": "2026-12-18",
+    "destination": "TACHIBANA, JAPAN",
+    "corridor": "REGIONAL",
+    "features": [
+      "regional_coal_bulk_trade",
+      "indonesia_to_japan_shuttle"
+    ],
+    "waypoints": [
+      {
+        "name": "Java Sea",
+        "lat": -5.279,
+        "lng": 113.796,
+        "timestamp": "2026-10-25"
+      },
+      {
+        "name": "Tsukinokawa, Japan",
+        "lat": 33.35,
+        "lng": 129.7,
+        "timestamp": "2026-11-19"
+      },
+      {
+        "name": "Adang Bay, Indonesia",
+        "lat": -1.712,
+        "lng": 116.658,
+        "timestamp": "2026-11-28"
+      },
+      {
+        "name": "Celebes Sea / Molucca transit",
+        "lat": 3.595,
+        "lng": 123.275,
+        "timestamp": "2026-12-03"
+      },
+      {
+        "name": "Tachibana, Japan",
+        "lat": 33.0,
+        "lng": 135.0,
+        "timestamp": "2026-12-18"
+      }
+    ],
+    "route_summary": "SORYU MARU operates primarily as a Post-Panamax/Kamsarmax coal carrier on dedicated shuttle routes between bulk coal export terminals in Indonesia (e.g., Adang Bay, Taboneo) and thermal power stations/ports in Japan (e.g., Tachibana, Tsukin",
+    "queried_at": "2026-12-20 14:53:53"
+  },
+  "352003836": {
+    "found": true,
+    "lat": 15.3617,
+    "lng": -170.1683,
+    "location": "North Pacific Ocean",
+    "date": "2026-12-13",
+    "destination": "Chancay (PECHY)",
+    "corridor": "CHINA_COAST",
+    "features": [
+      "china_port_call",
+      "transpacific_transit"
+    ],
+    "waypoints": [
+      {
+        "name": "Rizhao, China",
+        "lat": 35.42,
+        "lng": 119.55,
+        "timestamp": "2026-11-03"
+      },
+      {
+        "name": "Dongjiakou, China",
+        "lat": 35.6,
+        "lng": 119.78,
+        "timestamp": "2026-11-10"
+      },
+      {
+        "name": "Tianjin Xingang, China",
+        "lat": 38.98,
+        "lng": 117.75,
+        "timestamp": "2026-11-26"
+      },
+      {
+        "name": "Osumi Strait / East Asia offshore",
+        "lat": 31.0,
+        "lng": 130.0,
+        "timestamp": "2026-11-30"
+      }
+    ],
+    "route_summary": "Following sequential port operations in northern China (Rizhao, Dongjiakou, and Tianjin Xingang), the bulk carrier departed East Asia transiting eastbound across the North Pacific toward Chancay, Peru.",
+    "queried_at": "2026-12-20 14:53:53"
+  },
+  "352003844": {
+    "found": true,
+    "lat": -1.0,
+    "lng": -81.0,
+    "location": "South America West Coast / Pacific Ocean",
+    "date": "2026-12-02",
+    "destination": "Nanjing, China",
+    "corridor": "PANAMA",
+    "features": [
+      "panama_canal_transit",
+      "china_port_call",
+      "transpacific_transit"
+    ],
+    "waypoints": [
+      {
+        "name": "Gulf of Mexico (Texas coast)",
+        "lat": 29.2258,
+        "lng": -93.6536,
+        "timestamp": "2026-10-21"
+      },
+      {
+        "name": "Panama Canal Anch. Pacific",
+        "lat": 8.9,
+        "lng": -79.55,
+        "timestamp": "2026-10-30"
+      },
+      {
+        "name": "Michilla, Chile",
+        "lat": -22.72,
+        "lng": -70.27,
+        "timestamp": "2026-11-30"
+      },
+      {
+        "name": "West Coast of South America / Pacific",
+        "lat": -1.0,
+        "lng": -81.0,
+        "timestamp": "2026-12-02"
+      }
+    ],
+    "route_summary": "NORD TOPAZ traded out of the US Gulf of Mexico through the Panama Canal towards western South America (calling at Michilla, Chile), before departing across the Pacific bound for Nanjing, China.",
+    "queried_at": "2026-12-20 14:53:53"
+  },
+  "352003845": {
+    "found": true,
+    "lat": 14.0,
+    "lng": -18.0,
+    "location": "Off West Africa / Senegalese EEZ",
+    "date": "2026-12-16",
+    "destination": "Santos, Brazil",
+    "corridor": "REGIONAL",
+    "features": [
+      "transatlantic_transit",
+      "mediterranean_transit",
+      "west_africa_port_call"
+    ],
+    "waypoints": [
+      {
+        "name": "Alexandria, Egypt",
+        "lat": 31.2,
+        "lng": 29.9,
+        "timestamp": "2026-11-20"
+      },
+      {
+        "name": "Port Said, Egypt",
+        "lat": 31.26,
+        "lng": 32.3,
+        "timestamp": "2026-11-22"
+      },
+      {
+        "name": "Marsaxlokk, Malta",
+        "lat": 35.84,
+        "lng": 14.54,
+        "timestamp": "2026-11-27"
+      },
+      {
+        "name": "Nouakchott, Mauritania",
+        "lat": 17.99,
+        "lng": -16.03,
+        "timestamp": "2026-12-14"
+      }
+    ],
+    "route_summary": "Following voyages across the Mediterranean (Egypt, Malta) and discharge at Nouakchott, Mauritania, the bulk carrier departed West Africa on December 14, 2026, transiting southwest across the Atlantic bound for Santos, Brazil.",
+    "queried_at": "2026-12-20 14:53:53"
+  },
+  "352003882": {
+    "found": true,
+    "lat": -0.755,
+    "lng": 118.953,
+    "location": "Makassar Strait / Philippine Sea transit en route from Australia to China",
+    "date": "2026-12-14",
+    "destination": "Tianjin Xingang, China",
+    "corridor": "REGIONAL",
+    "features": [
+      "china_port_call",
+      "australia_iron_ore_corridor",
+      "pacific_asia_shuttle"
+    ],
+    "waypoints": [
+      {
+        "name": "Dampier, Australia",
+        "lat": -20.649,
+        "lng": 116.674,
+        "timestamp": "2026-12-09"
+      },
+      {
+        "name": "Makassar Strait",
+        "lat": -0.755,
+        "lng": 118.953,
+        "timestamp": "2026-12-14"
+      },
+      {
+        "name": "Shanghai, China",
+        "lat": 31.23,
+        "lng": 121.47,
+        "timestamp": "2026-11-27"
+      }
+    ],
+    "route_summary": "FIRST DELPHINUS is a 2024-built Capesize bulk carrier operating regular dry bulk shuttles (primarily iron ore) between Western Australia (Dampier) and major industrial ports in China (including Zhoushan, Chengxi, Shanghai, and Tianjin Xinga",
+    "queried_at": "2026-12-20 14:53:53"
+  },
+  "352003898": {
+    "found": true,
+    "lat": 9.4166,
+    "lng": 109.8902,
+    "location": "South China Sea / Vietnamese EEZ",
+    "date": "2026-12-18",
+    "destination": "LIANYUNGANG",
+    "corridor": "CHINA_COAST",
+    "features": [
+      "china_port_call",
+      "india_port_call",
+      "southeast_asia_transit"
+    ],
+    "waypoints": [
+      {
+        "name": "Krishnapatnam",
+        "lat": 14.25,
+        "lng": 80.12,
+        "timestamp": "2026-10-29"
+      },
+      {
+        "name": "Maputo",
+        "lat": -25.97,
+        "lng": 32.58,
+        "timestamp": "2026-11-24"
+      },
+      {
+        "name": "Singapore",
+        "lat": 1.29,
+        "lng": 103.85,
+        "timestamp": "2026-12-15"
+      },
+      {
+        "name": "South China Sea",
+        "lat": 9.4166,
+        "lng": 109.8902,
+        "timestamp": "2026-12-18"
+      }
+    ],
+    "route_summary": "Operates primarily in dry bulk trading across the Indian Ocean, South Asia, East Africa, and East Asia. Recent voyages include an India (Krishnapatnam) to Mozambique (Maputo) run, followed by a transit back through Singapore and up the Sout",
+    "queried_at": "2026-12-20 14:53:53"
+  },
+  "352003911": {
+    "found": true,
+    "lat": -35.1703,
+    "lng": 20.8044,
+    "location": "South Africa / Indian Ocean",
+    "date": "2026-12-16",
+    "destination": "SINGAPORE",
+    "corridor": "CAPE",
+    "features": [
+      "cape_detour",
+      "brazil_to_asia_trade"
+    ],
+    "waypoints": [
+      {
+        "name": "Tubarão",
+        "lat": -20.2833,
+        "lng": -40.2458,
+        "timestamp": "2026-11-24"
+      },
+      {
+        "name": "Cape Agulhas offshore passage",
+        "lat": -35.1703,
+        "lng": 20.8044,
+        "timestamp": "2026-12-16"
+      }
+    ],
+    "route_summary": "The vessel loaded in Tubarão, Brazil, departed in late November 2026, and transited eastward via the Cape of Good Hope corridor across the southern Indian Ocean en route to Singapore.",
+    "queried_at": "2026-12-20 14:53:53"
+  },
+  "352004046": {
+    "found": true,
+    "lat": 3.1563,
+    "lng": 100.5937,
+    "location": "Malacca Strait",
+    "date": "2026-12-19",
+    "destination": "SINGAPORE",
+    "corridor": "CAPE",
+    "features": [
+      "cape_detour",
+      "transatlantic_transit",
+      "indian_ocean_transit",
+      "malacca_strait_transit"
+    ],
+    "waypoints": [
+      {
+        "name": "Curtis Bay, Baltimore",
+        "lat": 39.213,
+        "lng": -76.582,
+        "timestamp": "2026-10-29"
+      },
+      {
+        "name": "South Atlantic Ocean",
+        "lat": -34.0,
+        "lng": 18.0,
+        "timestamp": "2026-11-27"
+      },
+      {
+        "name": "Indian Ocean",
+        "lat": -4.243,
+        "lng": 72.107,
+        "timestamp": "2026-12-10"
+      },
+      {
+        "name": "Malacca Strait",
+        "lat": 3.156,
+        "lng": 100.594,
+        "timestamp": "2026-12-19"
+      }
+    ],
+    "route_summary": "Following port operations at Curtis Bay (Baltimore, USA) in late October 2026, the vessel transited down the Atlantic Ocean, bypassed the Cape of Good Hope into the southern Indian Ocean, and traversed the Malacca Strait heading east toward",
+    "queried_at": "2026-12-20 14:53:53"
   }
 }
