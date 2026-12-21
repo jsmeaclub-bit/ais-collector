@@ -3185,5 +3185,266 @@
     ],
     "route_summary": "Departed Kanda, Japan on 2026-11-18, navigated transpacific eastward across the North and Equatorial Pacific toward the Panama Canal, passing south of Baja California around 2026-12-03 before arriving at the Panama Canal Pacific entrance (B",
     "queried_at": "2026-12-20 15:00:11"
+  },
+  "353514000|2026-11-06|13.18,80.42->2026-11-16|-29.78,31.37": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Ennore (Kamarajar Port)",
+        "lat": 13.26,
+        "lng": 80.34,
+        "timestamp": "2026-11-06 05:30"
+      },
+      {
+        "name": "Port Louis, Mauritius",
+        "lat": -20.15,
+        "lng": 57.5,
+        "timestamp": "2026-11-12 09:20"
+      },
+      {
+        "name": "Port Louis Departure",
+        "lat": -20.15,
+        "lng": 57.5,
+        "timestamp": "2026-11-12 15:58"
+      }
+    ],
+    "features": [
+      "trans-Indian Ocean crossing",
+      "port call Port Louis",
+      "India to Southern Africa voyage"
+    ],
+    "route_summary": "Following departure from Ennore (Chennai area) on the morning of 2026-11-06, PROGRESS ACE traversed southwest across the Indian Ocean to call at Port Louis, Mauritius on 2026-11-12 before continuing onward across the southwestern Indian Oce",
+    "queried_at": "2026-12-21 01:11:48"
+  },
+  "353514000|2026-11-19|-29.78,31.29->2026-12-07|1.26,103.89": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Off Durban / Kwazulu-Natal coast",
+        "lat": -29.1858,
+        "lng": 32.2757,
+        "timestamp": "2026-11-19 14:10"
+      },
+      {
+        "name": "Dar es Salaam, Tanzania",
+        "lat": -6.8268,
+        "lng": 39.2875,
+        "timestamp": "2026-11-24 22:16"
+      },
+      {
+        "name": "Mombasa / Kilindini, Kenya",
+        "lat": -4.065,
+        "lng": 39.655,
+        "timestamp": "2026-11-27 03:36"
+      }
+    ],
+    "features": [
+      "east_africa_calls",
+      "dar_es_salaam",
+      "mombasa_kilindini",
+      "indian_ocean_transit"
+    ],
+    "route_summary": "Departed Durban on 2026-11-19, transited north along the East African coast calling at Dar es Salaam (arrival 2026-11-24 22:16, departure 2026-11-26 15:08/18:08 UTC) and Mombasa/Kilindini (2026-11-27 03:36 to 13:44/16:44 UTC), before crossi",
+    "queried_at": "2026-12-21 01:11:56"
+  },
+  "374345000|2026-11-11|49.4,-5.78->2026-11-20|38.5,-73.97": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [],
+    "features": [
+      "transatlantic",
+      "north_atlantic_crossing",
+      "direct_route"
+    ],
+    "route_summary": "GAS STELLA completed an open-ocean transatlantic crossing in ballast from Terneuzen, Netherlands to Marcus Hook, United States, transiting directly across the North Atlantic from the Western Approaches to the US East Coast with no intermedi",
+    "queried_at": "2026-12-21 01:12:12"
+  },
+  "374345000|2026-11-22|39.61,-75.58->2026-12-03|51.34,2.56": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [],
+    "features": [
+      "transatlantic",
+      "direct-transit",
+      "delaware-to-scheldt"
+    ],
+    "route_summary": "Vessel departed Marcus Hook, Pennsylvania (Delaware River) on 2026-11-22 and completed a direct transatlantic transit of approximately 3,673 nautical miles across the North Atlantic and English Channel approach, arriving off Antwerp / Flush",
+    "queried_at": "2026-12-21 01:12:16"
+  },
+  "352005782|2026-11-11|33.64,136.67->2026-12-01|33.58,-118.39": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "North Pacific Ocean (en route Osaka to Long Beach)",
+        "lat": 33.614,
+        "lng": 155.616,
+        "timestamp": "2026-11-15 04:55"
+      }
+    ],
+    "features": [
+      "transpacific_eastbound",
+      "osaka_to_long_beach",
+      "great_circle_route"
+    ],
+    "route_summary": "Departed Osaka, Japan on 2026-11-11 following a standard transpacific crossing eastward towards Long Beach, California, recorded mid-ocean at (33.6140°N, 155.6160°E) on 2026-11-15 before reaching the southern California approaches on 2026-1",
+    "queried_at": "2026-12-21 01:12:26"
+  },
+  "636025880|2026-11-06|1.26,104.06->2026-11-15|25.29,120.86": {
+    "corridor": "CHINA_COAST",
+    "confidence": "high",
+    "waypoints": [],
+    "features": [
+      "singapore_strait",
+      "south_china_sea",
+      "taiwan_strait",
+      "northbound_transit"
+    ],
+    "route_summary": "Following departure from the eastern Singapore Strait on 2026-11-06, OWARI MARU transited northbound across the South China Sea to the Taiwan Strait, reaching position (25.2893, 120.8577) on 2026-11-15 en route to northern China ports. No i",
+    "queried_at": "2026-12-21 01:12:42"
+  },
+  "563069500|2026-11-06|1.27,104.17->2026-11-13|35.17,139.78": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [],
+    "features": [
+      "singapore_to_japan",
+      "south_china_sea_transit",
+      "non_stop_passage",
+      "tokyo_bay_arrival"
+    ],
+    "route_summary": "Following departure from Singapore waters on 2026-11-06, MARVEL KITE conducted a direct non-stop laden passage across the South China Sea and Philippine Sea to Tokyo Bay, arriving off Sodegaura, Japan on 2026-11-13/14 without any intermedia",
+    "queried_at": "2026-12-21 01:12:54"
+  },
+  "563069500|2026-11-15|35.28,139.75->2026-11-22|1.27,104.07": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [],
+    "features": [
+      "japan_to_singapore",
+      "south_china_sea_transit",
+      "ballast_voyage",
+      "non_stop_transit"
+    ],
+    "route_summary": "MARVEL KITE departed Sodegaura (Tokyo Bay), Japan on 2026-11-15 following discharge and proceeded on a direct non-stop transit across the Philippine Sea/South China Sea toward the Singapore Strait, arriving off the eastern approaches to Sin",
+    "queried_at": "2026-12-21 01:13:04"
+  },
+  "636019955|2026-11-08|-28.93,153.73->2026-11-26|34.01,133.24": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [],
+    "features": [
+      "transpacific_voyage",
+      "australia_to_japan",
+      "open_ocean_transit"
+    ],
+    "route_summary": "Direct oceanic bulk carrier passage from off the east coast of Australia through the western Pacific Ocean to the Seto Inland Sea, Japan, without intermediate port calls.",
+    "queried_at": "2026-12-21 01:13:11"
+  },
+  "636019955|2026-11-27|33.98,133.27->2026-12-17|-33.05,152.09": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Niihama, Japan (departure)",
+        "lat": 33.9838,
+        "lng": 133.2711,
+        "timestamp": "2026-11-30 22:31"
+      },
+      {
+        "name": "Off Newcastle / East Coast Australia (arrival)",
+        "lat": -33.0508,
+        "lng": 152.0874,
+        "timestamp": "2026-12-17 15:27"
+      }
+    ],
+    "features": [
+      "trans-pacific_japan_to_australia",
+      "direct_oceanic_voyage",
+      "niihama_to_newcastle"
+    ],
+    "route_summary": "Vessel ISHIZUCHI II departed Niihama, Japan on a direct southbound transit through the western Pacific Ocean heading directly to Newcastle Anchorage, New South Wales, Australia without transiting any Arctic, Cape, Suez, or Panama corridors.",
+    "queried_at": "2026-12-21 01:13:16"
+  },
+  "431009142|2026-11-07|34.24,135.09->2026-11-14|40.53,141.55": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [],
+    "features": [
+      "japan_coastal",
+      "cement_carrier",
+      "kii_channel_to_hachinohe"
+    ],
+    "route_summary": "TAISHO MARU is an active domestic Japanese cement carrier operating on Japanese coastal routes. The voyage between November 7 and November 14, 2026, represents standard domestic coastal navigation along Japan's Pacific coastline from the Ki",
+    "queried_at": "2026-12-21 01:13:30"
+  },
+  "431009142|2026-11-15|40.57,141.55->2026-11-22|37.25,137.42": {
+    "corridor": "STANDARD",
+    "confidence": "low",
+    "waypoints": [],
+    "features": [
+      "domestic_coastal_japan",
+      "hachinohe_to_sea_of_japan"
+    ],
+    "route_summary": "Vessel operates domestically along coastal Japan between the Pacific coast (Hachinohe area) and Sea of Japan / Noto Peninsula waters via domestic Japanese coastal straits. No intermediate AIS positions or port calls were publicly indexed fo",
+    "queried_at": "2026-12-21 01:13:34"
+  },
+  "431009142|2026-11-29|40.53,141.55->2026-12-18|35.39,139.73": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [],
+    "features": [
+      "domestic_coastal_japan",
+      "hachinohe_to_tokyo_bay",
+      "no_international_transit"
+    ],
+    "route_summary": "Vessel operates solely on domestic Japanese coastal routes between ports such as Hachinohe (Aomori Prefecture) and Tokyo Bay (Kawasaki/Yokohama). The transit occurred entirely within Japanese coastal waters without transiting any foreign lo",
+    "queried_at": "2026-12-21 01:13:38"
+  },
+  "538008187|2026-11-06|-20.31,-40.2->2026-12-08|45.46,12.25": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Praia Mole / Tubarão Anchorage, Brazil",
+        "lat": -20.3086,
+        "lng": -40.2009,
+        "timestamp": "2026-11-06 00:00"
+      },
+      {
+        "name": "Europa Point Anchorage, Gibraltar",
+        "lat": 36.11,
+        "lng": -5.35,
+        "timestamp": "2026-11-29 18:00"
+      },
+      {
+        "name": "Port of Venice / Marghera (Fusina), Italy",
+        "lat": 45.459,
+        "lng": 12.2529,
+        "timestamp": "2026-12-06 20:00"
+      }
+    ],
+    "features": [
+      "transatlantic",
+      "south_atlantic_to_mediterranean",
+      "gibraltar_bunkering_call",
+      "adriatic_sea_transit"
+    ],
+    "route_summary": "Departed Praia Mole/Tubarão, Brazil around 2026-11-06, traversed the Atlantic Ocean northwards, arrived at Europa Point (Gibraltar) for a short call on 2026-11-29 to 2026-11-30, and continued into the Mediterranean and Adriatic Sea arriving",
+    "queried_at": "2026-12-21 01:13:47"
+  },
+  "372884000|2026-11-07|1.26,104.25->2026-11-15|25.36,121.27": {
+    "corridor": "CHINA_COAST",
+    "confidence": "high",
+    "waypoints": [],
+    "features": [
+      "singapore_strait_departure",
+      "south_china_sea_transit",
+      "taiwan_strait_northbound"
+    ],
+    "route_summary": "The vessel departed the eastern approaches of the Singapore Strait on 2026-11-07 and transited northward across the South China Sea / Taiwan Strait corridor towards East Asia, reaching northern Taiwan waters by 2026-11-15 without verified i",
+    "queried_at": "2026-12-21 01:14:03"
   }
 }

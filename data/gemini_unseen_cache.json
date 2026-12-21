@@ -3401,5 +3401,283 @@
     ],
     "route_summary": "Following port operations at Curtis Bay (Baltimore, USA) in late October 2026, the vessel transited down the Atlantic Ocean, bypassed the Cape of Good Hope into the southern Indian Ocean, and traversed the Malacca Strait heading east toward",
     "queried_at": "2026-12-20 14:53:53"
+  },
+  "352004078": {
+    "found": true,
+    "lat": 40.7067,
+    "lng": 29.465,
+    "location": "Yalova Shipyard Zone, Sea of Marmara, Turkiye",
+    "date": "2026-12-15",
+    "destination": "TRYAL",
+    "corridor": "REGIONAL",
+    "features": [],
+    "waypoints": [
+      {
+        "name": "Yalova, Turkiye",
+        "lat": 40.7067,
+        "lng": 29.465,
+        "timestamp": "2026-12-15"
+      }
+    ],
+    "route_summary": "Stationary/moored at Yalova shipyard anchorage/berth in the Sea of Marmara, Turkiye, functioning under Karadeniz Powership fleet management for conversion, maintenance, or regional floating storage support.",
+    "queried_at": "2026-12-21 01:07:17"
+  },
+  "352004149": {
+    "found": false,
+    "lat": null,
+    "lng": null,
+    "location": "North Pacific Ocean (en route from Bayuquan, China to Puerto Quetzal, Guatemala)",
+    "date": "2026-12-19",
+    "destination": "Puerto Quetzal, Guatemala",
+    "corridor": "CHINA_COAST",
+    "features": [
+      "china_port_call",
+      "transpacific_transit",
+      "middle_east_port_call"
+    ],
+    "waypoints": [
+      {
+        "name": "Bayuquan, China",
+        "lat": 40.26,
+        "lng": 122.1,
+        "timestamp": "2026-11-30"
+      },
+      {
+        "name": "Puerto Quetzal, Guatemala",
+        "lat": 13.93,
+        "lng": -90.78,
+        "timestamp": "2026-12-31"
+      }
+    ],
+    "route_summary": "Handysize bulk carrier operating globally across key industrial corridors. Historical port visits include the Middle East (Khalifa, UAE), Australia, and the US West Coast. Most recently departed Bayuquan, China on 2026-11-30 and is transiti",
+    "queried_at": "2026-12-21 01:07:17"
+  },
+  "352004163": {
+    "found": true,
+    "lat": -16.1433,
+    "lng": -28.9817,
+    "location": "South Atlantic Ocean (en route to Tubarão / Praia Mole, Vitória)",
+    "date": "2026-12-16",
+    "destination": "BR PRM / BR TUB",
+    "corridor": "REGIONAL",
+    "features": [],
+    "waypoints": [],
+    "route_summary": "Handymax bulk carrier operating primarily in transatlantic bulk trades connecting West Africa (Douala, Pointe Noire, Tema), the east coast of South America (Praia Mole / Tubarão, Brazil), and the Gulf of Mexico. No records of transits in th",
+    "queried_at": "2026-12-21 01:07:17"
+  },
+  "352004243": {
+    "found": true,
+    "lat": 40.0017,
+    "lng": 138.9283,
+    "location": "Sea of Japan / off Akita, Japan Coast",
+    "date": "2026-12-03",
+    "destination": "Akita, Japan",
+    "corridor": "REGIONAL",
+    "features": [],
+    "waypoints": [
+      {
+        "name": "Topolobampo, Mexico",
+        "lat": 25.602,
+        "lng": -109.055,
+        "timestamp": "2026-10-10"
+      },
+      {
+        "name": "Manzanillo, Mexico",
+        "lat": 19.052,
+        "lng": -104.316,
+        "timestamp": "2026-10-19"
+      },
+      {
+        "name": "Guaymas, Mexico",
+        "lat": 27.918,
+        "lng": -110.898,
+        "timestamp": "2026-10-28"
+      },
+      {
+        "name": "Off Akita, Japan",
+        "lat": 40.0017,
+        "lng": 138.9283,
+        "timestamp": "2026-12-03"
+      }
+    ],
+    "route_summary": "HARTLAUB is a Handysize bulk carrier predominantly trading transpacific routes between the west coast of North America (Mexico) and East Asia (Japan). Following departures from Mexican Pacific ports (Topolobampo, Manzanillo, Guaymas) in Oct",
+    "queried_at": "2026-12-21 01:07:17"
+  },
+  "352004482": {
+    "found": true,
+    "lat": -39.07,
+    "lng": -50.1167,
+    "location": "South Atlantic Ocean, off East Coast South America",
+    "date": "2026-12-12",
+    "destination": "Chittagong, Bangladesh",
+    "corridor": "CAPE",
+    "features": [
+      "cape_detour",
+      "south_asia_voyage",
+      "argentina_grain_export"
+    ],
+    "waypoints": [
+      {
+        "name": "Bahia Blanca / Puerto Rosales, Argentina",
+        "lat": -38.92,
+        "lng": -62.06,
+        "timestamp": "2026-12-08"
+      },
+      {
+        "name": "South Atlantic Ocean (En route Cape of Good Hope)",
+        "lat": -39.07,
+        "lng": -50.1167,
+        "timestamp": "2026-12-12"
+      }
+    ],
+    "route_summary": "Following port calls at San Martin and Bahia Blanca / Puerto Rosales (Argentina), the Ultramax bulk carrier NORSE PROGRESS departed the Río de la Plata / Argentine coast bound across the South Atlantic via the Cape of Good Hope corridor en ",
+    "queried_at": "2026-12-21 01:07:17"
+  },
+  "352004595": {
+    "found": true,
+    "lat": 14.0851,
+    "lng": 67.771,
+    "location": "Arabian Sea",
+    "date": "2026-11-28",
+    "destination": "LEIXOES",
+    "corridor": "CAPE",
+    "features": [
+      "india_port_call",
+      "cape_detour",
+      "middle_east_transit"
+    ],
+    "waypoints": [
+      {
+        "name": "Mumbai, India",
+        "lat": 18.94,
+        "lng": 72.85,
+        "timestamp": "2026-11-27"
+      },
+      {
+        "name": "Arabian Sea",
+        "lat": 14.0851,
+        "lng": 67.771,
+        "timestamp": "2026-11-28"
+      }
+    ],
+    "route_summary": "Following departure from Mumbai (India) on November 27, 2026, the bulk carrier transited south-southwest across the Arabian Sea towards the Cape of Good Hope corridor en route to Leixões, Portugal, avoiding the Red Sea/Suez routing.",
+    "queried_at": "2026-12-21 01:07:17"
+  },
+  "352004596": {
+    "found": true,
+    "lat": 30.3574,
+    "lng": -88.5662,
+    "location": "Port of Pascagoula, Mississippi, United States",
+    "date": "2026-12-16",
+    "destination": "USPGL",
+    "corridor": "REGIONAL",
+    "features": [],
+    "waypoints": [
+      {
+        "name": "Progreso, Mexico",
+        "lat": 21.2833,
+        "lng": -89.6667,
+        "timestamp": "2026-12-12"
+      },
+      {
+        "name": "Pascagoula, United States",
+        "lat": 30.3574,
+        "lng": -88.5662,
+        "timestamp": "2026-12-16"
+      }
+    ],
+    "route_summary": "Newly built (2024) handy bulk carrier operating regional Gulf of Mexico / Caribbean bulk trade lanes, recently departing Progreso (Mexico) on December 12 and arriving moored at the Port of Pascagoula (USA) on December 16, 2026, with no reco",
+    "queried_at": "2026-12-21 01:07:17"
+  },
+  "352004597": {
+    "found": true,
+    "lat": -20.1033,
+    "lng": 118.6067,
+    "location": "Port Hedland Anchorage, Western Australia",
+    "date": "2026-12-20",
+    "destination": "Port Hedland (AU PHE)",
+    "corridor": "REGIONAL",
+    "features": [
+      "australian_coastal_transit",
+      "southeast_asia_regional"
+    ],
+    "waypoints": [
+      {
+        "name": "Portland, Australia",
+        "lat": -38.3439,
+        "lng": 141.6033,
+        "timestamp": "2026-09-30"
+      },
+      {
+        "name": "South Trees / Gladstone, Australia",
+        "lat": -23.8569,
+        "lng": 151.3128,
+        "timestamp": "2026-10-13"
+      },
+      {
+        "name": "Port Hedland, Australia",
+        "lat": -20.1033,
+        "lng": 118.6067,
+        "timestamp": "2026-11-04"
+      }
+    ],
+    "route_summary": "The Handysize bulk carrier operates predominantly within regional trade lanes across Australia, New Zealand, Southeast Asia, and the Singapore Strait. Recent voyages show domestic Australian bulk movements from Portland to South Trees (Glad",
+    "queried_at": "2026-12-21 01:07:17"
+  },
+  "352004598": {
+    "found": true,
+    "lat": 32.4456,
+    "lng": 132.5371,
+    "location": "Off Ashizuri / Bungo Channel, Japan",
+    "date": "2026-12-19",
+    "destination": "MATSUYAMA ANCH",
+    "corridor": "REGIONAL",
+    "features": [
+      "japan_coast",
+      "southeast_asia_bulk_trade",
+      "indonesia_port_call"
+    ],
+    "waypoints": [
+      {
+        "name": "Anggrek, Indonesia",
+        "lat": 0.85,
+        "lng": 122.8,
+        "timestamp": "2026-11-30"
+      },
+      {
+        "name": "Bungo Channel / South of Ashizuri",
+        "lat": 32.4456,
+        "lng": 132.5371,
+        "timestamp": "2026-12-19"
+      }
+    ],
+    "route_summary": "Handymax bulk carrier operating on regional Asia-Pacific bulk routes between Indonesia (Anggrek, Sulawesi/Celebes Sea) and Japan (Nagahama / Matsuyama), with no Arctic NSR, Cape, or Red Sea transits.",
+    "queried_at": "2026-12-21 01:07:17"
+  },
+  "352004609": {
+    "found": true,
+    "lat": -23.1718,
+    "lng": -43.9529,
+    "location": "Sepetiba Bay / Itaguai Anchorage, Brazil",
+    "date": "2026-12-15",
+    "destination": "ITAGUAI",
+    "corridor": "REGIONAL",
+    "features": [],
+    "waypoints": [
+      {
+        "name": "Cartagena",
+        "lat": 10.3997,
+        "lng": -75.5144,
+        "timestamp": "2026-10-27"
+      },
+      {
+        "name": "Itaguai",
+        "lat": -23.1718,
+        "lng": -43.9529,
+        "timestamp": "2026-11-12"
+      }
+    ],
+    "route_summary": "Ultramax bulk carrier built in 2024 operating primarily in transatlantic bulk trades; recently completed a voyage from Cartagena, Colombia to Itaguai (Sepetiba Bay), Brazil, where it remained at anchor/moored without recent transits through",
+    "queried_at": "2026-12-21 01:07:17"
   }
 }
