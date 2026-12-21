@@ -3446,5 +3446,442 @@
     ],
     "route_summary": "The vessel departed the eastern approaches of the Singapore Strait on 2026-11-07 and transited northward across the South China Sea / Taiwan Strait corridor towards East Asia, reaching northern Taiwan waters by 2026-11-15 without verified i",
     "queried_at": "2026-12-21 01:14:03"
+  },
+  "355386000|2026-12-06|35.52,139.96->2026-12-21|-32.87,152.37": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Tokyo Port Departure",
+        "lat": 35.5208,
+        "lng": 139.9605,
+        "timestamp": "2026-12-07 07:42"
+      }
+    ],
+    "features": [
+      "trans-pacific",
+      "direct-oceanic-transit",
+      "japan-australia"
+    ],
+    "route_summary": "Following port operations in Tokyo Bay, the vessel departed Tokyo on 2026-12-07 bound for Newcastle, Australia, executing a standard direct North-to-South Pacific transit through the Micronesian EEZ.",
+    "queried_at": "2026-12-21 06:21:39"
+  },
+  "370363000|2026-11-07|45.72,-124.48->2026-12-21|35.46,139.7": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Taicang, China",
+        "lat": 31.6033,
+        "lng": 121.2183,
+        "timestamp": "2026-12-13 05:37"
+      },
+      {
+        "name": "Masan, South Korea",
+        "lat": 35.1972,
+        "lng": 128.5833,
+        "timestamp": "2026-12-15 21:39"
+      },
+      {
+        "name": "Nakanoseki, Japan",
+        "lat": 34.0042,
+        "lng": 131.5772,
+        "timestamp": "2026-12-18 08:19"
+      },
+      {
+        "name": "Yokohama, Japan",
+        "lat": 35.4613,
+        "lng": 139.697,
+        "timestamp": "2026-12-20 00:54"
+      }
+    ],
+    "features": [
+      "transpacific_westbound",
+      "china_port_call",
+      "south_korea_port_call",
+      "japan_coastal"
+    ],
+    "route_summary": "Departed Portland / US West Coast on 2026-11-07, completed a standard transpacific crossing directly to Taicang, China (arrived 2026-12-13), then called at Masan, South Korea (2026-12-15), Nakanoseki, Japan (departed 2026-12-18), and arrive",
+    "queried_at": "2026-12-21 06:23:11"
+  },
+  "431554000|2026-12-16|1.24,103.87->2026-12-21|22.26,114.12": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Singapore Strait",
+        "lat": 1.3016,
+        "lng": 104.3615,
+        "timestamp": "2026-12-17 13:48"
+      },
+      {
+        "name": "South China Sea",
+        "lat": 6.7746,
+        "lng": 110.3458,
+        "timestamp": "2026-12-18 18:24"
+      }
+    ],
+    "features": [
+      "singapore_departure",
+      "singapore_strait_eastbound",
+      "south_china_sea_transit",
+      "hong_kong_arrival"
+    ],
+    "route_summary": "Following departure from Singapore Anchorage on 2026-12-17, LIBERTY ACE navigated eastbound through the Singapore Strait and transited north-northeast through the South China Sea directly to Hong Kong.",
+    "queried_at": "2026-12-21 06:23:28"
+  },
+  "372884000|2026-11-15|25.16,121.34->2026-12-10|1.22,103.82": {
+    "corridor": "CHINA_COAST",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Omaezaki / Nagoya",
+        "lat": 35.05,
+        "lng": 136.88,
+        "timestamp": "2026-11-23 21:17"
+      },
+      {
+        "name": "Dangjin / Pyeongtaek",
+        "lat": 36.98,
+        "lng": 126.79,
+        "timestamp": "2026-11-29 01:51"
+      },
+      {
+        "name": "East China Sea",
+        "lat": 30.555,
+        "lng": 124.795,
+        "timestamp": "2026-12-02 12:17"
+      }
+    ],
+    "features": [
+      "taiwan_departure",
+      "japan_port_call",
+      "south_korea_port_call",
+      "east_china_sea_transit",
+      "singapore_arrival"
+    ],
+    "route_summary": "After departing Taiwan in mid-November 2026, VOLANS LEADER called at Nagoya, Japan (Nov 22-24), proceeded to Dangjin/Pyeongtaek, South Korea (Nov 29 - Dec 1), and then transited south through the East China Sea and South China Sea to Singap",
+    "queried_at": "2026-12-21 06:24:00"
+  },
+  "431006813|2026-11-11|33.57,136.05->2026-11-19|40.56,141.5": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [],
+    "features": [
+      "japan_coastal",
+      "honshu_pacific_coast",
+      "domestic_voyage"
+    ],
+    "route_summary": "Standard Japanese coastal voyage along the Pacific coast of Honshu, transiting from south of the Kii Peninsula toward the port of Hachinohe (JP HHE) without entering foreign waters or Arctic/NSR corridors.",
+    "queried_at": "2026-12-21 06:24:11"
+  },
+  "431006813|2026-11-21|40.56,141.5->2026-12-10|33.6,136.09": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [],
+    "features": [
+      "japan_coastal_trade",
+      "domestic_cargo",
+      "honshu_coast"
+    ],
+    "route_summary": "KOYO MARU is a Japanese domestic general cargo ship operating coastwise around Japan between Hachinohe (Tohoku region) and the Kii Peninsula along the Pacific coast of Honshu, remaining on standard domestic coastal routes with no intermedia",
+    "queried_at": "2026-12-21 06:24:18"
+  },
+  "431568000|2026-11-06|-4.75,111.48->2026-12-01|34.14,134.99": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Java Sea",
+        "lat": -5.244,
+        "lng": 112.4649,
+        "timestamp": "2026-11-06 15:28"
+      },
+      {
+        "name": "Port Hedland, Australia",
+        "lat": -20.31,
+        "lng": 118.57,
+        "timestamp": "2026-11-17 00:00"
+      },
+      {
+        "name": "Port Hedland (Departure), Australia",
+        "lat": -20.31,
+        "lng": 118.57,
+        "timestamp": "2026-11-20 00:00"
+      }
+    ],
+    "features": [
+      "java_sea_transit",
+      "port_hedland_loading",
+      "australia_japan_iron_ore_corridor",
+      "ki_channel_approach"
+    ],
+    "route_summary": "Departed Singapore anchorage in ballast, transiting southeast through the Java Sea on 2026-11-06 towards Port Hedland, Western Australia. Arrived at Port Hedland around 2026-11-17, completed bulk loading, and departed on 2026-11-20 laden wi",
+    "queried_at": "2026-12-21 06:24:25"
+  },
+  "538004759|2026-11-15|34.04,134.95->2026-12-13|-29.6,31.51": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Port of Shanghai, China",
+        "lat": 31.35,
+        "lng": 121.6,
+        "timestamp": "2026-11-19 00:01"
+      },
+      {
+        "name": "Port of Singapore",
+        "lat": 1.28,
+        "lng": 103.85,
+        "timestamp": "2026-11-24 14:52"
+      },
+      {
+        "name": "Port Louis, Mauritius",
+        "lat": -20.15,
+        "lng": 57.5,
+        "timestamp": "2026-12-03 00:10"
+      },
+      {
+        "name": "Port of Toamasina (Tamatave), Madagascar",
+        "lat": -18.15,
+        "lng": 49.42,
+        "timestamp": "2026-12-08 17:05"
+      },
+      {
+        "name": "Indian Ocean / Mozambique Channel approach",
+        "lat": -26.0473,
+        "lng": 37.5841,
+        "timestamp": "2026-12-11 05:22"
+      },
+      {
+        "name": "Port of Maputo, Mozambique",
+        "lat": -25.97,
+        "lng": 32.57,
+        "timestamp": "2026-12-12 05:12"
+      }
+    ],
+    "features": [
+      "shanghai_port_call",
+      "singapore_call",
+      "malacca_transit",
+      "indian_ocean_transit",
+      "port_louis_call",
+      "toamasina_call",
+      "maputo_call"
+    ],
+    "route_summary": "Following departure from Japan on 2026-11-15, VALIANT ACE called at Shanghai on 2026-11-19 and Singapore on 2026-11-24–25. The vessel then crossed the southern Indian Ocean, making port calls at Port Louis (Mauritius), Toamasina (Madagascar",
+    "queried_at": "2026-12-21 06:24:53"
+  },
+  "636020502|2026-11-08|54.21,-131.33->2026-12-08|33.29,135.87": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Port of Kure, Japan",
+        "lat": 34.0819,
+        "lng": 132.6623,
+        "timestamp": "2026-11-29 05:20"
+      }
+    ],
+    "features": [
+      "transpacific_crossing",
+      "direct_great_circle_route",
+      "port_call_kure"
+    ],
+    "route_summary": "Following departure from North America (Dixon Entrance / Prince Rupert region) in early November 2026, GLOBAL FOREST completed a standard Great Circle transpacific voyage directly to Japan, arriving at Kure (Inland Sea) on 2026-11-29 before",
+    "queried_at": "2026-12-21 06:25:02"
+  },
+  "431777000|2026-12-04|53.73,5.86->2026-12-17|9.4,-79.97": {
+    "corridor": "PANAMA",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Mona Passage / Caribbean Sea approach",
+        "lat": 18.7484,
+        "lng": -68.007,
+        "timestamp": "2026-12-15 04:14"
+      },
+      {
+        "name": "Panama Canal Atlantic Anchorage / Colón",
+        "lat": 9.3986,
+        "lng": -79.9709,
+        "timestamp": "2026-12-17 14:32"
+      }
+    ],
+    "features": [
+      "transatlantic",
+      "english_channel",
+      "panama_canal_transit"
+    ],
+    "route_summary": "Departed Bremerhaven on 2026-12-04, completed a direct westbound transatlantic crossing via the English Channel and Mona Passage into the Caribbean Sea, arriving at the Panama Canal Atlantic anchorage off Colón on 2026-12-17 en route to the",
+    "queried_at": "2026-12-21 06:25:08"
+  },
+  "373837000|2026-11-09|1.23,103.99->2026-12-10|25.17,121.34": {
+    "corridor": "CHINA_COAST",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Singapore Strait departure",
+        "lat": 1.2313,
+        "lng": 103.9918,
+        "timestamp": "2026-11-09 02:23"
+      },
+      {
+        "name": "Nantong / Yangtze River, China",
+        "lat": 32.0167,
+        "lng": 120.8667,
+        "timestamp": "2026-11-26 00:00"
+      },
+      {
+        "name": "Ichihara / Tokyo Bay, Japan",
+        "lat": 35.5333,
+        "lng": 140.0833,
+        "timestamp": "2026-12-04 00:00"
+      },
+      {
+        "name": "Off south coast of Honshu, Japan",
+        "lat": 33.3933,
+        "lng": 136.035,
+        "timestamp": "2026-12-05 17:52"
+      },
+      {
+        "name": "Taipei Port, Taiwan",
+        "lat": 25.1583,
+        "lng": 121.3667,
+        "timestamp": "2026-12-09 13:14"
+      },
+      {
+        "name": "Off Port of Taipei, Taiwan",
+        "lat": 25.1689,
+        "lng": 121.3357,
+        "timestamp": "2026-12-10 05:47"
+      }
+    ],
+    "features": [
+      "singapore_to_china",
+      "nantong_port_call",
+      "ichihara_port_call",
+      "taipei_port_call"
+    ],
+    "route_summary": "After departing Singapore waters on November 9, 2026, AWAJI sailed via the South China Sea and East China Sea to Nantong, China (arrived November 26). It then proceeded across to Ichihara, Japan (arrived December 4), sailed south of Honshu ",
+    "queried_at": "2026-12-21 06:25:18"
+  },
+  "538006975|2026-11-08|1.17,103.76->2026-12-16|29.68,-95.01": {
+    "corridor": "CAPE",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Singapore Strait (Departure)",
+        "lat": 1.1725,
+        "lng": 103.758,
+        "timestamp": "2026-11-08 15:23"
+      },
+      {
+        "name": "Equatorial Atlantic Ocean (off Northeast Brazil)",
+        "lat": 3.6617,
+        "lng": -47.8317,
+        "timestamp": "2026-12-05 17:25"
+      },
+      {
+        "name": "Caribbean Sea",
+        "lat": 11.6631,
+        "lng": -62.1362,
+        "timestamp": "2026-12-08 08:31"
+      },
+      {
+        "name": "Houston / Barbours Cut Approach",
+        "lat": 29.6824,
+        "lng": -95.009,
+        "timestamp": "2026-12-16 09:25"
+      }
+    ],
+    "features": [
+      "singapore_departure",
+      "indian_ocean_transit",
+      "cape_of_good_hope_route",
+      "south_atlantic_transit",
+      "caribbean_sea_transit",
+      "gulf_of_mexico",
+      "houston_arrival"
+    ],
+    "route_summary": "After departing Singapore on 2026-11-08, ETHANE EMERALD routed across the Indian Ocean and rounded the Cape of Good Hope into the Atlantic Ocean. Public AIS records capture the vessel crossing the equatorial Atlantic on 2026-12-05 and trans",
+    "queried_at": "2026-12-21 06:25:25"
+  },
+  "431894000|2026-11-07|35.52,139.96->2026-11-22|-32.69,152.62": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [],
+    "features": [
+      "transpacific_transit",
+      "japan_to_australia",
+      "direct_route",
+      "no_intermediate_stops"
+    ],
+    "route_summary": "Direct non-stop voyage across the western Pacific Ocean from Tokyo Bay, Japan to Newcastle, Australia.",
+    "queried_at": "2026-12-21 06:25:38"
+  },
+  "370637000|2026-11-08|1.25,104.06->2026-12-01|34.17,132.94": {
+    "corridor": "CHINA_COAST",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Singapore Strait departure",
+        "lat": 1.248,
+        "lng": 104.063,
+        "timestamp": "2026-11-08 04:01"
+      },
+      {
+        "name": "Bintulu, Malaysia (ATD)",
+        "lat": 3.26,
+        "lng": 113.07,
+        "timestamp": "2026-11-13 04:29"
+      },
+      {
+        "name": "South China Sea",
+        "lat": 17.4969,
+        "lng": 113.2948,
+        "timestamp": "2026-11-15 00:00"
+      },
+      {
+        "name": "Namikata, Japan",
+        "lat": 34.1651,
+        "lng": 132.9374,
+        "timestamp": "2026-12-01 20:10"
+      }
+    ],
+    "features": [
+      "singapore_strait",
+      "south_china_sea",
+      "bintulu_port_call",
+      "china_coast_transit",
+      "namikata_arrival"
+    ],
+    "route_summary": "Following departure from the eastern Singapore Strait on 2026-11-08, SILVER LEO called at Bintulu, Malaysia (departing 2026-11-13 04:29 UTC), proceeded northbound through the South China Sea en route along the East Asian coastal corridor, a",
+    "queried_at": "2026-12-21 06:25:46"
+  },
+  "538010282|2026-11-17|8.9,-79.51->2026-12-06|49.98,-1.88": {
+    "corridor": "PANAMA",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Balboa Anchorage / Pacific Entrance, Panama Canal",
+        "lat": 8.9045,
+        "lng": -79.507,
+        "timestamp": "2026-11-17 11:12"
+      },
+      {
+        "name": "English Channel (off Cherbourg / Alderney)",
+        "lat": 49.9798,
+        "lng": -1.8786,
+        "timestamp": "2026-12-06 20:31"
+      }
+    ],
+    "features": [
+      "transatlantic",
+      "panama_canal_transit",
+      "balboa_to_rotterdam"
+    ],
+    "route_summary": "Vessel departed Balboa / Panama Canal Pacific anchorage around 2026-11-20 following canal transit, crossing the North Atlantic eastbound toward Northwest Europe and entering the English Channel en route to Rotterdam.",
+    "queried_at": "2026-12-21 06:25:55"
   }
 }
