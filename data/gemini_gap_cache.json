@@ -5027,5 +5027,427 @@
     ],
     "route_summary": "Following departure from Southampton on 2026-11-25, SAGITTARIUS LEADER conducted a direct transatlantic transit across the North Atlantic and Caribbean Sea toward the Panama Canal entrance off Cristobal/Colon, arriving on 2026-12-10 en rout",
     "queried_at": "2026-12-22 12:14:15"
+  },
+  "431804000|2026-12-01|34.24,135.13->2026-12-22|-33.59,153.09": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Nagoya, Japan (departure)",
+        "lat": 35.05,
+        "lng": 136.88,
+        "timestamp": "2026-12-05 06:00"
+      }
+    ],
+    "features": [
+      "trans-pacific-ocean",
+      "japan-to-australia",
+      "ballast-voyage",
+      "direct-ocean-transit"
+    ],
+    "route_summary": "Following departure from Wakayama waters on 2026-12-01, NSU QUEST called at Nagoya, Japan, departing on 2026-12-05 at 06:00 UTC. The vessel subsequently performed a standard open-ocean voyage south across the western Pacific / Philippine Se",
+    "queried_at": "2026-12-22 19:45:59"
+  },
+  "354663000|2026-11-23|35.47,139.82->2026-12-22|1.18,103.71": {
+    "corridor": "CHINA_COAST",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Chiba, Japan",
+        "lat": 35.4725,
+        "lng": 139.8224,
+        "timestamp": "2026-11-23 09:35"
+      },
+      {
+        "name": "Ulsan, South Korea",
+        "lat": 35.5033,
+        "lng": 129.3789,
+        "timestamp": "2026-11-27 12:00"
+      },
+      {
+        "name": "Map Ta Phut, Thailand",
+        "lat": 12.6733,
+        "lng": 101.1467,
+        "timestamp": "2026-12-16 05:46"
+      },
+      {
+        "name": "Singapore Strait",
+        "lat": 1.1797,
+        "lng": 103.7082,
+        "timestamp": "2026-12-22 19:44"
+      }
+    ],
+    "features": [
+      "east_asia_coastal",
+      "south_korea_port_call",
+      "gulf_of_thailand_port_call",
+      "south_china_sea_transit",
+      "singapore_strait"
+    ],
+    "route_summary": "Departed Chiba, Japan on 2026-11-23, arrived at Ulsan, South Korea on 2026-11-27 for cargo operations until 2026-12-02, then transited along the East Asian/China coastal corridors through the South China Sea to Map Ta Phut, Thailand (arrive",
+    "queried_at": "2026-12-22 19:49:26"
+  },
+  "431912000|2026-12-10|8.75,-79.46->2026-12-18|31.97,-117.54": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "North Pacific Ocean (Off Baja California / Los Cabos)",
+        "lat": 21.8804,
+        "lng": -109.8059,
+        "timestamp": "2026-12-16 01:44"
+      }
+    ],
+    "features": [
+      "panama_to_uswc",
+      "pacific_coastal_transit",
+      "direct_passage"
+    ],
+    "route_summary": "Following clearance of the Panama Canal on 2026-12-10, SAGITTARIUS LEADER navigated northwest along the Pacific coast of Central America and Mexico, passing south of Baja California Sur on 2026-12-16 en route to Port Hueneme, California.",
+    "queried_at": "2026-12-22 19:49:52"
+  },
+  "431639000|2026-11-07|33.91,137.06->2026-11-20|1.28,104.13": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Kumano Sea / off Honshu, Japan (Departure Area)",
+        "lat": 33.9147,
+        "lng": 137.0608,
+        "timestamp": "2026-11-07 00:00"
+      },
+      {
+        "name": "Singapore Strait Eastern Approaches",
+        "lat": 1.2828,
+        "lng": 104.1265,
+        "timestamp": "2026-11-20 11:18"
+      }
+    ],
+    "features": [
+      "japan_to_singapore_strait",
+      "south_china_sea_transit",
+      "vlcc_ballast_leg"
+    ],
+    "route_summary": "TOWA MARU departed waters off south-central Japan (Ise Bay/Kumano Sea approaches) on 2026-11-07 and transited southwest via standard Pacific and South China Sea navigation lanes toward the Singapore Strait, reaching the eastern Singapore St",
+    "queried_at": "2026-12-22 19:50:01"
+  },
+  "431451000|2026-11-20|-32.61,152.77->2026-12-10|35.3,139.75": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [],
+    "features": [
+      "trans-pacific-ocean-voyage",
+      "direct-australia-japan",
+      "deep-sea-passage"
+    ],
+    "route_summary": "Vessel departed Newcastle, Australia (off Port Stephens / NSW coast) on 2026-11-20 and sailed a direct standard open-ocean route northward across the Western Pacific / Philippine Sea to Tokyo Bay (Uraga Channel / Kisarazu), Japan, arriving ",
+    "queried_at": "2026-12-22 19:50:06"
+  },
+  "311001547|2026-11-29|51.3,3.24->2026-12-14|39.26,-76.54": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Zeebrugge departure",
+        "lat": 51.297,
+        "lng": 3.241,
+        "timestamp": "2026-11-29 19:03"
+      },
+      {
+        "name": "Port of Southampton",
+        "lat": 50.897,
+        "lng": -1.401,
+        "timestamp": "2026-12-01 02:14"
+      },
+      {
+        "name": "Southampton departure",
+        "lat": 50.897,
+        "lng": -1.401,
+        "timestamp": "2026-12-01 15:25"
+      },
+      {
+        "name": "North Atlantic en route",
+        "lat": 39.9779,
+        "lng": -67.5066,
+        "timestamp": "2026-12-11 00:00"
+      },
+      {
+        "name": "Sparrows Point / Edgemere, Baltimore",
+        "lat": 39.222,
+        "lng": -76.491,
+        "timestamp": "2026-12-12 11:26"
+      },
+      {
+        "name": "Baltimore / Curtis Bay & Dundalk",
+        "lat": 39.256,
+        "lng": -76.5357,
+        "timestamp": "2026-12-13 07:46"
+      }
+    ],
+    "features": [
+      "transatlantic",
+      "zeebrugge_southampton_baltimore",
+      "english_channel",
+      "us_east_coast"
+    ],
+    "route_summary": "Following departure from Zeebrugge on November 29, 2026, HECTOR HIGHWAY called at Southampton on December 1 before undertaking a standard transatlantic crossing directly to Baltimore, arriving at Sparrows Point/Baltimore terminals on Decemb",
+    "queried_at": "2026-12-22 19:50:12"
+  },
+  "548921000|2026-11-09|34.15,132.96->2026-12-21|32.7,129.84": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Japan Sea / Tsushima Strait approach",
+        "lat": 33.9892,
+        "lng": 129.9895,
+        "timestamp": "2026-11-09 16:23"
+      },
+      {
+        "name": "Bintulu, Malaysia (departure)",
+        "lat": 3.2618,
+        "lng": 113.0682,
+        "timestamp": "2026-12-03 16:16"
+      },
+      {
+        "name": "Oita, Japan (arrival)",
+        "lat": 33.2758,
+        "lng": 131.6738,
+        "timestamp": "2026-12-13 22:01"
+      },
+      {
+        "name": "Oita, Japan (departure)",
+        "lat": 33.2758,
+        "lng": 131.6738,
+        "timestamp": "2026-12-19 01:15"
+      },
+      {
+        "name": "Kanmon Strait / Hibiki-nada",
+        "lat": 34.0645,
+        "lng": 130.7648,
+        "timestamp": "2026-12-19 09:25"
+      }
+    ],
+    "features": [
+      "japan_domestic_waters",
+      "south_china_sea_transit",
+      "bintulu_call",
+      "oita_call",
+      "kanmon_strait_transit",
+      "nagasaki_bound"
+    ],
+    "route_summary": "Following departure from the Seto Inland Sea / Western Japan on 2026-11-09, the vessel sailed to Bintulu, Malaysia via standard East/South China Sea routes. It departed Bintulu on 2026-12-04 (00:16 UTC+8 / 2026-12-03 16:16 UTC) returning to",
+    "queried_at": "2026-12-22 19:50:23"
+  },
+  "371559000|2026-11-09|33.33,136.17->2026-12-04|-35.84,119.35": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Shanghai",
+        "lat": 31.39,
+        "lng": 121.57,
+        "timestamp": "2026-11-13 07:30"
+      },
+      {
+        "name": "Port Kembla",
+        "lat": -34.48,
+        "lng": 150.9,
+        "timestamp": "2026-11-25 10:08"
+      },
+      {
+        "name": "Melbourne",
+        "lat": -37.82,
+        "lng": 144.93,
+        "timestamp": "2026-11-30 02:03"
+      }
+    ],
+    "features": [
+      "japan_to_shanghai",
+      "china_to_australia",
+      "port_kembla_call",
+      "melbourne_call",
+      "bass_strait_transit_to_fremantle"
+    ],
+    "route_summary": "Following departure from Japan past the Kii Peninsula on 2026-11-09, TIANJIN HIGHWAY called at Shanghai on 2026-11-13. The vessel then proceeded south through the Western Pacific to eastern Australia, calling at Port Kembla (2026-11-25 to 2",
+    "queried_at": "2026-12-22 19:50:34"
+  },
+  "352514000|2026-11-10|-24.25,-46.4->2026-12-17|51.57,2.32": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Santos Anchorage / Departure",
+        "lat": -24.2494,
+        "lng": -46.3971,
+        "timestamp": "2026-11-10 02:12"
+      },
+      {
+        "name": "Houston / Deer Park Refinery",
+        "lat": 29.736,
+        "lng": -95.127,
+        "timestamp": "2026-11-27 00:00"
+      },
+      {
+        "name": "Houston Departure",
+        "lat": 29.736,
+        "lng": -95.127,
+        "timestamp": "2026-12-01 16:18"
+      },
+      {
+        "name": "Southern North Sea / English Channel Approaches",
+        "lat": 51.5685,
+        "lng": 2.3217,
+        "timestamp": "2026-12-17 20:51"
+      }
+    ],
+    "features": [
+      "Santos-to-US-Gulf",
+      "Houston-port-call",
+      "Transatlantic-voyage",
+      "North-Sea-transit"
+    ],
+    "route_summary": "Departed Santos, Brazil on 2026-11-10, sailed to Houston/Galveston, Texas, calling at Shell Deer Park Refinery around 2026-11-27. Departed Houston on 2026-12-01 on a transatlantic transit to Northern Europe, reaching the southern North Sea ",
+    "queried_at": "2026-12-22 19:50:50"
+  },
+  "228415700|2026-11-11|26.84,-79.37->2026-11-18|37.94,-28.86": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [],
+    "features": [
+      "transatlantic",
+      "open_ocean",
+      "florida_strait_to_azores"
+    ],
+    "route_summary": "Direct standard transatlantic crossing from the Florida Straits/Bahamas area toward Northwestern Europe (Dunkirk), passing south of the Azores without intermediate port calls or canal transits.",
+    "queried_at": "2026-12-22 19:51:05"
+  },
+  "431005553|2026-11-23|39.76,140.05->2026-12-18|33.72,136.3": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Tomakomai Port",
+        "lat": 42.6332,
+        "lng": 141.6326,
+        "timestamp": "2026-12-04 06:29"
+      },
+      {
+        "name": "Port of Yokkaichi",
+        "lat": 34.9705,
+        "lng": 136.6739,
+        "timestamp": "2026-12-15 03:54"
+      },
+      {
+        "name": "Departure Yokkaichi",
+        "lat": 34.9705,
+        "lng": 136.6739,
+        "timestamp": "2026-12-15 10:09"
+      }
+    ],
+    "features": [
+      "japan_coastal",
+      "domestic_tanker_trade",
+      "tomakomai_call",
+      "yokkaichi_call"
+    ],
+    "route_summary": "WAKOU MARU NO. 11 operated entirely in Japanese coastal domestic trading, calling at Tomakomai (Hokkaido) in early December before voyaging south to Yokkaichi Port in mid-December 2026, followed by navigation along the south coast of Honshu",
+    "queried_at": "2026-12-22 19:51:13"
+  },
+  "577364000|2026-11-16|-29.87,31.13->2026-12-03|1.06,103.68": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [],
+    "features": [
+      "direct_indian_ocean_transit",
+      "durban_to_singapore",
+      "non_stop"
+    ],
+    "route_summary": "Between 16 November 2026 and 3 December 2026, HK CHALLENGER performed a non-stop open-ocean crossing of 4,551 nautical miles across the Indian Ocean directly from Durban, South Africa to Singapore at an average speed of 11.6 knots, with no ",
+    "queried_at": "2026-12-22 19:51:22"
+  },
+  "577364000|2026-12-03|1.23,103.9->2026-12-14|37.64,138.06": {
+    "corridor": "CHINA_COAST",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Singapore Anchorage",
+        "lat": 1.2296,
+        "lng": 103.9014,
+        "timestamp": "2026-12-03 09:56"
+      },
+      {
+        "name": "South China Sea (off eastern Singapore Strait)",
+        "lat": 1.3219,
+        "lng": 104.3699,
+        "timestamp": "2026-12-04 08:30"
+      },
+      {
+        "name": "Sea of Japan (approaching Niigata)",
+        "lat": 37.6447,
+        "lng": 138.0571,
+        "timestamp": "2026-12-14 04:05"
+      }
+    ],
+    "features": [
+      "singapore_departure",
+      "south_china_sea_transit",
+      "korea_strait_or_japan_coastal",
+      "niigata_arrival"
+    ],
+    "route_summary": "After departing Singapore Anchorage on 2026-12-04, the vessel transited northeast through the South China Sea along the East Asian shipping corridor towards Japan, reaching the waters off Niigata on the Sea of Japan coast by 2026-12-14.",
+    "queried_at": "2026-12-22 19:51:28"
+  },
+  "351011000|2026-11-07|35.78,28.2->2026-12-07|26.12,-80.07": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "North Atlantic Ocean",
+        "lat": 34.7414,
+        "lng": -14.8849,
+        "timestamp": "2026-11-21 09:52"
+      },
+      {
+        "name": "Port Everglades",
+        "lat": 26.09,
+        "lng": -80.12,
+        "timestamp": "2026-12-02 08:00"
+      }
+    ],
+    "features": [
+      "transatlantic",
+      "mediterranean_transit",
+      "gibraltar_strait",
+      "port_everglades"
+    ],
+    "route_summary": "Following departure from the eastern Mediterranean / Aegean region, OCEAN CROWN called off Malta (Marsaxlokk/Marsaskala) around mid-November 2026, exited the Mediterranean via the Strait of Gibraltar into the North Atlantic (recorded at 34.",
+    "queried_at": "2026-12-22 19:51:36"
+  },
+  "431012174|2026-11-28|33.8,136.27->2026-12-12|39.78,139.96": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Off Oita, Japan",
+        "lat": 33.275,
+        "lng": 131.682,
+        "timestamp": "2026-12-08 01:40"
+      },
+      {
+        "name": "Port of Oita, Japan",
+        "lat": 33.268,
+        "lng": 131.688,
+        "timestamp": "2026-12-09 07:18"
+      }
+    ],
+    "features": [
+      "domestic_japan_trade",
+      "coastal_navigation",
+      "seto_inland_sea_transit",
+      "kanmon_strait"
+    ],
+    "route_summary": "Vessel operated in Japanese domestic coastal waters, proceeding from Honshu coastal areas into the Seto Inland Sea with a port call at Oita (departed December 9, 07:18 UTC) before transiting toward the Sea of Japan coast of northern Honshu ",
+    "queried_at": "2026-12-22 19:51:45"
   }
 }

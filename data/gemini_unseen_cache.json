@@ -5231,5 +5231,391 @@
     ],
     "route_summary": "Operates as a Capesize bulk carrier primarily dedicated to the Australia-China iron ore trade route. Recently departed Zhangjiagang/Taicang anchorage, China on December 13, 2026, transiting southward through the East China Sea, Philippines/",
     "queried_at": "2026-12-22 12:07:09"
+  },
+  "352654000": {
+    "found": true,
+    "lat": 25.3407,
+    "lng": 120.1958,
+    "location": "Taiwan Strait / South China Sea",
+    "date": "2026-12-21",
+    "destination": "VN HLG",
+    "corridor": "CHINA_COAST",
+    "features": [
+      "china_port_call",
+      "southeast_asia_trade",
+      "regional_general_cargo"
+    ],
+    "waypoints": [
+      {
+        "name": "Hong Kong",
+        "lat": 22.3193,
+        "lng": 114.1694,
+        "timestamp": "2026-12-20"
+      },
+      {
+        "name": "Lianyungang",
+        "lat": 34.74,
+        "lng": 119.445,
+        "timestamp": "2026-12-04"
+      },
+      {
+        "name": "Dongguan",
+        "lat": 22.8167,
+        "lng": 113.6333,
+        "timestamp": "2026-11-29"
+      },
+      {
+        "name": "Nansha",
+        "lat": 22.7667,
+        "lng": 113.6,
+        "timestamp": "2026-11-28"
+      }
+    ],
+    "route_summary": "Operates strictly in regional East Asia and Southeast Asia tramp/general cargo trades, frequently calling at major Chinese coastal and riverine ports (including Lianyungang, Yangtze River ports, Nansha, Dongguan, and Hong Kong) with connect",
+    "queried_at": "2026-12-22 19:43:02"
+  },
+  "352695000": {
+    "found": false,
+    "lat": null,
+    "lng": null,
+    "location": "North Pacific Ocean (en route Lanshan, China to Roberts Bank, Canada)",
+    "date": "2026-12-15",
+    "destination": "Roberts Bank, Canada",
+    "corridor": "REGIONAL",
+    "features": [
+      "china_port_call",
+      "transpacific_transit"
+    ],
+    "waypoints": [
+      {
+        "name": "Lanshan, China",
+        "lat": 35.1,
+        "lng": 119.35,
+        "timestamp": "2026-12-08"
+      },
+      {
+        "name": "Roberts Bank, Canada",
+        "lat": 49.02,
+        "lng": -123.16,
+        "timestamp": "2026-12-24"
+      }
+    ],
+    "route_summary": "MARITIME KING operates trans-Pacific and Asia-Pacific bulk trading routes, recently departing Lanshan, China in early December 2026 following port calls in Southeast Asia and Australia, transiting the North Pacific towards Roberts Bank, Can",
+    "queried_at": "2026-12-22 19:43:02"
+  },
+  "352715000": {
+    "found": true,
+    "lat": 33.9339,
+    "lng": 130.9375,
+    "location": "Kanmon Strait / Sea of Japan approach, Japan",
+    "date": "2026-12-20",
+    "destination": "Saganoseki, Japan",
+    "corridor": "REGIONAL",
+    "features": [
+      "east_asia_regional_transit",
+      "korea_port_call",
+      "japan_port_call"
+    ],
+    "waypoints": [
+      {
+        "name": "Sea of Japan",
+        "lat": 39.8509,
+        "lng": 138.751,
+        "timestamp": "2026-11-20"
+      },
+      {
+        "name": "Onsan, Korea",
+        "lat": 35.4333,
+        "lng": 129.35,
+        "timestamp": "2026-12-13"
+      },
+      {
+        "name": "Kanmon Strait approach",
+        "lat": 33.9339,
+        "lng": 130.9375,
+        "timestamp": "2026-12-20"
+      }
+    ],
+    "route_summary": "The vessel operates primarily in East Asian bulk trading routes between South Korea and Japanese ports (such as Akita, Onsan, and Saganoseki), with previous long-distance transits connecting South America (Michilla, Chile) to East Asia.",
+    "queried_at": "2026-12-22 19:43:02"
+  },
+  "352718000": {
+    "found": true,
+    "lat": 33.3875,
+    "lng": 135.8282,
+    "location": "Japan Coast / Philippine Sea (off Honshu)",
+    "date": "2026-12-22",
+    "destination": "Nagoya, Japan",
+    "corridor": "INDIA_ME",
+    "features": [
+      "india_coast",
+      "middle_east_transit",
+      "regional_asia_shuttle"
+    ],
+    "waypoints": [
+      {
+        "name": "Ennore (India)",
+        "lat": 13.238,
+        "lng": 80.334,
+        "timestamp": "2026-11-10"
+      },
+      {
+        "name": "Port Qaboos (Oman)",
+        "lat": 23.627,
+        "lng": 58.566,
+        "timestamp": "2026-11-16"
+      },
+      {
+        "name": "Laem Chabang (Thailand)",
+        "lat": 13.082,
+        "lng": 100.883,
+        "timestamp": "2026-12-12"
+      },
+      {
+        "name": "Sakai (Japan)",
+        "lat": 34.583,
+        "lng": 135.45,
+        "timestamp": "2026-12-20"
+      },
+      {
+        "name": "Yokohama (Japan)",
+        "lat": 35.443,
+        "lng": 139.638,
+        "timestamp": "2026-12-21"
+      }
+    ],
+    "route_summary": "Operated by K Line in pure car and truck carrier (PCTC) trade across the Middle East, Indian subcontinent, Southeast Asia, and Japan. Recent voyages linked Ennore (India) to Port Qaboos (Oman), returning via Southeast Asia (Laem Chabang, Th",
+    "queried_at": "2026-12-22 19:43:02"
+  },
+  "352837000": {
+    "found": true,
+    "lat": 1.5967,
+    "lng": 104.895,
+    "location": "South China Sea / Singapore Strait approach",
+    "date": "2026-12-18",
+    "destination": "Yantai, China",
+    "corridor": "CAPE",
+    "features": [
+      "cape_detour",
+      "china_port_call",
+      "south_east_asia_transit"
+    ],
+    "waypoints": [
+      {
+        "name": "Pamatacual, Venezuela",
+        "lat": 10.26,
+        "lng": -64.55,
+        "timestamp": "2026-10-09"
+      },
+      {
+        "name": "Cape of Good Hope / South Atlantic transit",
+        "lat": -35.0887,
+        "lng": 18.9699,
+        "timestamp": "2026-11-03"
+      },
+      {
+        "name": "Malacca Strait off Sungai Udang",
+        "lat": 2.26,
+        "lng": 102.13,
+        "timestamp": "2026-12-15"
+      },
+      {
+        "name": "Eastern Singapore Strait approach",
+        "lat": 1.5967,
+        "lng": 104.895,
+        "timestamp": "2026-12-18"
+      }
+    ],
+    "route_summary": "Capesize bulk carrier operating long-haul dry bulk transport. Following a departure from Venezuela, the vessel rounded the Cape of Good Hope, transited across the Indian Ocean and Malacca/Singapore Straits, and is currently underway northbo",
+    "queried_at": "2026-12-22 19:43:02"
+  },
+  "352898685": {
+    "found": true,
+    "lat": 31.93,
+    "lng": 120.27,
+    "location": "Jiangyin, China Coast",
+    "date": "2026-12-21",
+    "destination": "Jiangyin, China",
+    "corridor": "CHINA_COAST",
+    "features": [
+      "china_port_call",
+      "transpacific_transit",
+      "regional_east_asia"
+    ],
+    "waypoints": [
+      {
+        "name": "Punta Chungo, Chile",
+        "lat": -31.5,
+        "lng": -71.5,
+        "timestamp": "2026-10-15"
+      },
+      {
+        "name": "North Pacific Ocean transit",
+        "lat": 12.5124,
+        "lng": -92.8412,
+        "timestamp": "2026-10-24"
+      },
+      {
+        "name": "Niihama, Japan",
+        "lat": 33.9954,
+        "lng": 133.2831,
+        "timestamp": "2026-12-15"
+      },
+      {
+        "name": "Shanghai Anchorage, China",
+        "lat": 31.2,
+        "lng": 122.1,
+        "timestamp": "2026-12-19"
+      },
+      {
+        "name": "Jiangyin, China",
+        "lat": 31.93,
+        "lng": 120.27,
+        "timestamp": "2026-12-21"
+      }
+    ],
+    "route_summary": "Handysize bulk carrier TAC DAYTONA engaged in international bulk trades between South America (Chile/Argentina) and East Asia. After completing a transpacific voyage to Japan (Niihama/Saganoseki), the vessel moved to the Yangtze River corri",
+    "queried_at": "2026-12-22 19:43:02"
+  },
+  "352898697": {
+    "found": false,
+    "lat": null,
+    "lng": null,
+    "location": "Java Sea / South East Asia",
+    "date": "2026-12-19",
+    "destination": "Fangcheng, China",
+    "corridor": "CHINA_COAST",
+    "features": [
+      "china_port_call",
+      "australia_china_iron_ore_corridor"
+    ],
+    "waypoints": [
+      {
+        "name": "Port Hedland",
+        "lat": -20.3167,
+        "lng": 118.576,
+        "timestamp": "2026-12-06"
+      },
+      {
+        "name": "Fangcheng",
+        "lat": 21.686,
+        "lng": 108.347,
+        "timestamp": "2026-12-25"
+      }
+    ],
+    "route_summary": "Capesize bulk carrier operating in the bulk trade between Western Australia and China. Departed Port Hedland anchorage in early December 2026 loaded to 16.8 m draught, transiting northward across the Java Sea and South China Sea bound for F",
+    "queried_at": "2026-12-22 19:43:02"
+  },
+  "352898732": {
+    "found": true,
+    "lat": 34.1333,
+    "lng": 127.46,
+    "location": "Yeosu Anchorage, South Korea",
+    "date": "2026-12-20",
+    "destination": "YEOSU",
+    "corridor": "REGIONAL",
+    "features": [
+      "china_port_call",
+      "south_korea_regional_trade",
+      "yellow_sea_transit"
+    ],
+    "waypoints": [
+      {
+        "name": "Zhapu, China",
+        "lat": 30.6,
+        "lng": 121.1,
+        "timestamp": "2026-12-08"
+      },
+      {
+        "name": "Ulsan, South Korea",
+        "lat": 35.5,
+        "lng": 129.38,
+        "timestamp": "2026-12-11"
+      },
+      {
+        "name": "Penglai, China",
+        "lat": 37.8,
+        "lng": 120.75,
+        "timestamp": "2026-12-14"
+      },
+      {
+        "name": "Yeosu, South Korea",
+        "lat": 34.1333,
+        "lng": 127.46,
+        "timestamp": "2026-12-20"
+      }
+    ],
+    "route_summary": "GAS JOURNEY operates strictly as a short-sea LPG coaster tanker in East Asia, shuttle trading between Chinese chemical/petrochemical terminals (including Zhapu, Caojing, and Penglai) and South Korean industrial ports (Ulsan, Daesan, and Yeo",
+    "queried_at": "2026-12-22 19:43:02"
+  },
+  "352898762": {
+    "found": true,
+    "lat": 35.0237,
+    "lng": 139.6147,
+    "location": "Sagami Bay / Japanese Exclusive Economic Zone",
+    "date": "2026-12-18",
+    "destination": "Shanghai, China",
+    "corridor": "CHINA_COAST",
+    "features": [
+      "china_port_call",
+      "regional_asia_pacific_trade"
+    ],
+    "waypoints": [
+      {
+        "name": "Map Ta Phut, Thailand",
+        "lat": 12.67,
+        "lng": 101.15,
+        "timestamp": "2026-11-23"
+      },
+      {
+        "name": "Anegasaki / Sodegaura, Japan",
+        "lat": 35.48,
+        "lng": 140.01,
+        "timestamp": "2026-12-17"
+      },
+      {
+        "name": "Sagami Bay (En route to Shanghai)",
+        "lat": 35.0237,
+        "lng": 139.6147,
+        "timestamp": "2026-12-18"
+      }
+    ],
+    "route_summary": "Handysize bulk carrier operating regular dry bulk trade rotations across the Asia-Pacific rim (calling ports in Japan, China, Southeast Asia/Thailand, and the US West Coast/Sacramento). Recent voyage departed Sodegaura/Anegasaki, Japan tran",
+    "queried_at": "2026-12-22 19:43:02"
+  },
+  "352898773": {
+    "found": true,
+    "lat": 29.7899,
+    "lng": 122.1288,
+    "location": "Zhoushan / Liuheng, China",
+    "date": "2026-12-15",
+    "destination": "ZHOUSHAN",
+    "corridor": "CHINA_COAST",
+    "features": [
+      "china_port_call",
+      "east_china_sea_transit"
+    ],
+    "waypoints": [
+      {
+        "name": "East China Sea Outer Anchorage",
+        "lat": 29.4727,
+        "lng": 123.0569,
+        "timestamp": "2026-12-03"
+      },
+      {
+        "name": "Liuheng Port",
+        "lat": 29.72,
+        "lng": 122.14,
+        "timestamp": "2026-12-09"
+      },
+      {
+        "name": "Zhoushan Mooring",
+        "lat": 29.7899,
+        "lng": 122.1288,
+        "timestamp": "2026-12-15"
+      }
+    ],
+    "route_summary": "The Ultramax bulk carrier ST AJISAI was tracked operating along the China Coast in December 2026, anchoring in the East China Sea off Zhoushan before calling at Liuheng and mooring in the Zhoushan port complex.",
+    "queried_at": "2026-12-22 19:43:02"
   }
 }
