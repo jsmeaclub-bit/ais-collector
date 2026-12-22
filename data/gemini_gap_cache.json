@@ -4252,5 +4252,447 @@
     ],
     "route_summary": "After exiting the Panama Canal area on 2026-11-07, the vessel called at Reserve (US Gulf/Mississippi River) from 2026-11-17 to 2026-11-22, then conducted a transatlantic voyage via the Strait of Gibraltar toward the Eastern Mediterranean (E",
     "queried_at": "2026-12-21 18:23:51"
+  },
+  "431933000|2026-11-07|33.5,136.42->2026-12-22|-23.64,151.45": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Luoyuan Port, Fujian, China (Arrival)",
+        "lat": 26.45,
+        "lng": 119.7116,
+        "timestamp": "2026-11-14 06:32"
+      },
+      {
+        "name": "Luoyuan Port, Fujian, China (Departure)",
+        "lat": 26.45,
+        "lng": 119.7116,
+        "timestamp": "2026-11-30 07:13"
+      }
+    ],
+    "features": [
+      "japan_to_china",
+      "china_port_call_luoyuan",
+      "china_to_australia_gladstone",
+      "western_pacific_transit"
+    ],
+    "route_summary": "Vessel departed Japan waters heading to Luoyuan, China, arriving on 2026-11-14 and departing on 2026-11-30. It then transited southward across the Western Pacific via the Papua New Guinea EEZ toward Gladstone, Australia, arriving at anchor ",
+    "queried_at": "2026-12-22 02:30:22"
+  },
+  "565321000|2026-11-17|43.4,5.0->2026-12-22|40.84,29.2": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Port-de-Bouc / Lavera",
+        "lat": 43.4007,
+        "lng": 4.9978,
+        "timestamp": "2026-11-18 12:49"
+      },
+      {
+        "name": "Antwerp",
+        "lat": 51.2617,
+        "lng": 4.2542,
+        "timestamp": "2026-12-03 09:45"
+      },
+      {
+        "name": "Alboran Sea",
+        "lat": 36.203,
+        "lng": -2.5724,
+        "timestamp": "2026-12-09 03:17"
+      },
+      {
+        "name": "Rades Anchorage / Tunis",
+        "lat": 36.804,
+        "lng": 10.315,
+        "timestamp": "2026-12-18 08:35"
+      },
+      {
+        "name": "Tuzla Anchorage",
+        "lat": 40.8387,
+        "lng": 29.2046,
+        "timestamp": "2026-12-22 02:30"
+      }
+    ],
+    "features": [
+      "lavera-departure",
+      "north-sea-antwerp-call",
+      "gibraltar-strait-transit",
+      "rades-tunisia-call",
+      "east-med-to-marmara",
+      "tuzla-arrival"
+    ],
+    "route_summary": "Following departure from Lavera (France) on November 18, 2026, EPIC MADEIRA called at Antwerp (Belgium) in early December before transiting south through the Strait of Gibraltar and across the Alboran Sea on December 9. The vessel called at",
+    "queried_at": "2026-12-22 02:33:10"
+  },
+  "431006816|2026-12-02|39.77,140.05->2026-12-22|34.06,136.71": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Akita, Japan",
+        "lat": 39.754,
+        "lng": 140.057,
+        "timestamp": "2026-12-09 12:56"
+      },
+      {
+        "name": "Port of Kanda, Japan (Arrival)",
+        "lat": 33.7937,
+        "lng": 131.0189,
+        "timestamp": "2026-12-13 04:38"
+      },
+      {
+        "name": "Port of Kanda, Japan (Departure)",
+        "lat": 33.7937,
+        "lng": 131.0189,
+        "timestamp": "2026-12-15 02:04"
+      }
+    ],
+    "features": [
+      "japan_coastal",
+      "cement_carrier",
+      "akita",
+      "kanda",
+      "tagonoura_bound"
+    ],
+    "route_summary": "SYOUZAN MARU operated strictly within Japanese domestic coastal waters, departing Akita on Honshu's Sea of Japan coast, calling at Kanda (Fukuoka) from December 13 to 15, and subsequently transiting towards the Pacific coast bound for Tagon",
+    "queried_at": "2026-12-22 02:34:10"
+  },
+  "354663000|2026-11-07|1.35,104.06->2026-11-21|33.3,136.24": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Pasir Gudang Departure / Singapore Strait",
+        "lat": 1.43,
+        "lng": 103.9,
+        "timestamp": "2026-11-07 05:15"
+      },
+      {
+        "name": "Port of Sakai (Sakai-Senboku, Osaka Bay)",
+        "lat": 34.58,
+        "lng": 135.45,
+        "timestamp": "2026-11-18 04:12"
+      },
+      {
+        "name": "Port of Sakai Departure",
+        "lat": 34.58,
+        "lng": 135.45,
+        "timestamp": "2026-11-18 18:29"
+      }
+    ],
+    "features": [
+      "pasir_gudang",
+      "south_china_sea",
+      "sakai_senboku",
+      "osaka_bay",
+      "coastal_japan"
+    ],
+    "route_summary": "Following departure from Pasir Gudang/Singapore Strait vicinity on 2026-11-07, SUNNY ORION navigated via the South China Sea and standard East Asian shipping lanes towards Japan, calling at Sakai on 2026-11-18 before proceeding south toward",
+    "queried_at": "2026-12-22 02:34:37"
+  },
+  "431238000|2026-11-07|1.23,103.94->2026-11-20|35.13,139.77": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [],
+    "features": [
+      "singapore_strait",
+      "south_china_sea",
+      "luzon_strait",
+      "tokyo_bay",
+      "vlcc_transit"
+    ],
+    "route_summary": "Laden VLCC transit along the standard East Asia crude shipping corridor from the Singapore Strait across the South China Sea and Philippine Sea to Tokyo Bay, Japan. No intermediate port calls or publicly recorded intermediate terrestrial AI",
+    "queried_at": "2026-12-22 02:34:47"
+  },
+  "636020245|2026-11-10|34.2,-119.84->2026-11-25|35.46,139.7": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [],
+    "features": [
+      "transpacific_transit",
+      "direct_open_ocean"
+    ],
+    "route_summary": "Direct transpacific open-ocean crossing from Port Hueneme, California to Yokohama, Japan with no intermediate port calls or canal transits.",
+    "queried_at": "2026-12-22 02:34:54"
+  },
+  "636020245|2026-11-26|35.35,139.7->2026-12-16|1.25,103.86": {
+    "corridor": "CHINA_COAST",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Hitachinaka, Japan",
+        "lat": 36.425,
+        "lng": 140.613,
+        "timestamp": "2026-11-26 21:37"
+      },
+      {
+        "name": "Yokohama, Japan",
+        "lat": 35.443,
+        "lng": 139.664,
+        "timestamp": "2026-11-27 21:21"
+      },
+      {
+        "name": "Nagoya, Japan",
+        "lat": 35.053,
+        "lng": 136.852,
+        "timestamp": "2026-11-29 00:53"
+      },
+      {
+        "name": "Kobe, Japan",
+        "lat": 34.681,
+        "lng": 135.215,
+        "timestamp": "2026-12-01 06:15"
+      },
+      {
+        "name": "Shanghai, China",
+        "lat": 31.365,
+        "lng": 121.61,
+        "timestamp": "2026-12-05 14:35"
+      },
+      {
+        "name": "Singapore Anchorage / Port",
+        "lat": 1.2536,
+        "lng": 103.855,
+        "timestamp": "2026-12-15 07:53"
+      }
+    ],
+    "features": [
+      "japan_domestic_coastal",
+      "china_port_call_shanghai",
+      "south_china_sea_transit",
+      "singapore_arrival"
+    ],
+    "route_summary": "Following departure from Yokohama/Hitachinaka, SPICA LEADER conducted coastal vehicle loading calls across Japan (Nagoya and Kobe) before crossing the East China Sea to call at Shanghai, China on December 5-6, 2026, then sailed south throug",
+    "queried_at": "2026-12-22 02:35:04"
+  },
+  "371797000|2026-11-07|35.46,139.69->2026-11-16|-26.66,153.28": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Yokohama Departure",
+        "lat": 35.4605,
+        "lng": 139.6882,
+        "timestamp": "2026-11-07 07:19"
+      },
+      {
+        "name": "Off Brisbane Approach",
+        "lat": -26.6556,
+        "lng": 153.285,
+        "timestamp": "2026-11-16 00:33"
+      }
+    ],
+    "features": [
+      "direct_pacific_transit",
+      "japan_to_australia",
+      "no_intermediate_port_calls"
+    ],
+    "route_summary": "TRANS FUTURE 6 sailed on a direct trans-Pacific voyage from Yokohama, Japan (departed 2026-11-07) south through the Western/South Pacific directly to Brisbane, Australia, arriving on 2026-11-16 without calling at any intermediate ports or t",
+    "queried_at": "2026-12-22 02:35:13"
+  },
+  "431057000|2026-11-08|35.3,139.73->2026-11-16|1.32,104.07": {
+    "corridor": "STANDARD",
+    "confidence": "low",
+    "waypoints": [],
+    "features": [
+      "japan_to_singapore_strait",
+      "southbound_transit",
+      "no_intermediate_terrestrial_ais"
+    ],
+    "route_summary": "Vessel departed Tokyo Bay / Yokosuka area (35.2997° N, 139.7317° E) on 2026-11-08 and arrived at the eastern approaches of the Singapore Strait off Johor / Singapore (1.3204° N, 104.0651° E) on 2026-11-16. No verified intermediate terrestri",
+    "queried_at": "2026-12-22 02:35:18"
+  },
+  "352006274|2026-11-07|1.2,103.91->2026-12-14|33.92,136.54": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Singapore Strait",
+        "lat": 1.2049,
+        "lng": 103.9068,
+        "timestamp": "2026-11-07 00:00"
+      },
+      {
+        "name": "Ube Anchorage / Port, Japan",
+        "lat": 33.93,
+        "lng": 131.24,
+        "timestamp": "2026-11-28 02:02"
+      },
+      {
+        "name": "Ube, Japan",
+        "lat": 33.94,
+        "lng": 131.23,
+        "timestamp": "2026-12-05 00:00"
+      },
+      {
+        "name": "Tagonoura, Japan",
+        "lat": 35.14,
+        "lng": 138.7,
+        "timestamp": "2026-12-08 00:00"
+      },
+      {
+        "name": "Yokkaichi, Japan",
+        "lat": 34.96,
+        "lng": 136.65,
+        "timestamp": "2026-12-09 00:00"
+      },
+      {
+        "name": "Nagoya, Japan",
+        "lat": 35.0423,
+        "lng": 136.8761,
+        "timestamp": "2026-12-11 20:03"
+      }
+    ],
+    "features": [
+      "singapore_to_japan",
+      "south_china_sea_transit",
+      "kanmon_ube_port_call",
+      "tagonoura_call",
+      "yokkaichi_nagoya_departure"
+    ],
+    "route_summary": "WIND 5 transited from Singapore through the South China Sea directly to southern/central Japan, calling at Ube (anchorage/berth arrival late November / early December), followed by coastal calls at Tagonoura and Yokkaichi, arriving at Nagoy",
+    "queried_at": "2026-12-22 02:35:28"
+  },
+  "352649000|2026-11-13|-32.31,153.02->2026-12-04|37.18,137.71": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Nagoya, Japan",
+        "lat": 35.08,
+        "lng": 136.88,
+        "timestamp": "2026-11-26 13:00"
+      },
+      {
+        "name": "Toyamashinko / Fushiki-Toyama, Japan",
+        "lat": 36.78,
+        "lng": 137.12,
+        "timestamp": "2026-12-04 22:30"
+      }
+    ],
+    "features": [
+      "transpacific_standard_passage",
+      "east_coast_australia_to_japan",
+      "port_call_nagoya",
+      "sea_of_japan_toyamashinko"
+    ],
+    "route_summary": "Following departure from Geelong, Australia, GT PERSEPHONE sailed north through the western Pacific corridor to Japan, arriving at Nagoya (JP NGO) on 2026-11-26 around 13:00 UTC before proceeding around Honshu into the Sea of Japan towards ",
+    "queried_at": "2026-12-22 02:35:35"
+  },
+  "431476000|2026-11-07|1.18,103.76->2026-11-21|-35.03,19.75": {
+    "corridor": "CAPE",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Singapore Strait",
+        "lat": 1.176,
+        "lng": 103.7631,
+        "timestamp": "2026-11-07 15:22"
+      },
+      {
+        "name": "Off Cape Agulhas",
+        "lat": -35.0323,
+        "lng": 19.7461,
+        "timestamp": "2026-11-21 17:55"
+      }
+    ],
+    "features": [
+      "singapore_strait_departure",
+      "direct_indian_ocean_transit",
+      "cape_of_good_hope_approach"
+    ],
+    "route_summary": "Vessel departed the Singapore Strait on 2026-11-07 and completed a nonstop, open-ocean crossing of the southern Indian Ocean towards the Cape of Good Hope, reaching waters off Cape Agulhas on 2026-11-21 without intermediate port calls.",
+    "queried_at": "2026-12-22 02:35:42"
+  },
+  "431476000|2026-11-21|-34.9,19.14->2026-12-14|37.84,23.57": {
+    "corridor": "CAPE",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Port of Sagunto (ESSAG)",
+        "lat": 39.5936,
+        "lng": -0.1764,
+        "timestamp": "2026-12-05 19:17"
+      },
+      {
+        "name": "Port of Alexandria (EGALY)",
+        "lat": 31.1842,
+        "lng": 29.8756,
+        "timestamp": "2026-12-10 13:50"
+      },
+      {
+        "name": "Port of Derince (TRDRC)",
+        "lat": 40.7541,
+        "lng": 29.8195,
+        "timestamp": "2026-12-13 00:19"
+      }
+    ],
+    "features": [
+      "cape_of_good_hope_transit",
+      "south_atlantic_northbound",
+      "strait_of_gibraltar_entry",
+      "sagunto_port_call",
+      "alexandria_port_call",
+      "derince_port_call",
+      "mediterranean_transit"
+    ],
+    "route_summary": "Departed waters off South Africa around the Cape of Good Hope, transit northward through the Atlantic Ocean, entering the Mediterranean Sea to call at Sagunto, Spain on December 5, followed by Alexandria, Egypt (December 10–11) and Derince,",
+    "queried_at": "2026-12-22 02:36:06"
+  },
+  "538012586|2026-11-10|50.48,-0.18->2026-12-12|37.92,-122.41": {
+    "corridor": "PANAMA",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "English Channel",
+        "lat": 50.4759,
+        "lng": -0.1818,
+        "timestamp": "2026-11-10 20:54"
+      },
+      {
+        "name": "Cristobal Anchorage, Panama",
+        "lat": 9.356,
+        "lng": -79.915,
+        "timestamp": "2026-11-28 19:05"
+      },
+      {
+        "name": "Gulf of Montijo / Pacific approaches, Panama",
+        "lat": 6.9668,
+        "lng": -81.0446,
+        "timestamp": "2026-11-29 20:21"
+      },
+      {
+        "name": "Pacific Ocean off Mexico",
+        "lat": 18.8038,
+        "lng": -106.8392,
+        "timestamp": "2026-12-05 01:56"
+      },
+      {
+        "name": "Richmond, California (San Francisco Bay)",
+        "lat": 37.9223,
+        "lng": -122.4107,
+        "timestamp": "2026-12-12 20:07"
+      }
+    ],
+    "features": [
+      "transatlantic",
+      "panama_canal_transit",
+      "us_west_coast_bound"
+    ],
+    "route_summary": "Departed northern Europe/English Channel in mid-November 2026, crossed the Atlantic to Panama, transited the Panama Canal via Cristobal Anchorage on November 28, and navigated along the Pacific coast of Central America and Mexico to Richmon",
+    "queried_at": "2026-12-22 02:36:19"
+  },
+  "636016414|2026-11-29|-38.63,145.19->2026-12-13|-6.68,111.97": {
+    "corridor": "STANDARD",
+    "confidence": "low",
+    "waypoints": [],
+    "features": [
+      "bass-strait-to-java-sea",
+      "direct-open-ocean-transit",
+      "destination-auhas-tuban"
+    ],
+    "route_summary": "Vessel departed Southeast Australia (near Bass Strait / Western Port approach, bound from AUHAS) across the Great Australian Bight / Indian Ocean directly northbound to the Java Sea / Tuban, Indonesia. No intermediate coastal AIS waypoints,",
+    "queried_at": "2026-12-22 02:36:28"
   }
 }
