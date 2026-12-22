@@ -4873,5 +4873,363 @@
     ],
     "route_summary": "NORSE FUNEN is a 2025-built handysize bulk carrier actively trading bulk commodities across Southeast Asia (Thailand, Vietnam, and Weda Bay nickel terminal in Indonesia). Following a bunkering/replenishment stop at Singapore in mid-December",
     "queried_at": "2026-12-22 02:28:52"
+  },
+  "352006577": {
+    "found": true,
+    "lat": -31.9517,
+    "lng": 34.0067,
+    "location": "South African Waters / Indian Ocean (off East Coast of South Africa)",
+    "date": "2026-12-19",
+    "destination": "Port Louis / Vadinar",
+    "corridor": "CAPE",
+    "features": [
+      "cape_detour",
+      "middle_east_transit",
+      "india_coast"
+    ],
+    "waypoints": [
+      {
+        "name": "Jose Terminal / Petrozuata",
+        "lat": 10.08,
+        "lng": -64.85,
+        "timestamp": "2026-11-26"
+      },
+      {
+        "name": "Cape of Good Hope / Agulhas",
+        "lat": -35.6631,
+        "lng": 20.7133,
+        "timestamp": "2026-12-17"
+      },
+      {
+        "name": "East Coast of South Africa",
+        "lat": -31.9517,
+        "lng": 34.0067,
+        "timestamp": "2026-12-19"
+      }
+    ],
+    "route_summary": "Newly delivered 2026-built VLCC operated by Mitsui O.S.K. Lines transiting on long-haul crude trade. After loading in Venezuela (Jose Terminal / Petrozuata), the tanker navigated the South Atlantic and rounded the Cape of Good Hope, transit",
+    "queried_at": "2026-12-22 12:07:09"
+  },
+  "352006682": {
+    "found": true,
+    "lat": 18.4604,
+    "lng": 71.4325,
+    "location": "Arabian Sea off West Coast of India",
+    "date": "2026-12-16",
+    "destination": "Richards Bay, South Africa",
+    "corridor": "INDIA_ME",
+    "features": [
+      "india_port_call",
+      "indian_ocean_transit"
+    ],
+    "waypoints": [
+      {
+        "name": "Kandla, India",
+        "lat": 23.0,
+        "lng": 70.22,
+        "timestamp": "2026-12-13"
+      },
+      {
+        "name": "Mumbai Anchorage, India",
+        "lat": 18.93,
+        "lng": 72.85,
+        "timestamp": "2026-12-16"
+      },
+      {
+        "name": "Arabian Sea (West Coast India)",
+        "lat": 18.4604,
+        "lng": 71.4325,
+        "timestamp": "2026-12-16"
+      }
+    ],
+    "route_summary": "The bulk carrier UM EHIME recently conducted coastal port operations along western India, departing Kandla before calling at Mumbai anchorage in mid-December 2026. The vessel subsequently transited southwest into the Arabian Sea bound for R",
+    "queried_at": "2026-12-22 12:07:09"
+  },
+  "352006695": {
+    "found": true,
+    "lat": 12.2,
+    "lng": -86.8,
+    "location": "Off Puerto Sandino, Nicaragua",
+    "date": "2026-12-19",
+    "destination": "PUERTO SANDINO",
+    "corridor": "REGIONAL",
+    "features": [
+      "transpacific_transit",
+      "central_america_call",
+      "japan_departure"
+    ],
+    "waypoints": [
+      {
+        "name": "Off Aomori / Northern Japan",
+        "lat": 42.0,
+        "lng": 142.0,
+        "timestamp": "2026-11-13"
+      },
+      {
+        "name": "Puerto Sandino Anchorage",
+        "lat": 12.2,
+        "lng": -86.8,
+        "timestamp": "2026-12-19"
+      }
+    ],
+    "route_summary": "Newly built 2026 Ultramax bulk carrier FUJI MARU conducted a transpacific crossing from northern Japan (departing via Aomori/Tsugaru area in mid-November 2026) to the Pacific coast of Central America, arriving off Puerto Sandino, Nicaragua ",
+    "queried_at": "2026-12-22 12:07:09"
+  },
+  "352006820": {
+    "found": true,
+    "lat": 30.0,
+    "lng": 123.2,
+    "location": "East China Sea (approx. 94 km E of Zhoushan, China)",
+    "date": "2026-12-20",
+    "destination": "Castellon, Spain",
+    "corridor": "CHINA_COAST",
+    "features": [
+      "china_port_call",
+      "china_coast",
+      "east_asia_regional"
+    ],
+    "waypoints": [
+      {
+        "name": "Tianjin Xingang, China",
+        "lat": 38.98,
+        "lng": 117.78,
+        "timestamp": "2026-12-10"
+      },
+      {
+        "name": "Lusi Anchorage, China",
+        "lat": 32.08,
+        "lng": 121.63,
+        "timestamp": "2026-12-16"
+      },
+      {
+        "name": "Off Zhoushan, East China Sea",
+        "lat": 30.0,
+        "lng": 123.2,
+        "timestamp": "2026-12-20"
+      }
+    ],
+    "route_summary": "Built in 2026, this Post-Panamax/Kamsarmax bulk carrier has engaged primarily in regional coastal trading across East Asia and China (frequent calls including Bayuquan, Tianjin Xingang, and Lusi anchorage). In late December 2026, it departe",
+    "queried_at": "2026-12-22 12:07:09"
+  },
+  "352006826": {
+    "found": false,
+    "lat": null,
+    "lng": null,
+    "location": "South Africa / Indian Ocean",
+    "date": "2026-12-17",
+    "destination": "Singapore (SG SIN)",
+    "corridor": "CAPE",
+    "features": [
+      "cape_detour",
+      "china_port_call"
+    ],
+    "waypoints": [
+      {
+        "name": "Huanghua, China",
+        "lat": 38.33,
+        "lng": 117.85,
+        "timestamp": "2026-08-01"
+      },
+      {
+        "name": "Paranagua, Brazil",
+        "lat": -25.52,
+        "lng": -48.51,
+        "timestamp": "2026-12-02"
+      },
+      {
+        "name": "Off South Africa / Indian Ocean",
+        "lat": 0.0,
+        "lng": 0.0,
+        "timestamp": "2026-12-17"
+      }
+    ],
+    "route_summary": "Newly delivered 2026 Kamsarmax bulk carrier trading dry bulk commodities between Asia and South America. After earlier calls including Huanghua (China) and Singapore, the vessel loaded in Paranaguá, Brazil, departed on December 2, 2026, and",
+    "queried_at": "2026-12-22 12:07:09"
+  },
+  "352006918": {
+    "found": true,
+    "lat": 8.7254,
+    "lng": 109.0394,
+    "location": "South China Sea",
+    "date": "2026-12-13",
+    "destination": "ID MUB",
+    "corridor": "REGIONAL",
+    "features": [
+      "southeast_asia_trade",
+      "indonesia_coal_loading",
+      "vietnam_port_call"
+    ],
+    "waypoints": [
+      {
+        "name": "Taboneo Anchorage",
+        "lat": -3.73,
+        "lng": 114.47,
+        "timestamp": "2026-12-08"
+      },
+      {
+        "name": "Singapore Anchorage",
+        "lat": 1.25,
+        "lng": 103.85,
+        "timestamp": "2026-12-11"
+      },
+      {
+        "name": "South China Sea Transit",
+        "lat": 8.7254,
+        "lng": 109.0394,
+        "timestamp": "2026-12-13"
+      },
+      {
+        "name": "Van Phong (VN VPH)",
+        "lat": 12.55,
+        "lng": 109.28,
+        "timestamp": "2026-12-16"
+      }
+    ],
+    "route_summary": "The vessel operates primarily in Southeast Asia, East Asia, and Australasian dry bulk trades. Recent routing demonstrates coal/dry bulk haulage from Taboneo, Indonesia, transiting through the South China Sea to discharge at Van Phong, Vietn",
+    "queried_at": "2026-12-22 12:07:09"
+  },
+  "352017000": {
+    "found": true,
+    "lat": 24.4117,
+    "lng": 118.0533,
+    "location": "Port of Zhangzhou (Xiamen Pt), China Coast",
+    "date": "2026-12-17",
+    "destination": "Zhangzhou, China",
+    "corridor": "CHINA_COAST",
+    "features": [
+      "china_port_call",
+      "vietnam_trade",
+      "regional_woodchips_carrier"
+    ],
+    "waypoints": [
+      {
+        "name": "Gulei, China",
+        "lat": 23.75,
+        "lng": 117.65,
+        "timestamp": "2026-12-07"
+      },
+      {
+        "name": "Nghi Son, Vietnam",
+        "lat": 19.32,
+        "lng": 105.79,
+        "timestamp": "2026-12-13"
+      },
+      {
+        "name": "Zhangzhou, China",
+        "lat": 24.4117,
+        "lng": 118.0533,
+        "timestamp": "2026-12-17"
+      }
+    ],
+    "route_summary": "The vessel operates in the East Asia/Southeast Asia wood chip bulk trade corridor, regularly shuttling between regional loading ports in Vietnam (such as Nghi Son) and industrial receiving ports along the southeastern China coast (including",
+    "queried_at": "2026-12-22 12:07:09"
+  },
+  "352410000": {
+    "found": true,
+    "lat": 33.9769,
+    "lng": 128.3362,
+    "location": "East China Sea / Yellow Sea (en route from Dangjin/Gwangyang to IN MMA)",
+    "date": "2026-12-22",
+    "destination": "IN MMA",
+    "corridor": "INDIA_ME",
+    "features": [
+      "china_port_call",
+      "regional_east_asia_trade",
+      "india_transit"
+    ],
+    "waypoints": [
+      {
+        "name": "Chenjiagang, China",
+        "lat": 34.4667,
+        "lng": 119.85,
+        "timestamp": "2026-12-06"
+      },
+      {
+        "name": "East China Sea",
+        "lat": 33.9769,
+        "lng": 128.3362,
+        "timestamp": "2026-12-07"
+      },
+      {
+        "name": "Gwangyang, South Korea",
+        "lat": 34.9167,
+        "lng": 127.7,
+        "timestamp": "2026-12-15"
+      },
+      {
+        "name": "Dangjin, South Korea",
+        "lat": 37.0,
+        "lng": 126.6,
+        "timestamp": "2026-12-16"
+      }
+    ],
+    "route_summary": "KEN BOS operates primarily as a regional Handysize bulk carrier servicing East Asian industrial ports (including Chenjiagang in Jiangsu, China, alongside Gwangyang and Dangjin in South Korea). Public AIS tracking reports the vessel departin",
+    "queried_at": "2026-12-22 12:07:09"
+  },
+  "352605000": {
+    "found": true,
+    "lat": 22.7939,
+    "lng": 113.6178,
+    "location": "Guangzhou / Pearl River Estuary, China",
+    "date": "2026-12-16",
+    "destination": "YEOSU",
+    "corridor": "REGIONAL",
+    "features": [
+      "china_port_call",
+      "east_asia_regional_trade"
+    ],
+    "waypoints": [
+      {
+        "name": "Tokuyamakudamatsu, Japan",
+        "lat": 34.03,
+        "lng": 131.8,
+        "timestamp": "2026-12-08"
+      },
+      {
+        "name": "Guangzhou / Nansha, China",
+        "lat": 22.7939,
+        "lng": 113.6178,
+        "timestamp": "2026-12-16"
+      }
+    ],
+    "route_summary": "Operates as a short-sea LPG coaster trading primarily within East Asia, frequently making port calls between Japan, China (Pearl River Delta / Nansha / Guangzhou), and South Korea (Yeosu).",
+    "queried_at": "2026-12-22 12:07:09"
+  },
+  "352623000": {
+    "found": false,
+    "lat": null,
+    "lng": null,
+    "location": "Celebes Sea / Indonesian waters",
+    "date": "2026-12-21",
+    "destination": "Port Hedland, Australia",
+    "corridor": "REGIONAL",
+    "features": [
+      "china_port_call",
+      "iron_ore_corridor",
+      "pacific_transit",
+      "indonesia_archipelagic_sea_lane"
+    ],
+    "waypoints": [
+      {
+        "name": "Taicang / Zhangjiagang, China",
+        "lat": 31.7,
+        "lng": 120.9,
+        "timestamp": "2026-12-13"
+      },
+      {
+        "name": "East China Sea",
+        "lat": 27.385,
+        "lng": 123.191,
+        "timestamp": "2026-12-14"
+      },
+      {
+        "name": "Port Hedland, Australia (Planned ETA)",
+        "lat": -20.31,
+        "lng": 118.57,
+        "timestamp": "2026-12-25"
+      }
+    ],
+    "route_summary": "Operates as a Capesize bulk carrier primarily dedicated to the Australia-China iron ore trade route. Recently departed Zhangjiagang/Taicang anchorage, China on December 13, 2026, transiting southward through the East China Sea, Philippines/",
+    "queried_at": "2026-12-22 12:07:09"
   }
 }

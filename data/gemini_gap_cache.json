@@ -4694,5 +4694,338 @@
     ],
     "route_summary": "Vessel departed Southeast Australia (near Bass Strait / Western Port approach, bound from AUHAS) across the Great Australian Bight / Indian Ocean directly northbound to the Java Sea / Tuban, Indonesia. No intermediate coastal AIS waypoints,",
     "queried_at": "2026-12-22 02:36:28"
+  },
+  "431356000|2026-11-13|49.38,-126.84->2026-12-22|-23.82,151.5": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Off Vancouver Island / Northeast Pacific departure",
+        "lat": 49.3791,
+        "lng": -126.8407,
+        "timestamp": "2026-11-13 07:22"
+      },
+      {
+        "name": "Approaches to Port of Gladstone, Queensland, Australia",
+        "lat": -23.8157,
+        "lng": 151.4963,
+        "timestamp": "2026-12-22 12:08"
+      }
+    ],
+    "features": [
+      "transpacific",
+      "pacific_crossing",
+      "north_to_south_pacific",
+      "direct_ocean_transit"
+    ],
+    "route_summary": "Following departure from Western Canada / British Columbia waters in mid-November 2026, CAPE SASANQUA completed a direct trans-Pacific voyage across the Pacific Ocean to Gladstone, Queensland, Australia, without calling at intermediate port",
+    "queried_at": "2026-12-22 12:11:41"
+  },
+  "371320000|2026-11-26|35.46,139.69->2026-12-22|25.28,121.16": {
+    "corridor": "CHINA_COAST",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Yellow Sea",
+        "lat": 37.1099,
+        "lng": 126.3419,
+        "timestamp": "2026-12-06 08:57"
+      },
+      {
+        "name": "Yokohama, Japan",
+        "lat": 35.443,
+        "lng": 139.638,
+        "timestamp": "2026-12-13 00:00"
+      },
+      {
+        "name": "Nagoya, Japan",
+        "lat": 35.08,
+        "lng": 136.88,
+        "timestamp": "2026-12-14 07:44"
+      },
+      {
+        "name": "Hakata / Fukuoka, Japan",
+        "lat": 33.6065,
+        "lng": 130.4017,
+        "timestamp": "2026-12-16 07:05"
+      },
+      {
+        "name": "Shanghai, China",
+        "lat": 31.2304,
+        "lng": 121.4737,
+        "timestamp": "2026-12-20 09:05"
+      }
+    ],
+    "features": [
+      "yellow_sea",
+      "japan_domestic_calls",
+      "shanghai_call",
+      "taiwan_strait_transit"
+    ],
+    "route_summary": "During the intermediate period, TRANS FUTURE 8 operated in East Asian regional feeder rotations, navigating through the Yellow Sea before conducting port calls in Yokohama, Nagoya, and Hakata (Japan), followed by a port call at Shanghai, Ch",
+    "queried_at": "2026-12-22 12:12:02"
+  },
+  "548722000|2026-11-07|1.2,103.88->2026-11-14|22.17,114.15": {
+    "corridor": "STANDARD",
+    "confidence": "low",
+    "waypoints": [],
+    "features": [
+      "south-china-sea-transit",
+      "singapore-to-hong-kong"
+    ],
+    "route_summary": "Vessel departed Singapore waters (approx. 1.20°N, 103.88°E) on 2026-11-07 and arrived off Hong Kong / Pearl River Estuary (approx. 22.17°N, 114.15°E) on 2026-11-14 via the standard South China Sea commercial shipping corridor. No intermedia",
+    "queried_at": "2026-12-22 12:12:28"
+  },
+  "548722000|2026-11-14|22.17,114.15->2026-11-23|39.76,140.05": {
+    "corridor": "CHINA_COAST",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Port of Akita",
+        "lat": 39.7555,
+        "lng": 140.0516,
+        "timestamp": "2026-11-22 21:58"
+      }
+    ],
+    "features": [
+      "china_coast",
+      "east_china_sea",
+      "korea_strait",
+      "sea_of_japan",
+      "akita_arrival"
+    ],
+    "route_summary": "Following departure from waters off Hong Kong on 2026-11-14, AYANA SMILE transited north-northeast through the East China Sea and Korea/Tsushima Strait into the Sea of Japan, arriving at the Port of Akita on 2026-11-22 at 21:58 UTC.",
+    "queried_at": "2026-12-22 12:12:48"
+  },
+  "352006749|2026-11-07|-34.59,18.16->2026-12-21|1.31,104.08": {
+    "corridor": "CAPE",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "South China Sea",
+        "lat": 15.225,
+        "lng": 115.1067,
+        "timestamp": "2026-12-16 22:08"
+      },
+      {
+        "name": "Singapore Anchorage",
+        "lat": 1.3085,
+        "lng": 104.0824,
+        "timestamp": "2026-12-20 15:15"
+      }
+    ],
+    "features": [
+      "cape_route",
+      "south_atlantic_to_asia",
+      "singapore_straits"
+    ],
+    "route_summary": "Following departure from West Africa (Buchanan, Liberia), the Capesize bulk carrier VERITAS QUEEN rounded the Cape of Good Hope past South Africa in early November 2026, transited the Indian Ocean, discharged in China (Taicang), and subsequ",
+    "queried_at": "2026-12-22 12:12:55"
+  },
+  "431009113|2026-11-25|35.45,139.77->2026-12-16|40.55,141.5": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [],
+    "features": [
+      "japan_domestic_coastal",
+      "tokyo_bay_to_tsugaru_strait_hachinohe",
+      "renamed_willing_bell"
+    ],
+    "route_summary": "GENBU (renamed WILLING BELL, IMO 9791121) is a domestic Japanese Ro-Ro cargo vessel operating on coastal routes between Tokyo Bay (Yokohama/Kawasaki/Yokosuka) and northern Honshu/Hokkaido (Hachinohe/Tomakomai). The observed voyage follows s",
+    "queried_at": "2026-12-22 12:13:03"
+  },
+  "355692000|2026-11-07|1.15,103.46->2026-12-06|35.47,139.69": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Singapore Strait departure",
+        "lat": 1.1541,
+        "lng": 103.4589,
+        "timestamp": "2026-11-07 00:00"
+      },
+      {
+        "name": "Iwakuni, Japan (Arrival)",
+        "lat": 34.1833,
+        "lng": 132.25,
+        "timestamp": "2026-11-17 22:33"
+      },
+      {
+        "name": "Iwakuni, Japan (Departure)",
+        "lat": 34.1833,
+        "lng": 132.25,
+        "timestamp": "2026-11-21 00:49"
+      },
+      {
+        "name": "Fukuyama, Japan (Arrival)",
+        "lat": 34.4667,
+        "lng": 133.4167,
+        "timestamp": "2026-12-01 06:53"
+      },
+      {
+        "name": "Fukuyama, Japan (Departure)",
+        "lat": 34.4667,
+        "lng": 133.4167,
+        "timestamp": "2026-12-02 23:57"
+      },
+      {
+        "name": "Osaka, Japan (Arrival)",
+        "lat": 34.65,
+        "lng": 135.4333,
+        "timestamp": "2026-12-03 21:10"
+      }
+    ],
+    "features": [
+      "singapore_to_japan",
+      "south_china_sea_transit",
+      "seto_inland_sea",
+      "iwakuni_port_call",
+      "fukuyama_port_call",
+      "osaka_port_call",
+      "tokyo_bay_arrival"
+    ],
+    "route_summary": "After exiting the Singapore Strait on 2026-11-07, GRAND BLUE navigated the standard South China Sea / East Asia shipping corridor directly to Japan. The vessel called at Iwakuni (arrived 2026-11-17, departed 2026-11-21), Fukuyama (arrived 2",
+    "queried_at": "2026-12-22 12:13:14"
+  },
+  "431018367|2026-11-07|35.48,140.01->2026-11-13|39.79,139.98": {
+    "corridor": "STANDARD",
+    "confidence": "low",
+    "waypoints": [],
+    "features": [
+      "japan_coastal",
+      "tokyo_bay_to_akita",
+      "domestic_voyage"
+    ],
+    "route_summary": "Domestic Japanese coastal transit from Chiba/Tokyo Bay (Pacific coast) to Akita (Sea of Japan coast) with no intermediate waypoints publicly recorded during the specified period.",
+    "queried_at": "2026-12-22 12:13:22"
+  },
+  "431027779|2026-11-07|40.57,141.57->2026-11-18|35.35,139.69": {
+    "corridor": "STANDARD",
+    "confidence": "low",
+    "waypoints": [],
+    "features": [
+      "coastal_japan",
+      "honshu_transit",
+      "no_intermediate_ais_published"
+    ],
+    "route_summary": "Vessel departed off Hachinohe, Aomori (40.5663°N, 141.5679°E) on 2026-11-07 and arrived in Tokyo Bay / Yokohama anchorage area (35.3524°N, 139.6892°E) on 2026-11-18. No public terrestrial/satellite intermediate waypoints or recorded port ca",
+    "queried_at": "2026-12-22 12:13:27"
+  },
+  "351026000|2026-11-07|50.4,-3.42->2026-12-04|32.99,-117.84": {
+    "corridor": "PANAMA",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "English Channel (departure / outbound)",
+        "lat": 50.4008,
+        "lng": -3.4191,
+        "timestamp": "2026-11-07 15:22"
+      },
+      {
+        "name": "Port of Galveston (arrival)",
+        "lat": 29.309,
+        "lng": -94.793,
+        "timestamp": "2026-11-20 22:32"
+      },
+      {
+        "name": "Port of Galveston (departure)",
+        "lat": 29.309,
+        "lng": -94.793,
+        "timestamp": "2026-11-22 04:40"
+      },
+      {
+        "name": "Off San Diego / Southern California",
+        "lat": 32.9901,
+        "lng": -117.8351,
+        "timestamp": "2026-12-04 07:35"
+      }
+    ],
+    "features": [
+      "transatlantic_crossing",
+      "gulf_of_mexico_call",
+      "galveston_call",
+      "panama_canal_transit",
+      "us_west_coast_bound"
+    ],
+    "route_summary": "After departing Northern Europe through the English Channel on 2026-11-07, OCEANUS LEADER crossed the North Atlantic into the Gulf of Mexico, calling at Galveston, Texas between 2026-11-20 and 2026-11-22. The vessel then transited the Panam",
+    "queried_at": "2026-12-22 12:13:37"
+  },
+  "431006887|2026-11-29|34.01,136.51->2026-12-06|39.78,139.97": {
+    "corridor": "STANDARD",
+    "confidence": "low",
+    "waypoints": [],
+    "features": [
+      "domestic_japan_coastal",
+      "no_intermediate_terrestrial_records"
+    ],
+    "route_summary": "SHOZUI MARU is a domestic Japanese coastal products tanker. Between 2026-11-29 (off Kumano/Wakayama) and 2026-12-06 (off Akita/Niigata), no intermediate public AIS position reports, port calls, or strait passages were specifically published",
+    "queried_at": "2026-12-22 12:13:46"
+  },
+  "431006887|2026-12-07|39.74,140.07->2026-12-18|35.5,139.93": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Departure Akita",
+        "lat": 39.7395,
+        "lng": 140.0678,
+        "timestamp": "2026-12-15 04:40"
+      }
+    ],
+    "features": [
+      "coastal_japan",
+      "honshu_domestic_trade",
+      "akita_to_tokyo_bay"
+    ],
+    "route_summary": "SHOZUI MARU is a domestic Japanese coastal oil products tanker. During the window, it operated standard domestic coastal routes around Honshu, departing Akita (Sea of Japan coast) on December 15, 2026 en route via coastal waterways to Tokyo",
+    "queried_at": "2026-12-22 12:13:51"
+  },
+  "352005809|2026-11-09|22.09,114.39->2026-11-21|33.21,135.8": {
+    "corridor": "STANDARD",
+    "confidence": "low",
+    "waypoints": [],
+    "features": [
+      "east_asia_transit",
+      "south_china_sea_to_japan"
+    ],
+    "route_summary": "Vessel departed waters off Hong Kong / Pearl River Estuary (22.0896 N, 114.3887 E) on 2026-11-09 and proceeded along a standard East Asian coastal/offshore corridor toward southern Japan / Kii Channel (33.2147 N, 135.8044 E) on 2026-11-21, ",
+    "queried_at": "2026-12-22 12:13:57"
+  },
+  "371590000|2026-11-14|29.54,-93.24->2026-12-06|36.51,14.41": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [],
+    "features": [
+      "transatlantic",
+      "strait_of_gibraltar_transit",
+      "us_gulf_to_mediterranean"
+    ],
+    "route_summary": "Vessel departed the US Gulf Coast (Lake Charles area) bound for Koper, Slovenia (SI KOP SVN), executing a standard transatlantic crossing into the Mediterranean Sea via the Strait of Gibraltar to the Strait of Sicily without intermediate po",
+    "queried_at": "2026-12-22 12:14:07"
+  },
+  "431912000|2026-11-24|50.88,-1.4->2026-12-10|9.43,-79.93": {
+    "corridor": "PANAMA",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Southampton, UK (departure)",
+        "lat": 50.885,
+        "lng": -1.3969,
+        "timestamp": "2026-11-25 18:37"
+      },
+      {
+        "name": "Colon / Manzanillo Anchorage, Panama",
+        "lat": 9.4348,
+        "lng": -79.9299,
+        "timestamp": "2026-12-10 05:47"
+      }
+    ],
+    "features": [
+      "transatlantic_westbound",
+      "caribbean_transit",
+      "panama_approach"
+    ],
+    "route_summary": "Following departure from Southampton on 2026-11-25, SAGITTARIUS LEADER conducted a direct transatlantic transit across the North Atlantic and Caribbean Sea toward the Panama Canal entrance off Cristobal/Colon, arriving on 2026-12-10 en rout",
+    "queried_at": "2026-12-22 12:14:15"
   }
 }
