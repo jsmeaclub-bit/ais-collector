@@ -6001,5 +6001,349 @@
     ],
     "route_summary": "Vessel operates primarily on trans-Panama trade between the US Gulf Coast, East Asia, and the West Coast of South America. Recent voyage originated in the Mississippi River/US Gulf, transited the Panama Canal southward, discharged at Buenav",
     "queried_at": "2026-12-23 00:49:42"
+  },
+  "353216000": {
+    "found": true,
+    "lat": -20.3815,
+    "lng": 116.5688,
+    "location": "Dampier Anchorage, Western Australia",
+    "date": "2026-12-21",
+    "destination": "DAMPIER AUS",
+    "corridor": "REGIONAL",
+    "features": [
+      "china_port_call",
+      "australia_iron_ore_circuit"
+    ],
+    "waypoints": [
+      {
+        "name": "Changzhou, China",
+        "lat": 31.9833,
+        "lng": 120.0167,
+        "timestamp": "2026-12-07"
+      },
+      {
+        "name": "South China Sea",
+        "lat": 22.3539,
+        "lng": 119.8192,
+        "timestamp": "2026-12-10"
+      },
+      {
+        "name": "Dampier Anchorage, Australia",
+        "lat": -20.3815,
+        "lng": 116.5688,
+        "timestamp": "2026-12-18"
+      }
+    ],
+    "route_summary": "Capesize bulk carrier operating regular dry-bulk/iron-ore trade cycles between major Chinese discharge ports (such as Changzhou, Beilun, and Taicang) and Western Australian export terminals (Dampier and Port Walcott) via the South China Sea",
+    "queried_at": "2026-12-23 11:53:56"
+  },
+  "353246000": {
+    "found": true,
+    "lat": -27.0,
+    "lng": -71.0,
+    "location": "South America West Coast / South Pacific Ocean",
+    "date": "2026-12-10",
+    "destination": "HIBI, JAPAN",
+    "corridor": "REGIONAL",
+    "features": [
+      "transpacific_transit",
+      "chile_port_calls",
+      "japan_trade"
+    ],
+    "waypoints": [
+      {
+        "name": "Kashima, Japan",
+        "lat": 35.95,
+        "lng": 140.7,
+        "timestamp": "2026-10-15"
+      },
+      {
+        "name": "North Pacific Ocean (en route to Balboa)",
+        "lat": 28.3618,
+        "lng": -122.4017,
+        "timestamp": "2026-10-25"
+      },
+      {
+        "name": "Caldera / Calderilla, Chile",
+        "lat": -27.06,
+        "lng": -70.83,
+        "timestamp": "2026-12-06"
+      },
+      {
+        "name": "Punta Totoralillo, Chile",
+        "lat": -26.85,
+        "lng": -70.81,
+        "timestamp": "2026-12-10"
+      }
+    ],
+    "route_summary": "The vessel operates primary transpacific bulk/general cargo trade routes linking East Asia (Japan, China) and the Americas (US West Coast and Chilean ports including Caldera and Punta Totoralillo), with regular crossings via the Pacific Oce",
+    "queried_at": "2026-12-23 11:53:56"
+  },
+  "353297000": {
+    "found": true,
+    "lat": 24.6772,
+    "lng": 122.669,
+    "location": "East China Sea / Philippine Sea off Taiwan",
+    "date": "2026-12-21",
+    "destination": "Port Hedland, Australia",
+    "corridor": "CHINA_COAST",
+    "features": [
+      "china_port_call",
+      "iron_ore_shuttle",
+      "australia_china_trade"
+    ],
+    "waypoints": [
+      {
+        "name": "Port Hedland, Australia",
+        "lat": -20.3167,
+        "lng": 118.576,
+        "timestamp": "2026-11-26"
+      },
+      {
+        "name": "Lanshan, China",
+        "lat": 35.08,
+        "lng": 119.35,
+        "timestamp": "2026-12-14"
+      },
+      {
+        "name": "Changzhou, China",
+        "lat": 31.98,
+        "lng": 119.98,
+        "timestamp": "2026-12-19"
+      }
+    ],
+    "route_summary": "UNITED CROWN operates as a Capesize bulk carrier engaged in the dedicated iron ore trade between Western Australia (Port Hedland) and coastal/river ports in China (such as Lanshan and Changzhou). After discharging in China in mid-December 2",
+    "queried_at": "2026-12-23 11:53:56"
+  },
+  "353329000": {
+    "found": true,
+    "lat": 1.0068,
+    "lng": 105.1298,
+    "location": "Riau Archipelago / East of Singapore Strait, Indonesia waters",
+    "date": "2026-12-18",
+    "destination": "Batangas, Philippines",
+    "corridor": "REGIONAL",
+    "features": [
+      "southeast_asia_intra_regional",
+      "china_port_call",
+      "japan_port_call"
+    ],
+    "waypoints": [
+      {
+        "name": "Batangas, Philippines",
+        "lat": 13.7587,
+        "lng": 121.0394,
+        "timestamp": "2026-11-30"
+      },
+      {
+        "name": "Singapore Anchorage",
+        "lat": 1.25,
+        "lng": 103.85,
+        "timestamp": "2026-12-18"
+      },
+      {
+        "name": "East of Singapore / Riau Archipelago",
+        "lat": 1.0068,
+        "lng": 105.1298,
+        "timestamp": "2026-12-18"
+      }
+    ],
+    "route_summary": "Operated by Toyofuji Shipping, the vessel serves an intra-Asia vehicle carrier trade lane connecting Japan (e.g., Hakata/Fukuoka), China (e.g., Dalian), Singapore, Indonesia (Pantoloan/Pelabuhan), and the Philippines (Batangas), with no tra",
+    "queried_at": "2026-12-23 11:53:56"
+  },
+  "353587000": {
+    "found": true,
+    "lat": -21.1,
+    "lng": 149.2,
+    "location": "Mackay, Australia",
+    "date": "2026-12-22",
+    "destination": "AU MKY",
+    "corridor": "REGIONAL",
+    "features": [],
+    "waypoints": [
+      {
+        "name": "Daesan, South Korea",
+        "lat": 37.0,
+        "lng": 126.4,
+        "timestamp": "2026-12-03"
+      },
+      {
+        "name": "Darwin, Australia",
+        "lat": -12.46,
+        "lng": 130.84,
+        "timestamp": "2026-12-15"
+      },
+      {
+        "name": "Arafura Sea / Torres Strait approach",
+        "lat": -10.57,
+        "lng": 133.98,
+        "timestamp": "2026-12-16"
+      },
+      {
+        "name": "Mackay, Australia",
+        "lat": -21.1,
+        "lng": 149.2,
+        "timestamp": "2026-12-21"
+      }
+    ],
+    "route_summary": "The vessel operates primarily in East Asia and Australasia chemical/products trades. Recent movements trace a voyage from Daesan, South Korea down to Northern and Eastern Australia (Darwin, Townsville, and Mackay), with no indications of tr",
+    "queried_at": "2026-12-23 11:53:56"
+  },
+  "353614000": {
+    "found": true,
+    "lat": 25.3269,
+    "lng": 120.5,
+    "location": "East China Sea / Taiwan Strait",
+    "date": "2026-12-22",
+    "destination": "SINGAPORE",
+    "corridor": "CHINA_COAST",
+    "features": [
+      "china_port_call",
+      "cape_bulk_trade"
+    ],
+    "waypoints": [
+      {
+        "name": "Dongjiakou Ore Terminal",
+        "lat": 35.6,
+        "lng": 119.77,
+        "timestamp": "2026-12-14"
+      },
+      {
+        "name": "Changzhou Port",
+        "lat": 31.97,
+        "lng": 120.02,
+        "timestamp": "2026-12-21"
+      }
+    ],
+    "route_summary": "EMPEROR PAMPERO is a Capesize bulk carrier operating regular dry bulk discharge runs along the China Coast (calling at Dongjiakou and Changzhou on the Yangtze River) before departing southbound via the East China Sea towards Singapore.",
+    "queried_at": "2026-12-23 11:53:56"
+  },
+  "353616000": {
+    "found": true,
+    "lat": 19.0545,
+    "lng": 72.5804,
+    "location": "West Coast India (off Mumbai / en route Kandla)",
+    "date": "2026-12-22",
+    "destination": "Kandla, India",
+    "corridor": "CAPE",
+    "features": [
+      "india_coast",
+      "cape_detour",
+      "south_america_to_asia"
+    ],
+    "waypoints": [
+      {
+        "name": "Jose Terminal Anchorage, Venezuela",
+        "lat": 10.15,
+        "lng": -64.85,
+        "timestamp": "2026-11-12"
+      },
+      {
+        "name": "Off East Africa / Indian Ocean Transit",
+        "lat": -10.0,
+        "lng": 45.0,
+        "timestamp": "2026-12-12"
+      },
+      {
+        "name": "Off Mumbai / West Coast India",
+        "lat": 19.0545,
+        "lng": 72.5804,
+        "timestamp": "2026-12-22"
+      }
+    ],
+    "route_summary": "The vessel departed the Jose Terminal in Venezuela in mid-November 2026, routed around the Cape of Good Hope across the southern Atlantic and Indian Ocean to bypass the Red Sea/Suez corridor, and arrived off the west coast of India (Mumbai/",
+    "queried_at": "2026-12-23 11:53:56"
+  },
+  "353877000": {
+    "found": true,
+    "lat": 36.02,
+    "lng": 129.41,
+    "location": "Pohang, South Korea",
+    "date": "2026-12-20",
+    "destination": "KR KPO",
+    "corridor": "REGIONAL",
+    "features": [],
+    "waypoints": [
+      {
+        "name": "Banda Sea Transit (en route from Port Hedland)",
+        "lat": -4.2933,
+        "lng": 125.6617,
+        "timestamp": "2026-12-08"
+      },
+      {
+        "name": "Pohang",
+        "lat": 36.02,
+        "lng": 129.41,
+        "timestamp": "2026-12-15"
+      }
+    ],
+    "route_summary": "Large VLOC/ore carrier operating an Australia-to-East Asia dedicated iron ore shuttle route, departing Port Hedland, transiting through Indonesian archipelagic sealanes (Banda Sea/Molucca Sea), and discharging at POSCO terminal in Pohang, S",
+    "queried_at": "2026-12-23 11:53:56"
+  },
+  "353995000": {
+    "found": true,
+    "lat": 34.86,
+    "lng": 136.96,
+    "location": "Port of Kinuura, Japan",
+    "date": "2026-12-20",
+    "destination": "JP KNU (Kinuura)",
+    "corridor": "CAPE",
+    "features": [
+      "southern_indian_ocean_transit",
+      "singapore_transit",
+      "philippine_sea_transit",
+      "japan_port_call"
+    ],
+    "waypoints": [
+      {
+        "name": "South Indian Ocean",
+        "lat": -23.9073,
+        "lng": 52.588,
+        "timestamp": "2026-11-12"
+      },
+      {
+        "name": "Philippine Sea / off Taiwan-Japan",
+        "lat": 24.452,
+        "lng": 122.7967,
+        "timestamp": "2026-12-05"
+      },
+      {
+        "name": "Port of Kinuura",
+        "lat": 34.86,
+        "lng": 136.96,
+        "timestamp": "2026-12-20"
+      }
+    ],
+    "route_summary": "Transited across the southern Indian Ocean via the Cape/Indian Ocean corridor heading eastbound towards Singapore in mid-November 2026, proceeded north through the Philippine Sea in early December, and arrived at ports in Japan (including K",
+    "queried_at": "2026-12-23 11:53:56"
+  },
+  "354141000": {
+    "found": true,
+    "lat": 38.0,
+    "lng": 11.0,
+    "location": "West Africa / Central-Western Mediterranean Sea en route to Atlantic",
+    "date": "2026-12-21",
+    "destination": "Itaqui, Brazil",
+    "corridor": "REGIONAL",
+    "features": [
+      "mediterranean_transit",
+      "atlantic_transatlantic_transit"
+    ],
+    "waypoints": [
+      {
+        "name": "Damietta, Egypt",
+        "lat": 31.4286,
+        "lng": 31.7554,
+        "timestamp": "2026-12-09"
+      },
+      {
+        "name": "Malta Bunkering Area 3",
+        "lat": 35.8989,
+        "lng": 14.5146,
+        "timestamp": "2026-12-14"
+      }
+    ],
+    "route_summary": "QUEEN ISLAND departed Damietta, Egypt on December 9, 2026, bunkered off Malta on December 14, and transited westward across the Mediterranean into Atlantic waters bound for Itaqui, Brazil with an expected arrival on December 29, 2026. No re",
+    "queried_at": "2026-12-23 11:53:56"
   }
 }

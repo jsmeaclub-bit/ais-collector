@@ -5830,5 +5830,301 @@
     ],
     "route_summary": "Following departure from the Gulf of Mexico (Brownsville / Panama City, Florida), the vessel transited the Straits of Florida into the North Atlantic, crossed towards the Celtic Sea and English Channel, and arrived at Port of Tyne in the No",
     "queried_at": "2026-12-23 00:59:06"
+  },
+  "352409000|2026-11-07|33.53,136.17->2026-11-21|1.25,103.75": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Nagoya Departure",
+        "lat": 35.08,
+        "lng": 136.88,
+        "timestamp": "2026-11-07 09:41"
+      },
+      {
+        "name": "Laem Chabang Port Call",
+        "lat": 13.08,
+        "lng": 100.88,
+        "timestamp": "2026-11-14 08:01"
+      },
+      {
+        "name": "Port Klang Port Call",
+        "lat": 3.0,
+        "lng": 101.37,
+        "timestamp": "2026-11-19 12:36"
+      },
+      {
+        "name": "Singapore Port Arrival",
+        "lat": 1.25,
+        "lng": 103.75,
+        "timestamp": "2026-11-21 14:48"
+      }
+    ],
+    "features": [
+      "japan_to_southeast_asia",
+      "gulf_of_thailand",
+      "malacca_strait",
+      "laem_chabang",
+      "port_klang"
+    ],
+    "route_summary": "Departed Nagoya, Japan on Nov 7, sailed through standard East Asian and Southeast Asian maritime routes to Laem Chabang, Thailand (calling Nov 14), then navigated south around Peninsular Malaysia to Port Klang (Nov 19-20) before arriving at",
+    "queried_at": "2026-12-23 11:59:34"
+  },
+  "431000926|2026-11-07|33.75,136.35->2026-11-19|40.55,141.54": {
+    "corridor": "UNKNOWN",
+    "confidence": "low",
+    "waypoints": [],
+    "features": [
+      "japan_coastal_domestic"
+    ],
+    "route_summary": "WATATSUMI is a domestic Japanese coastal product tanker operating along Honshu. No public intermediate AIS waypoints or foreign port calls were verified between 2026-11-07 and 2026-11-19.",
+    "queried_at": "2026-12-23 11:59:42"
+  },
+  "351653000|2026-11-07|22.25,114.1->2026-11-14|33.25,135.79": {
+    "corridor": "CHINA_COAST",
+    "confidence": "low",
+    "waypoints": [],
+    "features": [
+      "direct_transit_hong_kong_to_japan",
+      "no_intermediate_terrestrial_ais_recorded"
+    ],
+    "route_summary": "Vessel departed Hong Kong waters on 2026-11-07 heading northeast toward Japan, arriving off Kushimoto/Wakayama on 2026-11-14, with no intermediate port calls or verified terrestrial AIS waypoints publicly recorded during the transit.",
+    "queried_at": "2026-12-23 11:59:46"
+  },
+  "352001175|2026-11-09|33.54,136.06->2026-11-16|25.33,121.28": {
+    "corridor": "STANDARD",
+    "confidence": "medium",
+    "waypoints": [],
+    "features": [
+      "japan_to_taiwan",
+      "east_china_sea_transit",
+      "open_sea_passage"
+    ],
+    "route_summary": "Vessel ORBIT departed waters south of Japan's Kii Peninsula (33.5404°N, 136.0581°E) on 2026-11-09 and proceeded southwest through the Philippine Sea / East China Sea towards waters north of Taiwan (25.3268°N, 121.2775°E), arriving on 2026-1",
+    "queried_at": "2026-12-23 11:59:53"
+  },
+  "352001175|2026-11-16|25.33,121.28->2026-11-24|33.44,135.91": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [],
+    "features": [
+      "taiwan_strait",
+      "east_china_sea",
+      "south_coast_japan",
+      "kii_channel_approach"
+    ],
+    "route_summary": "Vessel ORBIT departed northern Taiwan waters (off New Taipei/Keelung at 25.3268N, 121.2775E) on 2026-11-16, transit northward through the East China Sea, and reached the southern approaches to the Kii Channel / south coast of Wakayama, Japa",
+    "queried_at": "2026-12-23 11:59:58"
+  },
+  "311000321|2026-11-07|1.27,103.85->2026-11-14|22.35,113.79": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [],
+    "features": [
+      "singapore_to_pearl_river_delta",
+      "south_china_sea_transit",
+      "direct_open_sea_passage"
+    ],
+    "route_summary": "HELIOS RAY departed the Singapore Anchorage / Singapore Strait area on 2026-11-07 and transited northeast across the South China Sea directly to the Pearl River Delta / Hong Kong waters on 2026-11-14 en route to North China ports (Tianjin/X",
+    "queried_at": "2026-12-23 12:00:03"
+  },
+  "538003446|2026-11-09|35.44,139.72->2026-11-27|-19.12,146.97": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Yokohama Departure",
+        "lat": 35.4355,
+        "lng": 139.7174,
+        "timestamp": "2026-11-09 15:37"
+      },
+      {
+        "name": "Lae, Papua New Guinea",
+        "lat": -6.7412,
+        "lng": 147.0019,
+        "timestamp": "2026-11-20 00:00"
+      },
+      {
+        "name": "Port Moresby / Boroko, Papua New Guinea",
+        "lat": -9.479,
+        "lng": 147.1494,
+        "timestamp": "2026-11-24 00:00"
+      },
+      {
+        "name": "Townsville, Australia",
+        "lat": -19.1161,
+        "lng": 146.9708,
+        "timestamp": "2026-11-27 04:38"
+      }
+    ],
+    "features": [
+      "japan_to_png_australia",
+      "southbound_western_pacific",
+      "lae_call",
+      "port_moresby_call",
+      "townsville_arrival"
+    ],
+    "route_summary": "Vessel departed Yokohama/Tokyo Bay on November 9, 2026, transiting south through the Western Pacific on Kyowa Line's Japan-South Pacific/Oceania service. She called at Lae, Papua New Guinea on November 20 before shifting to Port Moresby (Bo",
+    "queried_at": "2026-12-23 12:00:11"
+  },
+  "548688000|2026-11-10|1.21,103.88->2026-12-11|-35.05,19.39": {
+    "corridor": "CAPE",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Singapore",
+        "lat": 1.2096,
+        "lng": 103.8766,
+        "timestamp": "2026-11-10 11:32"
+      },
+      {
+        "name": "Krishnapatnam Port, India",
+        "lat": 14.25,
+        "lng": 80.13,
+        "timestamp": "2026-11-16 10:31"
+      },
+      {
+        "name": "Krishnapatnam Port, India (Departure)",
+        "lat": 14.25,
+        "lng": 80.13,
+        "timestamp": "2026-11-25 07:58"
+      },
+      {
+        "name": "Off Cape Agulhas / South Africa",
+        "lat": -35.0543,
+        "lng": 19.3863,
+        "timestamp": "2026-12-11 12:24"
+      }
+    ],
+    "features": [
+      "singapore_departure",
+      "india_port_call",
+      "krishnapatnam_loading",
+      "indian_ocean_transit",
+      "cape_of_good_hope_transit",
+      "south_atlantic_bound"
+    ],
+    "route_summary": "After departing Singapore on 2026-11-10, OSHIMA TRADER sailed to Krishnapatnam, India (arrived 2026-11-16, departed 2026-11-25), transited southwest across the Indian Ocean, and rounded the Cape of Good Hope en route toward South America (M",
+    "queried_at": "2026-12-23 12:00:22"
+  },
+  "370644000|2026-11-08|1.25,103.86->2026-11-20|-29.59,31.96": {
+    "corridor": "CAPE",
+    "confidence": "high",
+    "waypoints": [],
+    "features": [
+      "direct_transoceanic_transit",
+      "indian_ocean_crossing",
+      "singapore_to_south_africa"
+    ],
+    "route_summary": "Departed Singapore anchorage on 2026-11-08 following a port call and transited the Southern Indian Ocean directly towards South Africa (Durban/Richards Bay coast) without intermediate port calls, arriving off the KwaZulu-Natal coast on 2026",
+    "queried_at": "2026-12-23 12:00:30"
+  },
+  "372894000|2026-11-12|34.07,132.85->2026-11-21|1.26,103.92": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Kikuma, Japan (Departure area / Seto Inland Sea)",
+        "lat": 34.0702,
+        "lng": 132.8529,
+        "timestamp": "2026-11-12 05:08"
+      },
+      {
+        "name": "Singapore Anchorage",
+        "lat": 1.2614,
+        "lng": 103.9212,
+        "timestamp": "2026-11-20 08:22"
+      }
+    ],
+    "features": [
+      "east_asia_to_singapore",
+      "south_china_sea_transit",
+      "singapore_anchorage_call",
+      "ballast_voyage_cape_bound"
+    ],
+    "route_summary": "After departing Kikuma / Seto Inland Sea in Japan on 2026-11-12, the tanker followed the standard maritime corridor southward across the South China Sea towards Singapore, arriving at Singapore Anchorage on 2026-11-20 (staying through 2026-",
+    "queried_at": "2026-12-23 12:00:36"
+  },
+  "356360000|2026-11-15|1.21,103.9->2026-11-28|-33.0,152.07": {
+    "corridor": "STANDARD",
+    "confidence": "low",
+    "waypoints": [],
+    "features": [
+      "singapore-strait-departure",
+      "direct-ocean-transit",
+      "australia-arrival"
+    ],
+    "route_summary": "Departed Singapore Anchorage on 2026-11-15 heading southeast towards Newcastle, Australia (AU NTL), arriving off Newcastle on 2026-11-28 without publicly recorded intermediate port calls.",
+    "queried_at": "2026-12-23 12:00:44"
+  },
+  "352898719|2026-11-07|25.32,121.37->2026-11-11|34.11,132.82": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [],
+    "features": [
+      "taiwan_strait_departure",
+      "east_china_sea_transit",
+      "bungo_channel_inland_sea_approach",
+      "japan_seto_inland_sea"
+    ],
+    "route_summary": "Vessel departed off the northern coast of Taiwan (near New Taipei / Keelung) on 2026-11-07 and transited the East China Sea towards Japan, arriving into the Seto Inland Sea / Kurushima Strait approach on 2026-11-11. No intermediate port cal",
+    "queried_at": "2026-12-23 12:00:50"
+  },
+  "352898719|2026-11-11|34.15,133.16->2026-11-16|25.34,121.49": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [],
+    "features": [
+      "direct_transit",
+      "seto_inland_sea_to_taiwan",
+      "east_china_sea_crossing"
+    ],
+    "route_summary": "Between 2026-11-11 01:50 UTC (departing the Seto Inland Sea near Imabari/Kurushima Strait, Japan) and 2026-11-16 10:48 UTC (arriving off northern Taiwan en route to Taichung), KIZUNA 21 made a direct, standard East China Sea transit without",
+    "queried_at": "2026-12-23 12:00:55"
+  },
+  "352898719|2026-11-16|25.34,121.49->2026-12-21|34.31,133.22": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Off Konohana-ku, Osaka Bay",
+        "lat": 34.66,
+        "lng": 135.41,
+        "timestamp": "2026-12-06 00:24"
+      },
+      {
+        "name": "Takuma, Japan",
+        "lat": 34.24,
+        "lng": 133.67,
+        "timestamp": "2026-12-07 08:11"
+      },
+      {
+        "name": "Shigei / Innoshima, Japan",
+        "lat": 34.33,
+        "lng": 133.16,
+        "timestamp": "2026-12-21 04:25"
+      }
+    ],
+    "features": [
+      "japan_coastal",
+      "seto_inland_sea",
+      "osaka_call",
+      "takuma_departure"
+    ],
+    "route_summary": "Following departure from northern Taiwan waters, KIZUNA 21 transited the East China Sea to Japan's Seto Inland Sea / Kansai region, recording positions and port calls at Osaka/Konohana-ku (Dec 6), Takuma (departed Dec 7 08:11 UTC), and Shig",
+    "queried_at": "2026-12-23 12:01:01"
+  },
+  "353857000|2026-11-15|34.03,134.94->2026-11-19|25.16,121.39": {
+    "corridor": "CHINA_COAST",
+    "confidence": "low",
+    "waypoints": [],
+    "features": [
+      "japan_to_taiwan",
+      "kii_channel",
+      "east_china_sea_transit",
+      "taipei_approach"
+    ],
+    "route_summary": "Vessel departed off the Kii Channel / eastern Inland Sea entrance in Japan on 2026-11-15 heading southwest across the East China Sea towards northern Taiwan (arriving near Taipei / Port of Taipei on 2026-11-19). No intermediate terrestrial ",
+    "queried_at": "2026-12-23 12:01:07"
   }
 }
