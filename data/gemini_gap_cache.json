@@ -5449,5 +5449,386 @@
     ],
     "route_summary": "Vessel operated in Japanese domestic coastal waters, proceeding from Honshu coastal areas into the Seto Inland Sea with a port call at Oita (departed December 9, 07:18 UTC) before transiting toward the Sea of Japan coast of northern Honshu ",
     "queried_at": "2026-12-22 19:51:45"
+  },
+  "431058000|2026-11-08|-23.96,-46.3->2026-11-19|-30.32,31.0": {
+    "corridor": "CAPE",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Santos",
+        "lat": -23.9573,
+        "lng": -46.3007,
+        "timestamp": "2026-11-08 11:27"
+      },
+      {
+        "name": "East London",
+        "lat": -33.0153,
+        "lng": 27.9116,
+        "timestamp": "2026-11-18 05:12"
+      },
+      {
+        "name": "East London",
+        "lat": -33.0153,
+        "lng": 27.9116,
+        "timestamp": "2026-11-19 04:47"
+      }
+    ],
+    "features": [
+      "transatlantic_transit",
+      "south_atlantic",
+      "cape_route",
+      "port_call_east_london"
+    ],
+    "route_summary": "Departed Santos, Brazil on 2026-11-08, transited eastward across the South Atlantic towards South Africa, and called at East London on 2026-11-18 before departing on 2026-11-19 towards Durban.",
+    "queried_at": "2026-12-23 00:56:53"
+  },
+  "431058000|2026-11-24|-29.86,31.03->2026-12-16|35.56,140.01": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Durban Departure",
+        "lat": -29.863,
+        "lng": 31.0318,
+        "timestamp": "2026-11-24 02:00"
+      },
+      {
+        "name": "Singapore Port Arrival",
+        "lat": 1.2644,
+        "lng": 103.8215,
+        "timestamp": "2026-12-06 04:31"
+      },
+      {
+        "name": "Singapore Port Departure",
+        "lat": 1.2644,
+        "lng": 103.8215,
+        "timestamp": "2026-12-06 17:59"
+      },
+      {
+        "name": "Taichung Port Arrival",
+        "lat": 24.2885,
+        "lng": 120.5173,
+        "timestamp": "2026-12-12 22:06"
+      },
+      {
+        "name": "Taichung Port Departure",
+        "lat": 24.2885,
+        "lng": 120.5173,
+        "timestamp": "2026-12-13 06:09"
+      },
+      {
+        "name": "Chiba Port Arrival",
+        "lat": 35.5632,
+        "lng": 140.0136,
+        "timestamp": "2026-12-16 22:18"
+      }
+    ],
+    "features": [
+      "indian_ocean_transit",
+      "singapore_call",
+      "south_china_sea_transit",
+      "taichung_call",
+      "japan_arrival"
+    ],
+    "route_summary": "Departed Durban, South Africa on 2026-11-24, navigated across the Indian Ocean to call at Singapore on 2026-12-06, proceeded north through the South China Sea to Taichung (Taiwan) on 2026-12-12/13, and arrived at Chiba, Japan on 2026-12-16.",
+    "queried_at": "2026-12-23 00:57:02"
+  },
+  "352006603|2026-11-12|29.31,-94.82->2026-12-03|52.41,4.77": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Galveston Anchorage / Port",
+        "lat": 29.31,
+        "lng": -94.8196,
+        "timestamp": "2026-11-14 09:17"
+      },
+      {
+        "name": "IJmuiden Sea Lock / Approaches",
+        "lat": 52.461,
+        "lng": 4.582,
+        "timestamp": "2026-12-01 01:21"
+      },
+      {
+        "name": "Amsterdam",
+        "lat": 52.4059,
+        "lng": 4.7741,
+        "timestamp": "2026-12-01 02:53"
+      }
+    ],
+    "features": [
+      "transatlantic_eastbound",
+      "gulf_of_mexico_to_north_sea",
+      "ijmuiden_lock_transit"
+    ],
+    "route_summary": "After departing Galveston on November 14, 2026, the tanker completed a standard transatlantic voyage directly to the Netherlands, arriving at IJmuiden locks on December 1, 2026 before entering the North Sea Canal to Amsterdam.",
+    "queried_at": "2026-12-23 00:57:17"
+  },
+  "311000579|2026-11-11|25.5,-79.83->2026-11-20|36.07,-3.8": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [],
+    "features": [
+      "transatlantic_transit",
+      "florida_strait_departure",
+      "strait_of_gibraltar_entry"
+    ],
+    "route_summary": "Vessel completed a direct transatlantic voyage from the Straits of Florida (25.5020°N, 79.8258°W) across the North Atlantic Ocean to the Strait of Gibraltar and Alboran Sea (36.0690°N, 3.8046°W) without intermediate port calls.",
+    "queried_at": "2026-12-23 00:57:23"
+  },
+  "311000579|2026-11-20|36.07,-3.8->2026-12-23|29.61,-93.31": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Alboran Sea / Strait of Gibraltar approach",
+        "lat": 36.069,
+        "lng": -3.8046,
+        "timestamp": "2026-11-20 11:18"
+      },
+      {
+        "name": "Saros FSRU, Turkey (Departure)",
+        "lat": 40.548,
+        "lng": 26.745,
+        "timestamp": "2026-11-27 00:11"
+      },
+      {
+        "name": "Sabine Pass / Cameron approach, Gulf of Mexico",
+        "lat": 29.6105,
+        "lng": -93.308,
+        "timestamp": "2026-12-23 00:50"
+      }
+    ],
+    "features": [
+      "transatlantic",
+      "mediterranean",
+      "gulf_of_mexico"
+    ],
+    "route_summary": "Vessel departed the Mediterranean following operations at Saros FSRU in late November 2026, crossing the North Atlantic westbound to arrive at Cameron LNG / Sabine Pass in the Gulf of Mexico.",
+    "queried_at": "2026-12-23 00:57:28"
+  },
+  "538010516|2026-11-09|28.94,-95.31->2026-12-04|45.0,12.7": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Adriatic LNG Terminal / Porto Levante",
+        "lat": 45.1555,
+        "lng": 12.428,
+        "timestamp": "2026-12-02 00:03"
+      },
+      {
+        "name": "Adriatic LNG Terminal (Rovigo)",
+        "lat": 45.08,
+        "lng": 12.51,
+        "timestamp": "2026-12-04 06:28"
+      }
+    ],
+    "features": [
+      "transatlantic",
+      "gulf-of-mexico-to-adriatic",
+      "freeport-lng",
+      "gibraltar-transit",
+      "adriatic-lng-discharge"
+    ],
+    "route_summary": "CELSIUS GIZA completed a laden trans-Atlantic voyage from Freeport LNG (Texas) to the Adriatic LNG offshore terminal (Porto Levante / Rovigo, Italy), arriving on 2026-12-01, discharging cargo between 2026-12-01 and 2026-12-04, and subsequen",
+    "queried_at": "2026-12-23 00:57:42"
+  },
+  "636024024|2026-11-19|38.1,-76.22->2026-12-18|-33.73,-72.22": {
+    "corridor": "PANAMA",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Panama Canal / Balboa",
+        "lat": 8.95,
+        "lng": -79.56,
+        "timestamp": "2026-11-30 00:00"
+      },
+      {
+        "name": "Callao, Peru",
+        "lat": -12.05,
+        "lng": -77.15,
+        "timestamp": "2026-12-05 12:00"
+      },
+      {
+        "name": "Iquique, Chile",
+        "lat": -20.21,
+        "lng": -70.15,
+        "timestamp": "2026-12-13 12:00"
+      },
+      {
+        "name": "Off San Antonio / Valparaiso, Chile",
+        "lat": -33.48,
+        "lng": -72.15,
+        "timestamp": "2026-12-17 19:59"
+      }
+    ],
+    "features": [
+      "panama_canal_transit",
+      "south_bound_west_coast_south_america",
+      "callao_port_call",
+      "iquique_port_call"
+    ],
+    "route_summary": "Departed US East Coast / Chesapeake Bay area, transited the Panama Canal to Balboa (late November 2026), proceeded south along the west coast of South America calling at Callao, Peru and Iquique, Chile before heading towards San Antonio / V",
+    "queried_at": "2026-12-23 00:57:49"
+  },
+  "352001655|2026-11-26|33.42,135.87->2026-12-02|25.36,121.52": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [],
+    "features": [
+      "japan_to_hongkong",
+      "east_china_sea_transit",
+      "direct_passage",
+      "no_intermediate_port_calls"
+    ],
+    "route_summary": "Following departure from Yokohama on 2026-11-25, INFINITY BLUE was underway on a direct nonstop voyage across the northern Philippine Sea and southern East China Sea towards Hong Kong, passing south of Honshu on 2026-11-26 and reaching wate",
+    "queried_at": "2026-12-23 00:58:08"
+  },
+  "355520000|2026-11-16|-24.13,-46.39->2026-12-10|45.58,13.68": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Port of Koper",
+        "lat": 45.5577,
+        "lng": 13.7365,
+        "timestamp": "2026-12-09 09:30"
+      }
+    ],
+    "features": [
+      "transatlantic",
+      "strait_of_gibraltar",
+      "mediterranean_transit",
+      "adriatic_sea"
+    ],
+    "route_summary": "Following departure from Santos, Brazil on 2026-11-16, the vessel transited across the Atlantic Ocean, passed through the Strait of Gibraltar into the Mediterranean, and proceeded up the Adriatic Sea to arrive at Koper, Slovenia on 2026-12-",
+    "queried_at": "2026-12-23 00:58:13"
+  },
+  "636021935|2026-11-07|39.95,-29.17->2026-12-04|29.74,-95.06": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [],
+    "features": [
+      "transatlantic_crossing",
+      "direct_open_ocean",
+      "azores_to_us_gulf",
+      "houston_ship_channel"
+    ],
+    "route_summary": "The vessel completed a direct transatlantic passage from near the Azores in the North Atlantic (39.95°N, 29.17°W) to the Port of Houston / Texas Gulf Coast (29.74°N, 95.06°W) without intermediate canal transits or port calls.",
+    "queried_at": "2026-12-23 00:58:20"
+  },
+  "354439000|2026-11-19|34.19,134.96->2026-11-28|1.31,104.07": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Kii Channel exit / North Pacific Ocean off Shikoku",
+        "lat": 31.3822,
+        "lng": 132.0576,
+        "timestamp": "2026-11-20 07:41"
+      },
+      {
+        "name": "Singapore / Changi Anchorage",
+        "lat": 1.3089,
+        "lng": 104.0686,
+        "timestamp": "2026-11-28 09:42"
+      }
+    ],
+    "features": [
+      "fukuyama_departure",
+      "south_china_sea_transit",
+      "singapore_bunkering_anchorage"
+    ],
+    "route_summary": "Following departure from Fukuyama and clearing the Seto Inland Sea / Kii Channel into the North Pacific on 2026-11-19/20, AZUL COSTA proceeded southward on a standard shipping route via the Philippine Sea / South China Sea directly to Singa",
+    "queried_at": "2026-12-23 00:58:27"
+  },
+  "354439000|2026-11-28|1.31,104.07->2026-12-18|-34.74,19.06": {
+    "corridor": "CAPE",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Singapore (Departure)",
+        "lat": 1.3089,
+        "lng": 104.0686,
+        "timestamp": "2026-11-29 06:46"
+      },
+      {
+        "name": "South Indian Ocean / South of Madagascar",
+        "lat": -28.0,
+        "lng": 41.0,
+        "timestamp": "2026-12-15 17:22"
+      },
+      {
+        "name": "Off Western Cape / Cape Agulhas",
+        "lat": -34.7383,
+        "lng": 19.0555,
+        "timestamp": "2026-12-18 05:57"
+      }
+    ],
+    "features": [
+      "singapore_departure",
+      "trans_indian_ocean",
+      "madagascar_eez_transit",
+      "cape_of_good_hope_transit"
+    ],
+    "route_summary": "After calling at Singapore (departing 2026-11-29 06:46 UTC), bulk carrier AZUL COSTA transited the southern Indian Ocean via the Madagascar EEZ (reported at approximately 28°S, 41°E around 2026-12-15) en route around the Cape of Good Hope t",
+    "queried_at": "2026-12-23 00:58:40"
+  },
+  "352003804|2026-11-08|22.11,114.25->2026-12-07|33.62,-118.07": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [],
+    "features": [
+      "transpacific_transit",
+      "china_to_us_west_coast",
+      "direct_ocean_crossing"
+    ],
+    "route_summary": "Direct transpacific crossing from Pearl River Estuary/Hong Kong area (departed November 8, 2026) across the North Pacific to Los Angeles/Long Beach, California (arrived December 7, 2026) without intermediate port calls.",
+    "queried_at": "2026-12-23 00:58:53"
+  },
+  "370645000|2026-11-07|1.23,103.95->2026-11-23|33.82,136.48": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [],
+    "features": [
+      "singapore_to_japan",
+      "south_china_sea_transit",
+      "pacific_passage_to_honshu"
+    ],
+    "route_summary": "Between November 7, 2026 (departing Singapore anchorage at 1.2258°N, 103.9513°E) and arriving off the southern coast of Honshu/Kumano Sea (33.8193°N, 136.4758°E) bound for Kobe on November 23, 2026, the vessel completed a direct non-stop tr",
+    "queried_at": "2026-12-23 00:59:00"
+  },
+  "352986189|2026-11-16|25.95,-97.39->2026-12-18|55.04,-1.38": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Panama City (US PFN)",
+        "lat": 30.1588,
+        "lng": -85.6602,
+        "timestamp": "2026-11-29 06:37"
+      },
+      {
+        "name": "Straits of Florida",
+        "lat": 24.5,
+        "lng": -80.5,
+        "timestamp": "2026-12-02 12:00"
+      },
+      {
+        "name": "Celtic Sea",
+        "lat": 49.5,
+        "lng": -7.5,
+        "timestamp": "2026-12-15 14:02"
+      }
+    ],
+    "features": [
+      "gulf_of_mexico_transit",
+      "florida_straits_transit",
+      "transatlantic_crossing",
+      "english_channel_north_sea"
+    ],
+    "route_summary": "Following departure from the Gulf of Mexico (Brownsville / Panama City, Florida), the vessel transited the Straits of Florida into the North Atlantic, crossed towards the Celtic Sea and English Channel, and arrived at Port of Tyne in the No",
+    "queried_at": "2026-12-23 00:59:06"
   }
 }
