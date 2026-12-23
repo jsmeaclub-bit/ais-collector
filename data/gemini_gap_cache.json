@@ -6126,5 +6126,389 @@
     ],
     "route_summary": "Vessel departed off the Kii Channel / eastern Inland Sea entrance in Japan on 2026-11-15 heading southwest across the East China Sea towards northern Taiwan (arriving near Taipei / Port of Taipei on 2026-11-19). No intermediate terrestrial ",
     "queried_at": "2026-12-23 12:01:07"
+  },
+  "353857000|2026-11-19|25.16,121.39->2026-11-22|33.7,136.29": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [],
+    "features": [
+      "taiwan_to_japan",
+      "east_china_sea_transit",
+      "taipei_to_nagoya"
+    ],
+    "route_summary": "Following departure from the Taipei area in northern Taiwan, CRANE LYRA transited across the East China Sea and the waters south of Japan towards Nagoya/Ise Bay without publicly documented intermediate port calls or canal transits during th",
+    "queried_at": "2026-12-23 19:27:43"
+  },
+  "372747000|2026-11-08|-30.44,14.49->2026-11-17|23.28,-17.37": {
+    "corridor": "CAPE",
+    "confidence": "high",
+    "waypoints": [],
+    "features": [
+      "south_atlantic_transit",
+      "cape_route",
+      "west_africa_northbound",
+      "bound_for_suez_canal"
+    ],
+    "route_summary": "Between 2026-11-08 and 2026-11-17, the vessel transited northward through the South and Central Atlantic along the Cape route off the west coast of Africa (moving from off South Africa / Namibia towards Western Sahara / Canary Islands water",
+    "queried_at": "2026-12-23 19:27:49"
+  },
+  "431718000|2026-12-03|35.99,-5.5->2026-12-16|-34.66,18.52": {
+    "corridor": "CAPE",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Strait of Gibraltar / Europa Point",
+        "lat": 35.9918,
+        "lng": -5.4974,
+        "timestamp": "2026-12-03 09:56"
+      },
+      {
+        "name": "South Atlantic Ocean off Namibia/South Africa",
+        "lat": -27.0619,
+        "lng": 12.0304,
+        "timestamp": "2026-12-15 02:18"
+      },
+      {
+        "name": "South of Cape Peninsula, South Africa",
+        "lat": -34.6586,
+        "lng": 18.5244,
+        "timestamp": "2026-12-16 09:25"
+      }
+    ],
+    "features": [
+      "gibraltar_departure",
+      "south_atlantic_transit",
+      "cape_of_good_hope_transit",
+      "bound_for_ennore"
+    ],
+    "route_summary": "Following port/anchorage stops at Gibraltar (Europa Point/Algeciras area) on 2026-12-03/04, RIGEL LEADER transited southbound through the Atlantic Ocean around West and South Africa via the Cape of Good Hope, reporting positions off the Sou",
+    "queried_at": "2026-12-23 19:27:55"
+  },
+  "374613000|2026-11-29|1.39,103.96->2026-12-09|34.22,135.14": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [],
+    "features": [
+      "malacca_singapore_strait",
+      "south_china_sea",
+      "direct_transit_to_japan"
+    ],
+    "route_summary": "Vessel completed operations near Pasir Gudang (Johor Strait / Singapore) around 2026-11-29 and completed a direct non-stop transit across the South China Sea, Taiwan Strait / Luzon corridor, and Philippine Sea to Wakayama, Japan (arrived 20",
+    "queried_at": "2026-12-23 19:28:00"
+  },
+  "431000338|2026-11-29|40.53,141.52->2026-12-14|35.54,140.0": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Hachinohe",
+        "lat": 40.5346,
+        "lng": 141.5211,
+        "timestamp": "2026-11-29 04:18"
+      },
+      {
+        "name": "Off Boso Peninsula / Pacific Ocean",
+        "lat": 35.469,
+        "lng": 140.7646,
+        "timestamp": "2026-12-06 16:24"
+      },
+      {
+        "name": "Off Ofunato / Sanriku Coast",
+        "lat": 38.9,
+        "lng": 141.95,
+        "timestamp": "2026-12-09 06:53"
+      },
+      {
+        "name": "Chiba / Tokyo Bay Anchorage",
+        "lat": 35.5395,
+        "lng": 139.9984,
+        "timestamp": "2026-12-14 04:05"
+      }
+    ],
+    "features": [
+      "japan_domestic_coastal",
+      "honshu_pacific_coast",
+      "standard_domestic_trade"
+    ],
+    "route_summary": "Vessel engaged in domestic Japanese coastal operations along eastern Honshu, departing Hachinohe and trading along the Pacific coast and Sanriku waters before proceeding to Chiba anchorage in Tokyo Bay.",
+    "queried_at": "2026-12-23 19:28:06"
+  },
+  "548737000|2026-11-23|-23.98,-46.29->2026-12-15|45.56,13.74": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Santos (BRSSZ)",
+        "lat": -23.9802,
+        "lng": -46.2908,
+        "timestamp": "2026-11-24 19:02"
+      },
+      {
+        "name": "Offshore Brazil / Campos Basin (vicinity of Capixaba FPSO)",
+        "lat": -21.2333,
+        "lng": -39.95,
+        "timestamp": "2026-11-26 01:01"
+      },
+      {
+        "name": "Port of Koper (SIKOP) / Gulf of Trieste",
+        "lat": 45.5579,
+        "lng": 13.7384,
+        "timestamp": "2026-12-15 19:29"
+      }
+    ],
+    "features": [
+      "transatlantic",
+      "santos_to_koper",
+      "mediterranean_transit",
+      "adriatic_sea"
+    ],
+    "route_summary": "DIAMOND TRADER departed Santos (Brazil) on 2026-11-24, sailed northeast along the Brazilian coast past the Campos Basin offshore platforms on 2026-11-26, crossed the Atlantic Ocean, transited the Strait of Gibraltar into the Mediterranean S",
+    "queried_at": "2026-12-23 19:28:15"
+  },
+  "431013000|2026-11-07|18.58,-17.93->2026-12-15|1.29,104.17": {
+    "corridor": "CAPE",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Port of Singapore",
+        "lat": 1.28,
+        "lng": 103.85,
+        "timestamp": "2026-12-07 04:00"
+      },
+      {
+        "name": "Port of Laem Chabang",
+        "lat": 13.08,
+        "lng": 100.88,
+        "timestamp": "2026-12-10 22:15"
+      },
+      {
+        "name": "Port of Laem Chabang",
+        "lat": 13.08,
+        "lng": 100.88,
+        "timestamp": "2026-12-11 12:21"
+      },
+      {
+        "name": "Singapore Strait",
+        "lat": 1.2879,
+        "lng": 104.1706,
+        "timestamp": "2026-12-15 19:56"
+      }
+    ],
+    "features": [
+      "cape_of_good_hope_transit",
+      "south_atlantic_to_southeast_asia",
+      "singapore_call",
+      "laem_chabang_call"
+    ],
+    "route_summary": "Following departure from West Africa / North Atlantic waters off Mauritania on 2026-11-07, CASSIOPEIA LEADER transited around the Cape of Good Hope into Southeast Asia, calling at Singapore on 2026-12-07, Laem Chabang on 2026-12-10/11, and ",
+    "queried_at": "2026-12-23 19:28:23"
+  },
+  "538012556|2026-11-07|17.15,-18.36->2026-12-02|1.24,103.87": {
+    "corridor": "CAPE",
+    "confidence": "high",
+    "waypoints": [],
+    "features": [
+      "west-africa-to-singapore",
+      "south-atlantic-transit",
+      "cape-of-good-hope-route",
+      "indian-ocean-transit"
+    ],
+    "route_summary": "On 2026-11-07, GRAND VICTORY was observed off West Africa (17.1543°N, 18.3604°W) heading south into the South Atlantic, arriving off Singapore (1.2388°N, 103.8721°E) via the Cape of Good Hope and Indian Ocean on 2026-12-02. No intermediate ",
+    "queried_at": "2026-12-23 19:28:31"
+  },
+  "538012556|2026-12-02|1.24,103.87->2026-12-08|25.54,121.48": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Singapore Strait",
+        "lat": 1.2388,
+        "lng": 103.8721,
+        "timestamp": "2026-12-02 02:18"
+      },
+      {
+        "name": "Taiwan Strait (off Miaoli / Taichung)",
+        "lat": 24.57,
+        "lng": 120.5,
+        "timestamp": "2026-12-08 00:00"
+      },
+      {
+        "name": "Off Northern Taiwan / Approach to Taipei Port",
+        "lat": 25.5415,
+        "lng": 121.4778,
+        "timestamp": "2026-12-08 03:03"
+      }
+    ],
+    "features": [
+      "singapore_to_taiwan",
+      "south_china_sea_transit",
+      "taiwan_strait",
+      "direct_passage"
+    ],
+    "route_summary": "Following departure from the Singapore Strait on 2026-12-02, GRAND VICTORY sailed a direct standard maritime route north-northeast through the South China Sea into the Taiwan Strait, passing off western Taiwan before reaching waters off nor",
+    "queried_at": "2026-12-23 19:28:36"
+  },
+  "431702000|2026-11-29|33.43,-118.15->2026-12-18|33.25,135.91": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "North Pacific Ocean (mid-transpacific transit)",
+        "lat": 27.4217,
+        "lng": -143.9284,
+        "timestamp": "2026-12-03 11:17"
+      }
+    ],
+    "features": [
+      "transpacific_crossing",
+      "california_to_japan"
+    ],
+    "route_summary": "Following departure from the southern California coast (off Los Angeles/Long Beach) on 2026-11-29, COSMOS LEADER executed a standard direct transpacific westbound crossing toward Japan, reported in the mid-Pacific Ocean on 2026-12-03, befor",
+    "queried_at": "2026-12-23 19:28:43"
+  },
+  "352001998|2026-11-07|34.15,132.9->2026-12-10|1.22,103.89": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Kobe Departure / Seto Inland Sea transit",
+        "lat": 34.1494,
+        "lng": 132.8959,
+        "timestamp": "2026-11-07 23:21"
+      },
+      {
+        "name": "Jakarta Port Call Arrival",
+        "lat": -6.1033,
+        "lng": 106.8824,
+        "timestamp": "2026-11-21 18:52"
+      },
+      {
+        "name": "Jakarta Port Call Departure",
+        "lat": -6.1033,
+        "lng": 106.8824,
+        "timestamp": "2026-11-22 23:20"
+      },
+      {
+        "name": "Port Klang Anchorage",
+        "lat": 2.8213,
+        "lng": 101.2939,
+        "timestamp": "2026-11-26 12:00"
+      },
+      {
+        "name": "Port Klang Arrival",
+        "lat": 3.0309,
+        "lng": 101.3572,
+        "timestamp": "2026-11-28 06:46"
+      },
+      {
+        "name": "Banting / Malacca Strait Transit",
+        "lat": 2.7667,
+        "lng": 101.4,
+        "timestamp": "2026-12-09 02:10"
+      }
+    ],
+    "features": [
+      "japan_to_southeast_asia",
+      "indonesia_port_call",
+      "malacca_strait",
+      "port_klang_call",
+      "singapore_anchorage"
+    ],
+    "route_summary": "Departed Japan (Seto Inland Sea/Kobe) on 2026-11-07, sailed south through East Asian waters to call at Jakarta, Indonesia (2026-11-21 to 2026-11-22). Proceeded northbound to Port Klang, Malaysia (anchoring 2026-11-26, berthed 2026-11-28 thr",
+    "queried_at": "2026-12-23 19:28:56"
+  },
+  "636020296|2026-11-07|-20.89,-40.28->2026-12-22|28.12,-15.4": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "South Atlantic Ocean off Rio de Janeiro",
+        "lat": -23.0264,
+        "lng": -41.4152,
+        "timestamp": "2026-11-20 08:21"
+      },
+      {
+        "name": "Setubal, Portugal",
+        "lat": 38.5244,
+        "lng": -8.8926,
+        "timestamp": "2026-12-15 21:44"
+      },
+      {
+        "name": "Casablanca Approach / Off Casablanca",
+        "lat": 33.7708,
+        "lng": -7.628,
+        "timestamp": "2026-12-17 02:49"
+      },
+      {
+        "name": "Casablanca, Morocco",
+        "lat": 33.6067,
+        "lng": -7.6067,
+        "timestamp": "2026-12-19 15:33"
+      }
+    ],
+    "features": [
+      "transatlantic_transit",
+      "brazil_to_iberia",
+      "setubal_port_call",
+      "casablanca_port_call",
+      "canary_islands_passage"
+    ],
+    "route_summary": "After departing Brazilian waters in mid-November 2026, the bulk carrier transited the Atlantic Ocean to Setúbal, Portugal (departed Dec 15 21:44 UTC), subsequently called at Casablanca, Morocco (Dec 17-19), and proceeded southwest toward La",
+    "queried_at": "2026-12-23 19:29:04"
+  },
+  "431660000|2026-11-09|35.51,139.94->2026-11-19|1.28,104.17": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [],
+    "features": [
+      "direct_ballast_voyage",
+      "chiba_to_singapore",
+      "open_sea_transit"
+    ],
+    "route_summary": "Between 2026-11-09 and 2026-11-19, FUJISAN MARU completed a direct 2,883 nautical mile ballast voyage at an average speed of 13.4 knots from Chiba, Japan to Singapore via the standard East Asian / South China Sea shipping lanes, with no rec",
+    "queried_at": "2026-12-23 19:29:11"
+  },
+  "352003913|2026-11-12|25.25,121.19->2026-11-15|34.13,134.99": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [],
+    "features": [
+      "east_china_sea_transit",
+      "taiwan_to_japan",
+      "kii_channel_approach"
+    ],
+    "route_summary": "The vessel completed a direct open-water transit across the East China Sea / Philippine Sea from off northern Taiwan (25.2466°N, 121.1891°E) to the Kii Channel entrance in Japan (34.1272°N, 134.9906°E) over approximately 3.5 days at typical",
+    "queried_at": "2026-12-23 19:29:20"
+  },
+  "352003913|2026-12-03|35.59,140.1->2026-12-17|22.32,114.06": {
+    "corridor": "CHINA_COAST",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Chiba / Tokyo Bay",
+        "lat": 35.5882,
+        "lng": 140.0957,
+        "timestamp": "2026-12-03 06:32"
+      },
+      {
+        "name": "Taiwan Strait / Off Kaohsiung",
+        "lat": 23.0,
+        "lng": 120.0,
+        "timestamp": "2026-12-12 12:00"
+      },
+      {
+        "name": "Hong Kong Waters",
+        "lat": 22.3186,
+        "lng": 114.0638,
+        "timestamp": "2026-12-17 06:37"
+      }
+    ],
+    "features": [
+      "japan_to_south_china",
+      "taiwan_strait_transit",
+      "hong_kong_arrival"
+    ],
+    "route_summary": "Vessel departed Tokyo Bay (Chiba area) on 2026-12-03, sailed southwest through the Philippine Sea and Taiwan Strait past Kaohsiung, arriving at Hong Kong / Pearl River approaches on 2026-12-17.",
+    "queried_at": "2026-12-23 19:29:26"
   }
 }

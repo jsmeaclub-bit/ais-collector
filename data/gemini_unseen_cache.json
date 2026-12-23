@@ -6345,5 +6345,407 @@
     ],
     "route_summary": "QUEEN ISLAND departed Damietta, Egypt on December 9, 2026, bunkered off Malta on December 14, and transited westward across the Mediterranean into Atlantic waters bound for Itaqui, Brazil with an expected arrival on December 29, 2026. No re",
     "queried_at": "2026-12-23 11:53:56"
+  },
+  "354244000": {
+    "found": true,
+    "lat": 34.316,
+    "lng": 132.473,
+    "location": "Hiroshima / Seto Inland Sea, Japan",
+    "date": "2026-12-22",
+    "destination": "JP HIJ OFF",
+    "corridor": "REGIONAL",
+    "features": [
+      "china_port_call",
+      "southeast_asia_trade",
+      "japan_domestic_regional_transit"
+    ],
+    "waypoints": [
+      {
+        "name": "Wenling Longmen, China",
+        "lat": 28.32,
+        "lng": 121.65,
+        "timestamp": "2026-11-10"
+      },
+      {
+        "name": "Tsukumi, Japan",
+        "lat": 33.08,
+        "lng": 131.87,
+        "timestamp": "2026-11-15"
+      },
+      {
+        "name": "Cebu, Philippines",
+        "lat": 10.31,
+        "lng": 123.91,
+        "timestamp": "2026-11-22"
+      },
+      {
+        "name": "Hiroshima, Japan",
+        "lat": 34.34,
+        "lng": 132.49,
+        "timestamp": "2026-12-03"
+      }
+    ],
+    "route_summary": "Vessel operates exclusively in East and Southeast Asian regional trades as a dedicated cement carrier, shuttling bulk cement cargoes between Japanese hubs (Hiroshima, Tsukumi), China (Wenling Longmen), and Southeast Asian destinations inclu",
+    "queried_at": "2026-12-23 19:22:50"
+  },
+  "354256000": {
+    "found": true,
+    "lat": 11.4267,
+    "lng": 109.615,
+    "location": "South China Sea off Vietnam / en route to Indonesia / Australia",
+    "date": "2026-12-18",
+    "destination": "BELL BAY",
+    "corridor": "REGIONAL",
+    "features": [
+      "china_port_call",
+      "southeast_asia_transit",
+      "indian_ocean_transit"
+    ],
+    "waypoints": [
+      {
+        "name": "Richards Bay",
+        "lat": -28.8,
+        "lng": 32.05,
+        "timestamp": "2026-11-05"
+      },
+      {
+        "name": "Singapore Anchorage",
+        "lat": 1.25,
+        "lng": 103.85,
+        "timestamp": "2026-11-29"
+      },
+      {
+        "name": "Tieshan / Beihai",
+        "lat": 21.58,
+        "lng": 109.52,
+        "timestamp": "2026-12-16"
+      },
+      {
+        "name": "South China Sea",
+        "lat": 11.4267,
+        "lng": 109.615,
+        "timestamp": "2026-12-18"
+      }
+    ],
+    "route_summary": "AURORA LIGHT operates as a dedicated wood chips carrier between Africa, Southeast Asia, East Asia, and Australasia. In late 2026, the vessel completed a voyage from Richards Bay (South Africa) via Singapore to Tieshan/Beihai (China), and th",
+    "queried_at": "2026-12-23 19:22:50"
+  },
+  "354263000": {
+    "found": false,
+    "lat": null,
+    "lng": null,
+    "location": "China Coast / East Asia Sea Area",
+    "date": "2026-12-22",
+    "destination": "JP SDU (Sodegaura)",
+    "corridor": "CHINA_COAST",
+    "features": [
+      "china_coast_transit",
+      "southeast_asia_port_call",
+      "japan_domestic_regional_trade"
+    ],
+    "waypoints": [
+      {
+        "name": "Map Ta Phut, Thailand",
+        "lat": 12.67,
+        "lng": 101.1393,
+        "timestamp": "2026-12-04"
+      },
+      {
+        "name": "Culao / Ho Chi Minh Area, Vietnam",
+        "lat": 0.0,
+        "lng": 0.0,
+        "timestamp": "2026-12-15"
+      },
+      {
+        "name": "China Coast (En Route to Sodegaura)",
+        "lat": 0.0,
+        "lng": 0.0,
+        "timestamp": "2026-12-22"
+      }
+    ],
+    "route_summary": "MV MIDORI operates primarily within East Asia and Southeast Asia regional trade corridors, regularly trading between ports in Japan (e.g., Oita, Sakaide, Sodegaura), Thailand (Map Ta Phut), and Vietnam (Culao / HCMC area) via the South Chin",
+    "queried_at": "2026-12-23 19:22:50"
+  },
+  "354393000": {
+    "found": true,
+    "lat": 34.68,
+    "lng": 135.2,
+    "location": "Kobe, Japan",
+    "date": "2026-12-21",
+    "destination": "JP UKB P2",
+    "corridor": "REGIONAL",
+    "features": [
+      "china_port_call",
+      "india_coast",
+      "middle_east_transit",
+      "japan_coastal"
+    ],
+    "waypoints": [
+      {
+        "name": "Duqm, Oman",
+        "lat": 19.67,
+        "lng": 57.7,
+        "timestamp": "2026-08-01"
+      },
+      {
+        "name": "Mundra, India",
+        "lat": 22.84,
+        "lng": 69.7,
+        "timestamp": "2026-08-15"
+      },
+      {
+        "name": "Singapore Strait",
+        "lat": 1.25,
+        "lng": 103.85,
+        "timestamp": "2026-10-09"
+      },
+      {
+        "name": "Naoetsu, Japan",
+        "lat": 37.18,
+        "lng": 138.25,
+        "timestamp": "2026-10-24"
+      },
+      {
+        "name": "Shanhaiguan / Qinhuangdao, China",
+        "lat": 39.97,
+        "lng": 119.78,
+        "timestamp": "2026-12-10"
+      },
+      {
+        "name": "Kobe, Japan",
+        "lat": 34.68,
+        "lng": 135.2,
+        "timestamp": "2026-12-19"
+      }
+    ],
+    "route_summary": "Operated by NYK Bulkship Partners, IWAMI trades primarily across East Asia, South East Asia, the Indian Subcontinent, and the Middle East Gulf. Recent port calls include Duqm (Oman), Mundra (India), Singapore, and Bohai Rim terminals in Chi",
+    "queried_at": "2026-12-23 19:22:50"
+  },
+  "354436000": {
+    "found": true,
+    "lat": 32.504,
+    "lng": 129.8204,
+    "location": "East China Sea / off Reihoku, Japan",
+    "date": "2026-12-18",
+    "destination": "Newcastle, Australia",
+    "corridor": "REGIONAL",
+    "features": [
+      "japan_port_call",
+      "south_africa_transit",
+      "singapore_bunkering",
+      "australia_coal_trade"
+    ],
+    "waypoints": [
+      {
+        "name": "Richards Bay",
+        "lat": -28.7961,
+        "lng": 32.0383,
+        "timestamp": "2026-11-10"
+      },
+      {
+        "name": "Singapore",
+        "lat": 1.2903,
+        "lng": 103.852,
+        "timestamp": "2026-11-30"
+      },
+      {
+        "name": "Matsuura",
+        "lat": 33.3444,
+        "lng": 129.7119,
+        "timestamp": "2026-12-12"
+      },
+      {
+        "name": "Reihoku",
+        "lat": 32.504,
+        "lng": 129.8204,
+        "timestamp": "2026-12-18"
+      }
+    ],
+    "route_summary": "Post-Panamax dry bulk carrier engaged in international bulk/coal trading between Southern Africa, Southeast Asia, East Asia (Japan), and Australia. Recent voyages include Richards Bay to Japan via Singapore bunkering, followed by departure ",
+    "queried_at": "2026-12-23 19:22:50"
+  },
+  "354437000": {
+    "found": true,
+    "lat": 38.845,
+    "lng": 118.195,
+    "location": "Bohai Sea / Approaches to Tianjin, China Coast",
+    "date": "2026-12-20",
+    "destination": "Tianjin Xingang, China",
+    "corridor": "CHINA_COAST",
+    "features": [
+      "china_port_call"
+    ],
+    "waypoints": [
+      {
+        "name": "Zhangjiagang, China",
+        "lat": 31.865,
+        "lng": 120.553,
+        "timestamp": "2026-11-29"
+      },
+      {
+        "name": "Tianjin Xingang Approaches (Bohai Sea)",
+        "lat": 38.845,
+        "lng": 118.195,
+        "timestamp": "2026-12-20"
+      }
+    ],
+    "route_summary": "DREAM SKY operates as an Ultramax bulk carrier serving global and regional dry bulk trades, recently focused on coastal China trading. Following a port call departure from Zhangjiagang on November 29, 2026, the vessel transited northwards a",
+    "queried_at": "2026-12-23 19:22:50"
+  },
+  "354479000": {
+    "found": true,
+    "lat": 34.4553,
+    "lng": 133.7581,
+    "location": "Mizushima / Japan Coast",
+    "date": "2026-12-22",
+    "destination": "FOR ORDER",
+    "corridor": "CAPE",
+    "features": [
+      "middle_east_transit",
+      "cape_detour",
+      "japan_port_call",
+      "singapore_bunker"
+    ],
+    "waypoints": [
+      {
+        "name": "Gibraltar West Anchorage",
+        "lat": 36.14,
+        "lng": -5.37,
+        "timestamp": "2026-09-07"
+      },
+      {
+        "name": "Cape of Good Hope / South Africa Coast",
+        "lat": -35.2192,
+        "lng": 19.5095,
+        "timestamp": "2026-11-10"
+      },
+      {
+        "name": "Singapore Strait",
+        "lat": 1.3024,
+        "lng": 104.3503,
+        "timestamp": "2026-11-24"
+      },
+      {
+        "name": "Mizushima Port, Japan",
+        "lat": 34.4553,
+        "lng": 133.7581,
+        "timestamp": "2026-12-04"
+      },
+      {
+        "name": "Kiire, Japan",
+        "lat": 31.37,
+        "lng": 130.55,
+        "timestamp": "2026-12-10"
+      }
+    ],
+    "route_summary": "The Panama-flagged VLCC crude carrier BRIGHT CREST regularly trades between Middle East Gulf terminals (such as Das Island and Ju'aymah) or Mediterranean export facilities (e.g. Sidi Kerir via Cape of Good Hope routings) and East Asian disc",
+    "queried_at": "2026-12-23 19:22:50"
+  },
+  "354526000": {
+    "found": true,
+    "lat": -7.6095,
+    "lng": 116.4951,
+    "location": "Flores / Bali Sea, Indonesia",
+    "date": "2026-12-21",
+    "destination": "Huanghua / Qingdao, China",
+    "corridor": "REGIONAL",
+    "features": [
+      "china_port_call",
+      "australia_china_iron_ore_route",
+      "indonesian_archipelagic_sea_lanes"
+    ],
+    "waypoints": [
+      {
+        "name": "Dampier, Australia",
+        "lat": -20.66,
+        "lng": 116.71,
+        "timestamp": "2026-12-14"
+      },
+      {
+        "name": "Lombok / Bali Sea Transit",
+        "lat": -7.6095,
+        "lng": 116.4951,
+        "timestamp": "2026-12-16"
+      },
+      {
+        "name": "Philippine Sea / EEZ",
+        "lat": 15.0,
+        "lng": 125.0,
+        "timestamp": "2026-12-21"
+      }
+    ],
+    "route_summary": "Operates as a typical Capesize dry bulk carrier trading along the Australia-to-China iron ore corridor. Regularly transits northbound from Western Australian export terminals (such as Dampier and Port Walcott) through Indonesian archipelagi",
+    "queried_at": "2026-12-23 19:22:50"
+  },
+  "354792000": {
+    "found": true,
+    "lat": -15.0,
+    "lng": 59.0,
+    "location": "Indian Ocean / East Africa / Mauritian EEZ",
+    "date": "2026-12-21",
+    "destination": "Krishnapatnam, India",
+    "corridor": "CAPE",
+    "features": [
+      "cape_detour",
+      "india_coast",
+      "china_port_call"
+    ],
+    "waypoints": [
+      {
+        "name": "Ponta da Madeira, Brazil",
+        "lat": -2.56,
+        "lng": -44.37,
+        "timestamp": "2026-11-21"
+      },
+      {
+        "name": "Indian Ocean (Mauritian EEZ / East Africa)",
+        "lat": -15.0,
+        "lng": 59.0,
+        "timestamp": "2026-12-21"
+      },
+      {
+        "name": "Krishnapatnam, India",
+        "lat": 14.25,
+        "lng": 80.13,
+        "timestamp": "2026-12-26"
+      }
+    ],
+    "route_summary": "AOM MARTA is a Capesize bulk carrier operating in global dry bulk trades. Following departures from Ponta da Madeira, Brazil, the vessel rounded the Cape of Good Hope across the South Atlantic into the Indian Ocean heading northeast toward ",
+    "queried_at": "2026-12-23 19:22:50"
+  },
+  "354845000": {
+    "found": true,
+    "lat": 19.3655,
+    "lng": 105.8729,
+    "location": "Gulf of Tonkin / Nghi Son Anchorage, Vietnam",
+    "date": "2026-12-21",
+    "destination": "NGHISON P/S",
+    "corridor": "REGIONAL",
+    "features": [
+      "vietnam_coastal_trade",
+      "regional_cement_distribution"
+    ],
+    "waypoints": [
+      {
+        "name": "Hiep Phuoc / Ho Chi Minh City",
+        "lat": 10.648,
+        "lng": 106.745,
+        "timestamp": "2026-12-18"
+      },
+      {
+        "name": "Off Vung Tau / South China Sea",
+        "lat": 10.328,
+        "lng": 107.607,
+        "timestamp": "2026-12-18"
+      },
+      {
+        "name": "Nghi Son Anchorage",
+        "lat": 19.3655,
+        "lng": 105.8729,
+        "timestamp": "2026-12-21"
+      }
+    ],
+    "route_summary": "CONFIDENCE operates as a specialized cement shuttle carrier running regular dedicated coastal routes within Vietnam and East/Southeast Asia, predominantly trading between northern production/loading hubs (Nghi Son) and southern terminals (H",
+    "queried_at": "2026-12-23 19:22:50"
   }
 }
