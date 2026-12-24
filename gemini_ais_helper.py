@@ -21,7 +21,23 @@ except ImportError:
         HAS_GENAI = False
 
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY")
-GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.8-flash")
+GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "auto")
+
+# Search Grounding + JSON生成に適さない特化モデルを自動除外するキーワード
+_EXCLUDED_MODEL_KEYWORDS = (
+    "omni", "transcribe", "tts", "audio", "speech", "live",
+    "image", "banana", "imagen", "veo", "video", "lyria", "music",
+    "embedding", "aqa", "robotics", "computer-use", "gemma",
+    "learnlm", "medlm", "vision", "lite", "1.0", "1.5", "2.0"
+)
+_FALLBACK_TEXT_FLASH_MODELS = [
+    "gemini-3.8-flash",
+    "gemini-3.6-flash",
+    "gemini-3.5-flash",
+    "gemini-3-flash-preview",
+    "gemini-2.5-flash",
+]
+_RESOLVED_GEMINI_MODELS = None
 GEMINI_MAX_QUERIES_PER_RUN = int(os.environ.get("GEMINI_MAX_QUERIES_PER_RUN", "25"))
 GEMINI_UNSEEN_COUNT_PER_RUN = int(os.environ.get("GEMINI_UNSEEN_COUNT_PER_RUN", "0"))
 GEMINI_UNSEEN_COOLDOWN_DAYS = int(os.environ.get("GEMINI_UNSEEN_COOLDOWN_DAYS", "7"))
@@ -82,16 +98,115 @@ def route_length_nm(coords):
 def get_queries_count():
     return _GEMINI_QUERIES_THIS_RUN
 
-def _build_gemini_config():
+def _score_text_flash_model(model_id):
+    """
+    Search Grounding 用の標準テキスト Flash モデルを優先度スコア化する。
+    omni / transcribe / lite 等の非対象モデルは None を返す。
+    """
+    m = model_id.lower().strip()
+    if m.startswith("models/"):
+        m = m[len("models/"):]
+    if not m.startswith("gemini-"):
+        return None
+    for bad in _EXCLUDED_MODEL_KEYWORDS:
+        if bad in m:
+            return None
+    # 標準の flash 系を最優先（pro はコスト・速度面で次点）
+    is_flash = "flash" in m
+    is_pro = "pro" in m
+    is_helium = "helium" in m
+    if not (is_flash or is_pro or is_helium):
+        return None
+    ver_match = re.search(r"gemini-(\d+)(?:\.(\d+))?", m)
+    if ver_match:
+        major = int(ver_match.group(1))
+        minor = int(ver_match.group(2) or 0)
+    elif is_helium:
+        major, minor = 4, 0
+    else:
+        return None
+    if major < 2 or (major == 2 and minor < 5):
+        return None
+    tier_bonus = 20 if (is_flash or is_helium) else 5
+    stable_bonus = 0 if ("preview" in m or "exp" in m) else 3
+    latest_penalty = -2 if m.endswith("-latest") else 0
+    return (major * 100 + minor * 10 + tier_bonus + stable_bonus + latest_penalty, m)
+
+def _resolve_candidate_models(client):
+    global _RESOLVED_GEMINI_MODELS
+    if _RESOLVED_GEMINI_MODELS:
+        return _RESOLVED_GEMINI_MODELS
+    configured = str(GEMINI_MODEL or "auto").strip()
+    candidates = []
+    # 明示指定がある場合でも、omni/transcribe 等の誤指定でなければ先頭候補にしつつ自動リストも後続に並べる
+    if configured and configured.lower() != "auto":
+        chk = _score_text_flash_model(configured)
+        if chk is not None:
+            candidates.append(chk[1])
+        else:
+            print(f"[WARN][GEMINI_AIS] 指定モデル '{configured}' はWeb検索補完に不向きなため自動選択へ切替えます", flush=True)
+    scored = []
+    try:
+        for m_obj in client.models.list():
+            name = getattr(m_obj, "name", "") or ""
+            actions = getattr(m_obj, "supported_actions", None)
+            if actions and isinstance(actions, (list, tuple, set)):
+                act_l = {str(a).lower() for a in actions}
+                if act_l and not any("generatecontent" in a for a in act_l):
+                    continue
+            sc = _score_text_flash_model(name)
+            if sc is not None:
+                scored.append(sc)
+        scored.sort(key=lambda x: x[0], reverse=True)
+        for _, m_id in scored:
+            if m_id not in candidates:
+                candidates.append(m_id)
+    except Exception as e:
+        print(f"[WARN][GEMINI_AIS] モデル一覧の自動取得失敗 (フォールバック候補を使用): {e}", flush=True)
+    for fb in _FALLBACK_TEXT_FLASH_MODELS:
+        if fb not in candidates:
+            candidates.append(fb)
+    _RESOLVED_GEMINI_MODELS = candidates
+    print(f"[INFO][GEMINI_AIS] 使用モデル自動選択: primary={_RESOLVED_GEMINI_MODELS[0]} (候補={_RESOLVED_GEMINI_MODELS[:4]})", flush=True)
+    return _RESOLVED_GEMINI_MODELS
+
+def _build_gemini_config(model_name=None):
     tools = [genai_types.Tool(google_search=genai_types.GoogleSearch())]
-    model_l = str(GEMINI_MODEL).lower()
-    if model_l.startswith("gemini-3") or model_l.startswith("gemini-4"):
+    model_l = str(model_name or GEMINI_MODEL).lower()
+    if model_l.startswith("gemini-3") or model_l.startswith("gemini-4") or "helium" in model_l:
         try:
             t_cfg = genai_types.ThinkingConfig(thinking_level="LOW")
             return genai_types.GenerateContentConfig(tools=tools, thinking_config=t_cfg)
         except Exception:
             return genai_types.GenerateContentConfig(tools=tools)
     return genai_types.GenerateContentConfig(tools=tools, temperature=0.0)
+
+def _generate_content_with_fallback(client, prompt):
+    global _RESOLVED_GEMINI_MODELS
+    models = list(_resolve_candidate_models(client))
+    last_err = None
+    for idx, m_name in enumerate(models[:4]):
+        try:
+            resp = client.models.generate_content(
+                model=m_name,
+                contents=prompt,
+                config=_build_gemini_config(m_name),
+            )
+            if idx > 0:
+                # 失敗した先頭モデルを後ろへ回し、次回以降は成功したモデルを優先
+                _RESOLVED_GEMINI_MODELS = [m_name] + [x for x in models if x != m_name]
+                print(f"[INFO][GEMINI_AIS] フォールバック成功: 優先モデルを {m_name} に更新", flush=True)
+            return resp
+        except Exception as e:
+            last_err = e
+            err_s = str(e).lower()
+            if any(k in err_s for k in ("not found", "404", "unsupported", "not supported", "invalid", "permission", "400", "deprecate")):
+                print(f"[WARN][GEMINI_AIS] モデル {m_name} 非対応/エラーのため次候補へ切替: {e}", flush=True)
+                continue
+            raise
+    if last_err:
+        raise last_err
+    return None
 
 def _can_query_gemini():
     return bool(HAS_GENAI and GEMINI_API_KEY and _GEMINI_QUERIES_THIS_RUN < GEMINI_MAX_QUERIES_PER_RUN)
@@ -291,11 +406,7 @@ def query_gemini_sparse_waypoints(mmsi, ship_info, t1, p1, t2, p2, prev_dest, cu
         f'"route_summary": "concise summary of observed route"}}'
     )
     try:
-        resp = client.models.generate_content(
-            model=GEMINI_MODEL,
-            contents=prompt,
-            config=_build_gemini_config(),
-        )
+        resp = _generate_content_with_fallback(client, prompt)
         parsed = _extract_json_object(getattr(resp, "text", ""))
         if not isinstance(parsed, dict):
             parsed = {"corridor": "UNKNOWN", "confidence": "low", "waypoints": [], "features": [], "route_summary": "unparsed"}
@@ -386,11 +497,7 @@ def search_unseen_vessels_fixed(
             f'"route_summary": "concise summary of route, long-haul/China port calls, and operating pattern"}}'
         )
         try:
-            resp = client.models.generate_content(
-                model=GEMINI_MODEL,
-                contents=prompt,
-                config=_build_gemini_config(),
-            )
+            resp = _generate_content_with_fallback(client, prompt)
             parsed = _extract_json_object(getattr(resp, "text", "")) or {}
             found = bool(parsed.get("found"))
             lat_v = parsed.get("lat")
@@ -468,22 +575,72 @@ def reroute_via_northern_sea_route(p1, p2, query_searoute_fn, subdivide_fn, cros
             combined.append(list(b_pt))
     return combined if len(combined) >= 2 else None
 
-def should_divert_to_nsr(base_coords, p1, p2, time_diff_hrs, nsr_builder_fn):
-    if not time_diff_hrs or time_diff_hrs < 144.0:
+def is_arctic_nsr_candidate_vessel(ship_info=None, gemini_rec=None):
+    """
+    船主・運航者・船名や Gemini 検索結果から北極海航路(NSR / Yamal / Sabetta / Arc7)関連船か判定する。
+    """
+    info = ship_info or {}
+    meta_blob = " ".join([
+        str(info.get("name", "")),
+        str(info.get("owner", "")),
+        str(info.get("operator", "")),
+        str(info.get("type", "")),
+    ]).upper()
+    arctic_keywords = (
+        "ARCTIC", "YAMAL", "SABETTA", "NSR", "MURMANSK", "ARC7",
+        "URVANTSEV", "ZUBOV", " VIZE", "SHOKALSKY", "DAVYDOV",
+        "VORONIN", "MALYGIN", "SEDOV", "BRUSILOV", "LAPTEV", "VILKITSKY",
+    )
+    if any(k in meta_blob for k in arctic_keywords):
+        return True
+    if gemini_rec and isinstance(gemini_rec, dict):
+        if str(gemini_rec.get("corridor", "")).upper() == "NSR":
+            return True
+        g_blob = (
+            str(gemini_rec.get("route_summary", "")) + " " +
+            " ".join(str(f) for f in (gemini_rec.get("features") or [])) + " " +
+            " ".join(str((w or {}).get("name", "")) for w in (gemini_rec.get("waypoints") or []))
+        ).upper()
+        if any(k in g_blob for k in ("SABETTA", "YAMAL", "NORTHERN SEA ROUTE", "ARCTIC", "BERING", "MURMANSK", "NSR")):
+            return True
+    return False
+
+def should_divert_to_nsr(base_coords, p1, p2, time_diff_hrs, nsr_builder_fn, ship_info=None, prev_vec=None, next_vec=None, gemini_rec=None):
+    if not time_diff_hrs or time_diff_hrs < 120.0:
         return False
-    high_lat_asia = (p1[0] >= 44.0 and (p1[1] >= 135.0 or p1[1] <= -160.0)) or \
-                    (p2[0] >= 44.0 and (p2[1] >= 135.0 or p2[1] <= -160.0))
-    high_lat_euro = (p1[0] >= 42.0 and -15.0 <= p1[1] <= 40.0) or \
-                    (p2[0] >= 42.0 and -15.0 <= p2[1] <= 40.0)
-    if not (high_lat_asia and high_lat_euro):
+    is_p1_asia = (p1[0] >= 18.0 and (p1[1] >= 105.0 or p1[1] <= -160.0))
+    is_p2_asia = (p2[0] >= 18.0 and (p2[1] >= 105.0 or p2[1] <= -160.0))
+    is_p1_euro = (p1[0] >= 42.0 and -15.0 <= p1[1] <= 45.0)
+    is_p2_euro = (p2[0] >= 42.0 and -15.0 <= p2[1] <= 45.0)
+    if not ((is_p1_asia and is_p2_euro) or (is_p2_asia and is_p1_euro)):
         return False
-    base_nm = route_length_nm(base_coords) if base_coords else haversine_nm(p1, p2) * 1.35
-    if (base_nm / time_diff_hrs) >= 17.0:
+
+    arctic_hint = is_arctic_nsr_candidate_vessel(ship_info=ship_info, gemini_rec=gemini_rec)
+    euro_pt = p2 if is_p2_euro else p1
+    asia_pt = p1 if is_p1_asia else p2
+    # 欧州側がノルウェー海・バレンツ海圏(58N以北)、または欧州到着直後に高緯度北上中、またはアジア側サハリン以北(44N以北)
+    euro_arctic_approach = (
+        euro_pt[0] >= 58.0 or
+        (is_p2_euro and next_vec is not None and euro_pt[0] >= 42.5 and next_vec[0] > 1.2) or
+        (is_p1_euro and prev_vec is not None and euro_pt[0] >= 42.5 and prev_vec[0] < -1.2)
+    )
+    high_lat_asia = asia_pt[0] >= 44.0
+
+    if arctic_hint:
         nsr_path = nsr_builder_fn(p1, p2)
         if nsr_path:
             nsr_spd = route_length_nm(nsr_path) / time_diff_hrs
-            if 8.0 <= nsr_spd <= 20.5:
+            if 5.5 <= nsr_spd <= 21.5:
                 return True
+
+    if high_lat_asia and is_p1_euro or (high_lat_asia and is_p2_euro):
+        base_nm = route_length_nm(base_coords) if base_coords else haversine_nm(p1, p2) * 1.35
+        if (base_nm / time_diff_hrs) >= 16.5 or euro_arctic_approach:
+            nsr_path = nsr_builder_fn(p1, p2)
+            if nsr_path:
+                nsr_spd = route_length_nm(nsr_path) / time_diff_hrs
+                if 7.5 <= nsr_spd <= 20.5:
+                    return True
     return False
 
 def build_route_from_gemini_guidance(
@@ -491,9 +648,13 @@ def build_route_from_gemini_guidance(
     port_approach_fn, interpolate_leg_fn, cape_reroute_fn, nsr_reroute_fn,
     max_speed_knots=26.0, mmsi="UNKNOWN"
 ):
-    if not gemini_rec or gemini_rec.get("confidence") == "low":
+    if not gemini_rec:
         return None
-    corridor = gemini_rec.get("corridor", "UNKNOWN")
+    corridor = str(gemini_rec.get("corridor", "UNKNOWN")).upper()
+    if is_arctic_nsr_candidate_vessel(gemini_rec=gemini_rec):
+        corridor = "NSR"
+    if gemini_rec.get("confidence") == "low" and corridor not in ("NSR", "CAPE"):
+        return None
     raw_wps = gemini_rec.get("waypoints") or []
     valid_wps = []
     for wp in raw_wps:
