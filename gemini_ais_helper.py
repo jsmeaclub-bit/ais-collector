@@ -23,7 +23,7 @@ except ImportError:
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY")
 GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.8-flash")
 GEMINI_MAX_QUERIES_PER_RUN = int(os.environ.get("GEMINI_MAX_QUERIES_PER_RUN", "25"))
-GEMINI_UNSEEN_COUNT_PER_RUN = int(os.environ.get("GEMINI_UNSEEN_COUNT_PER_RUN", "10"))
+GEMINI_UNSEEN_COUNT_PER_RUN = int(os.environ.get("GEMINI_UNSEEN_COUNT_PER_RUN", "0"))
 GEMINI_UNSEEN_COOLDOWN_DAYS = int(os.environ.get("GEMINI_UNSEEN_COOLDOWN_DAYS", "7"))
 
 GEMINI_GAP_CACHE_FILE = os.path.join("data", "gemini_gap_cache.json")
@@ -372,18 +372,18 @@ def search_unseen_vessels_fixed(
         _GEMINI_QUERIES_THIS_RUN += 1
         searched_cnt += 1
         prompt = (
-            f"Search public AIS tracking records, port call histories, and maritime reports for vessel "
+            f"Search public terrestrial AIS records, port call histories, and coastal/strait/canal reports for vessel "
             f"'{ship_name}' (MMSI: {mmsi}, IMO: {imo_no}, Type: {ship_type}).\n"
-            f"Find the most recent publicly reported position or port call AND summarize route characteristics "
-            f"(especially transits or port calls in low-coverage areas like China, Russia/Arctic NSR, India, or the Middle East).\n"
+            f"Focus on coastal/port/strait/canal observations within terrestrial AIS coverage (rather than mid-ocean satellite positions) "
+            f"AND summarize route characteristics (especially long-haul corridors, China port calls, Arctic NSR, or canal/strait transits).\n"
             f"Do NOT fabricate coordinates if not found in search results.\n"
             f"Respond ONLY with valid JSON:\n"
-            f'{{"found": true/false, "lat": 0.0, "lng": 0.0, "location": "port or sea area", '
+            f'{{"found": true/false, "lat": 0.0, "lng": 0.0, "location": "coastal port, strait, or anchorage", '
             f'"date": "YYYY-MM-DD", "destination": "", '
             f'"corridor": "NSR" | "CAPE" | "SUEZ" | "PANAMA" | "CHINA_COAST" | "INDIA_ME" | "REGIONAL" | "UNKNOWN", '
-            f'"features": ["tags_like_china_port_call_or_arctic_nsr_or_cape_detour_or_middle_east_transit_or_india_coast"], '
+            f'"features": ["tags_like_china_port_call_or_long_haul_corridor_or_arctic_nsr_or_cape_detour_or_strait_transit"], '
             f'"waypoints": [{{"name": "port or strait", "lat": 0.0, "lng": 0.0, "timestamp": "YYYY-MM-DD"}}], '
-            f'"route_summary": "concise summary of route and operating pattern"}}'
+            f'"route_summary": "concise summary of route, long-haul/China port calls, and operating pattern"}}'
         )
         try:
             resp = client.models.generate_content(
@@ -469,7 +469,7 @@ def reroute_via_northern_sea_route(p1, p2, query_searoute_fn, subdivide_fn, cros
     return combined if len(combined) >= 2 else None
 
 def should_divert_to_nsr(base_coords, p1, p2, time_diff_hrs, nsr_builder_fn):
-    if not time_diff_hrs or time_diff_hrs < 180.0:
+    if not time_diff_hrs or time_diff_hrs < 144.0:
         return False
     high_lat_asia = (p1[0] >= 44.0 and (p1[1] >= 135.0 or p1[1] <= -160.0)) or \
                     (p2[0] >= 44.0 and (p2[1] >= 135.0 or p2[1] <= -160.0))
@@ -478,11 +478,11 @@ def should_divert_to_nsr(base_coords, p1, p2, time_diff_hrs, nsr_builder_fn):
     if not (high_lat_asia and high_lat_euro):
         return False
     base_nm = route_length_nm(base_coords) if base_coords else haversine_nm(p1, p2) * 1.35
-    if (base_nm / time_diff_hrs) >= 19.2:
+    if (base_nm / time_diff_hrs) >= 17.0:
         nsr_path = nsr_builder_fn(p1, p2)
         if nsr_path:
             nsr_spd = route_length_nm(nsr_path) / time_diff_hrs
-            if 9.5 <= nsr_spd <= 19.5:
+            if 8.0 <= nsr_spd <= 20.5:
                 return True
     return False
 
