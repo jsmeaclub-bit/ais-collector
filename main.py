@@ -25,7 +25,6 @@ from gemini_ais_helper import (
   query_gemini_route_error_fallback,
   try_known_canal_shortcut,
   query_gemini_suez_verification,
-  search_unseen_vessels_fixed,
   reroute_via_northern_sea_route,
   should_divert_to_nsr,
   build_route_from_gemini_guidance,
@@ -163,14 +162,14 @@ def split_coords_at_dateline(coords):
     return []
   unwrapped = unwrap_coords(coords)
   parts = []
-  curr = [[round(unwrapped[0][0], 5), round(wrap_lng(unwrapped[0][1]), 5)]]
+  curr = [[round(unwrapped[0][0], 4), round(wrap_lng(unwrapped[0][1]), 4)]]
   for i in range(1, len(unwrapped)):
     (a_lat, a_lng) = unwrapped[i - 1]
     (b_lat, b_lng) = unwrapped[i]
     k_a = math.floor((a_lng + 180.0) / 360.0)
     k_b = math.floor((b_lng + 180.0) / 360.0)
     if k_a == k_b:
-      curr.append([round(b_lat, 5), round(wrap_lng(b_lng), 5)])
+      curr.append([round(b_lat, 4), round(wrap_lng(b_lng), 4)])
     else:
       step = 1 if k_b > k_a else -1
       curr_k = k_a
@@ -183,12 +182,12 @@ def split_coords_at_dateline(coords):
           cross_lat = (a_lat + b_lat) * 0.5
         exit_lng = 180.0 if step > 0 else -180.0
         enter_lng = -180.0 if step > 0 else 180.0
-        curr.append([round(cross_lat, 5), exit_lng])
+        curr.append([round(cross_lat, 4), exit_lng])
         if len(curr) >= 2:
           parts.append(curr)
-        curr = [[round(cross_lat, 5), enter_lng]]
+        curr = [[round(cross_lat, 4), enter_lng]]
         curr_k += step
-      curr.append([round(b_lat, 5), round(wrap_lng(b_lng), 5)])
+      curr.append([round(b_lat, 4), round(wrap_lng(b_lng), 4)])
   if len(curr) >= 2:
     parts.append(curr)
   return parts
@@ -1482,8 +1481,11 @@ def reroute_via_cape_of_good_hope(p1, p2):
     return leg1 + leg2[1:]
   return None
 
-def should_divert_suez_to_cape(suez_coords, p1, p2, time_diff_hrs=None, prev_vec=None, next_vec=None):
+def should_divert_suez_to_cape(suez_coords, p1, p2, time_diff_hrs=None, prev_vec=None, next_vec=None, confirmed_suez=False):
+  # ポートサイド・スエズ湾・アカバ・紅海内に実測AIS端点がある区間（例: HELIOS LEADER のポートサイド<->アカバ）はそのまま維持
   if is_in_red_sea_or_suez_endpoint(p1) or is_in_red_sea_or_suez_endpoint(p2):
+    return False
+  if confirmed_suez:
     return False
   if not route_transits_suez_or_red_sea(suez_coords):
     return False
@@ -1493,12 +1495,21 @@ def should_divert_suez_to_cape(suez_coords, p1, p2, time_diff_hrs=None, prev_vec
   if p1[1] > 60.0 and p2[1] < 30.0 and (next_vec is not None):
     if p2[0] < 37.5 and p2[1] < 0.0 and (next_vec[1] > 0.4):
       return True
-  if time_diff_hrs and time_diff_hrs > 240.0:
+  # 紅海・スエズ内に実測点が1つもない東西長距離空白区間は、GeminiでSUEZ通航と確認されない限り原則喜望峰迂回を優先
+  crosses_east_west = (p1[1] < 31.5 and p2[1] > 45.0) or (p1[1] > 45.0 and p2[1] < 31.5)
+  if crosses_east_west:
+    if not time_diff_hrs or time_diff_hrs <= 0:
+      return True
+    cape_est_nm = haversine_nm(p1, CAPE_GOOD_HOPE) + haversine_nm(CAPE_GOOD_HOPE, p2)
+    cape_spd = cape_est_nm * 1.08 / time_diff_hrs
+    if cape_spd <= 23.5:
+      return True
+  if time_diff_hrs and time_diff_hrs >= 144.0:
     suez_nm = route_length_nm(suez_coords)
     suez_spd = suez_nm / time_diff_hrs
     cape_est_nm = haversine_nm(p1, CAPE_GOOD_HOPE) + haversine_nm(CAPE_GOOD_HOPE, p2)
-    cape_spd = cape_est_nm * 1.12 / time_diff_hrs
-    if suez_spd < 11.8 and 11.0 <= cape_spd <= 22.0:
+    cape_spd = cape_est_nm * 1.10 / time_diff_hrs
+    if suez_spd < 15.5 and 7.5 <= cape_spd <= 23.0:
       return True
   return False
 
@@ -1809,7 +1820,7 @@ def diagnose_route_failure(p1, p2):
     return ('E_DETOUR_LIMIT', f'迂回倍率超過 ({route_nm / straight_nm:.1f}倍)')
   return ('E_NO_VALID_ROUTE', '全候補ルートがスコア条件未満')
 
-def interpolate_sea_route_linear(p1, p2, time_diff_hrs=None, is_port_route=False, prev_speed=0.0, mmsi='UNKNOWN', prev_vec=None, next_vec=None, error_out=None):
+def interpolate_sea_route_linear(p1, p2, time_diff_hrs=None, is_port_route=False, prev_speed=0.0, mmsi='UNKNOWN', prev_vec=None, next_vec=None, error_out=None, ship_info=None, gemini_rec=None, confirmed_suez=False):
   global _ROUTE_CACHE_DIRTY
   cache_key = f"{round(p1[0], 3)},{round(p1[1], 3)}->{round(p2[0], 3)},{round(p2[1], 3)}|{('P' if is_port_route else 'S')}"
   if cache_key in _PERSISTENT_ROUTE_CACHE:
@@ -1819,12 +1830,12 @@ def interpolate_sea_route_linear(p1, p2, time_diff_hrs=None, is_port_route=False
     _PERSISTENT_ROUTE_CACHE[cache_key] = base_res
     _ROUTE_CACHE_DIRTY = True
   nsr_builder = lambda a, b, extra_waypoints=None: reroute_via_northern_sea_route(a, b, query_valid_searoute, subdivide_long_segments, route_crosses_land, extra_waypoints=extra_waypoints)
-  if base_res and (not is_port_route) and should_divert_to_nsr(base_res, p1, p2, time_diff_hrs, nsr_builder):
+  if base_res and (not is_port_route) and should_divert_to_nsr(base_res, p1, p2, time_diff_hrs, nsr_builder, ship_info=ship_info, prev_vec=prev_vec, next_vec=next_vec, gemini_rec=gemini_rec):
     nsr_res = nsr_builder(p1, p2)
     if nsr_res and len(nsr_res) >= 2:
       print(f'[INFO] 北極海航路(NSR)を適用: MMSI={mmsi} | ({p1[0]:.2f},{p1[1]:.2f})->({p2[0]:.2f},{p2[1]:.2f})', flush=True)
       base_res = nsr_res
-  elif base_res and (not is_port_route) and should_divert_suez_to_cape(base_res, p1, p2, time_diff_hrs=time_diff_hrs, prev_vec=prev_vec, next_vec=next_vec):
+  elif base_res and (not is_port_route) and should_divert_suez_to_cape(base_res, p1, p2, time_diff_hrs=time_diff_hrs, prev_vec=prev_vec, next_vec=next_vec, confirmed_suez=confirmed_suez):
     cape_key = f'{round(p1[0], 3)},{round(p1[1], 3)}->{round(p2[0], 3)},{round(p2[1], 3)}|CAPE'
     if cape_key in _PERSISTENT_ROUTE_CACHE:
       cape_res = _PERSISTENT_ROUTE_CACHE[cape_key]
@@ -2172,9 +2183,11 @@ def update_history_and_generate_tracks(live_ships, master_map, existing_latest, 
                 break
       else:
         interpolated = None
+        ship_meta = master_map.get(mmsi, {})
+        gemini_rec = None
         sparse_zones = detect_sparse_regions_between(prev_p, curr_p, time_diff_hrs)
         if sparse_zones:
-          gemini_rec = query_gemini_sparse_waypoints(mmsi, master_map.get(mmsi, {}), prev_t, prev_p, curr_t, curr_p, prev_d, curr_d, sparse_zones)
+          gemini_rec = query_gemini_sparse_waypoints(mmsi, ship_meta, prev_t, prev_p, curr_t, curr_p, prev_d, curr_d, sparse_zones)
           if gemini_rec:
             nsr_fn = lambda a, b, extra_waypoints=None: reroute_via_northern_sea_route(a, b, query_valid_searoute, subdivide_long_segments, route_crosses_land, extra_waypoints=extra_waypoints)
             leg_fn = lambda a, b: interpolate_sea_route_linear(a, b, is_port_route=True, mmsi=mmsi)
@@ -2184,22 +2197,55 @@ def update_history_and_generate_tracks(live_ships, master_map, existing_latest, 
               curr_protect = True
               curr_searoute = True
               gemini_assisted_legs += 1
+        confirmed_suez_by_gemini = bool(
+            gemini_rec and gemini_rec.get('corridor') == 'SUEZ' and gemini_rec.get('confidence') in ('high', 'medium')
+        )
         if not interpolated:
           err_info = {}
-          interpolated = interpolate_sea_route_linear(prev_p, curr_p, time_diff_hrs=time_diff_hrs, prev_speed=prev_s, mmsi=mmsi, prev_vec=prev_vec, next_vec=next_vec, error_out=err_info)
-          # スエズ運河・紅海通過ルート案になった場合、Gemini API で当該船の実績を個別照会して補完
-          if interpolated and (not sparse_zones) and route_transits_suez_or_red_sea(interpolated) and (not is_in_red_sea_or_suez_endpoint(prev_p)) and (not is_in_red_sea_or_suez_endpoint(curr_p)):
-            suez_rec = query_gemini_suez_verification(mmsi, master_map.get(mmsi, {}), prev_t, prev_p, curr_t, curr_p, prev_dest=prev_d, curr_dest=curr_d)
-            if suez_rec and suez_rec.get('corridor') != 'SUEZ':
+          # スエズ通過の可能性がある区間が未照会なら先に個別照会して実績回廊(SUEZ/CAPE/NSR)を確認
+          if (not gemini_rec) and (not is_in_red_sea_or_suez_endpoint(prev_p)) and (not is_in_red_sea_or_suez_endpoint(curr_p)):
+            prelim_cross = (prev_p[1] < 31.5 and curr_p[1] > 45.0) or (prev_p[1] > 45.0 and curr_p[1] < 31.5)
+            if prelim_cross:
+              gemini_rec = query_gemini_suez_verification(mmsi, ship_meta, prev_t, prev_p, curr_t, curr_p, prev_dest=prev_d, curr_dest=curr_d)
+              confirmed_suez_by_gemini = bool(
+                  gemini_rec and gemini_rec.get('corridor') == 'SUEZ' and gemini_rec.get('confidence') in ('high', 'medium')
+              )
+              if gemini_rec and gemini_rec.get('corridor') != 'SUEZ':
+                nsr_fn = lambda a, b, extra_waypoints=None: reroute_via_northern_sea_route(a, b, query_valid_searoute, subdivide_long_segments, route_crosses_land, extra_waypoints=extra_waypoints)
+                leg_fn = lambda a, b: interpolate_sea_route_linear(a, b, is_port_route=True, mmsi=mmsi)
+                suez_alt_route = build_route_from_gemini_guidance(prev_p, curr_p, time_diff_hrs, gemini_rec, get_port_approach_point, leg_fn, reroute_via_cape_of_good_hope, nsr_fn, max_speed_knots=MAX_GENERAL_SPEED_KNOTS, mmsi=mmsi)
+                if suez_alt_route:
+                  interpolated = finalize_endpoints(suez_alt_route, prev_p, curr_p)
+                  curr_protect = True
+                  curr_searoute = True
+                  gemini_assisted_legs += 1
+                  print(f"[INFO][GEMINI_SUEZ_VERIFY] MMSI={mmsi} スエズ案を {gemini_rec.get('corridor')} へ補正", flush=True)
+          if not interpolated:
+            interpolated = interpolate_sea_route_linear(prev_p, curr_p, time_diff_hrs=time_diff_hrs, prev_speed=prev_s, mmsi=mmsi, prev_vec=prev_vec, next_vec=next_vec, error_out=err_info, ship_info=ship_meta, gemini_rec=gemini_rec, confirmed_suez=confirmed_suez_by_gemini)
+          # sparse_zonesの有無にかかわらず、紅海端点がなくスエズ通過案が残った場合の最終検証・迂回フォールバック
+          if interpolated and route_transits_suez_or_red_sea(interpolated) and (not is_in_red_sea_or_suez_endpoint(prev_p)) and (not is_in_red_sea_or_suez_endpoint(curr_p)) and (not confirmed_suez_by_gemini):
+            suez_rec = gemini_rec or query_gemini_suez_verification(mmsi, ship_meta, prev_t, prev_p, curr_t, curr_p, prev_dest=prev_d, curr_dest=curr_d)
+            suez_confirmed = bool(suez_rec and suez_rec.get('corridor') == 'SUEZ' and suez_rec.get('confidence') in ('high', 'medium'))
+            if not suez_confirmed:
               nsr_fn = lambda a, b, extra_waypoints=None: reroute_via_northern_sea_route(a, b, query_valid_searoute, subdivide_long_segments, route_crosses_land, extra_waypoints=extra_waypoints)
               leg_fn = lambda a, b: interpolate_sea_route_linear(a, b, is_port_route=True, mmsi=mmsi)
-              suez_alt_route = build_route_from_gemini_guidance(prev_p, curr_p, time_diff_hrs, suez_rec, get_port_approach_point, leg_fn, reroute_via_cape_of_good_hope, nsr_fn, max_speed_knots=MAX_GENERAL_SPEED_KNOTS, mmsi=mmsi)
+              suez_alt_route = None
+              if suez_rec:
+                suez_alt_route = build_route_from_gemini_guidance(prev_p, curr_p, time_diff_hrs, suez_rec, get_port_approach_point, leg_fn, reroute_via_cape_of_good_hope, nsr_fn, max_speed_knots=MAX_GENERAL_SPEED_KNOTS, mmsi=mmsi)
+              if not suez_alt_route:
+                if should_divert_to_nsr(interpolated, prev_p, curr_p, time_diff_hrs, nsr_fn, ship_info=ship_meta, prev_vec=prev_vec, next_vec=next_vec, gemini_rec=suez_rec):
+                  suez_alt_route = nsr_fn(prev_p, curr_p)
+                else:
+                  cape_cand = reroute_via_cape_of_good_hope(prev_p, curr_p)
+                  if cape_cand and ((not time_diff_hrs) or time_diff_hrs <= 0 or (route_length_nm(cape_cand) / time_diff_hrs <= MAX_GENERAL_SPEED_KNOTS)):
+                    suez_alt_route = cape_cand
               if suez_alt_route:
                 interpolated = finalize_endpoints(suez_alt_route, prev_p, curr_p)
                 curr_protect = True
                 curr_searoute = True
                 gemini_assisted_legs += 1
-                print(f"[INFO][GEMINI_SUEZ_VERIFY] MMSI={mmsi} スエズ案を {suez_rec.get('corridor')} へ補正", flush=True)
+                corr_lbl = (suez_rec or {}).get('corridor', 'CAPE/NSR')
+                print(f"[INFO][GEMINI_SUEZ_VERIFY] MMSI={mmsi} 未確認スエズ案を {corr_lbl} 迂回へ補正", flush=True)
           if not interpolated and err_info.get('code') in ('E_LAND_CROSS', 'E_NO_VALID_ROUTE'):
             gemini_err_rec = query_gemini_route_error_fallback(mmsi, master_map.get(mmsi, {}), prev_t, prev_p, curr_t, curr_p, err_info['code'], prev_dest=prev_d, curr_dest=curr_d)
             if gemini_err_rec:
@@ -2248,9 +2294,9 @@ def update_history_and_generate_tracks(live_ships, master_map, existing_latest, 
       else:
         sub_sampled = raw_coords
       de_spiked = remove_d_spikes(sub_sampled, protect_turns=protect_turns, use_buffer=not has_searoute)
-      smoothed = smooth_path_chaikin(de_spiked, iterations=4, max_step_deg=1.5)
+      smoothed = smooth_path_chaikin(de_spiked, iterations=2, max_step_deg=1.5)
       if route_crosses_land(smoothed, use_buffer=False, allow_johore_real=has_johore, is_searoute_native=has_searoute) or intersects_northern_territories(smoothed):
-        smoothed_tight = smooth_path_chaikin(de_spiked, iterations=3, max_step_deg=0.35)
+        smoothed_tight = smooth_path_chaikin(de_spiked, iterations=2, max_step_deg=0.45)
         if not route_crosses_land(smoothed_tight, use_buffer=False, allow_johore_real=has_johore, is_searoute_native=has_searoute) and (not intersects_northern_territories(smoothed_tight)):
           smoothed = smoothed_tight
         else:
@@ -2309,7 +2355,7 @@ def update_history_and_generate_tracks(live_ships, master_map, existing_latest, 
     else:
       ship_data['dest_name'] = ''
   with open(ROUTES_FILE, 'w', encoding='utf-8') as f:
-    json.dump(routes_output, f, ensure_ascii=False)
+    json.dump(routes_output, f, ensure_ascii=False, separators=(',', ':'))
   save_persistent_route_cache()
   save_gemini_caches()
   print(f'[INFO] 軌跡計算完了: {len(routes_output)} 隻 / 中国港推定補完: {inferred_china_calls} 区間 / Gemini検索補完: {gemini_assisted_legs} 区間 (うちエラー復旧: {gemini_err_recovered} 件, API照会計: {get_queries_count()} 件, 所要時間: {round(time.time() - t_start, 1)}秒)', flush=True)
@@ -2318,7 +2364,54 @@ def update_history_and_generate_tracks(live_ships, master_map, existing_latest, 
     print(f'[WARN] ルートエラー集計: {summary}', flush=True)
   return (calculated_headings, effective_port_dict)
 
-def update_coverage_from_all_latest(existing_latest):
+def get_aisstream_history_mmsis_and_points():
+  """
+  data/history 配下のAISStream実測履歴CSVから、実際に受信したMMSI集合と実測座標グリッドを取得する。
+  過去にGemini検索で混入した船舶位置やカバレッジ点を除外・浄化するために使用する。
+  """
+  hist_mmsis = set()
+  hist_coords_rounded = set()
+  history_root = os.path.join(DATA_DIR, 'history')
+  if not os.path.exists(history_root):
+    return (hist_mmsis, hist_coords_rounded)
+  for (root_dir, _, files) in os.walk(history_root):
+    for file in sorted(files):
+      if not (file.endswith('.csv') or file.endswith('.csv.gz')):
+        continue
+      file_path = os.path.join(root_dir, file)
+      try:
+        open_func = gzip.open if file_path.endswith('.csv.gz') else open
+        with open_func(file_path, 'rt', encoding='utf-8-sig') as f:
+          reader = csv.reader(f)
+          header = next(reader, None)
+          if not header:
+            continue
+          (c_mmsi, c_lat, c_lng) = (1, 2, 3)
+          for (i, col_name) in enumerate(header):
+            c_name = col_name.strip().lower()
+            if 'mmsi' in c_name:
+              c_mmsi = i
+            elif 'lat' in c_name or '緯度' in c_name:
+              c_lat = i
+            elif 'lon' in c_name or 'lng' in c_name or '経度' in c_name:
+              c_lng = i
+          for row in reader:
+            if len(row) <= max(c_mmsi, c_lat, c_lng):
+              continue
+            m_str = str(row[c_mmsi]).strip().split('.')[0]
+            if m_str:
+              hist_mmsis.add(m_str)
+            try:
+              la = round(float(row[c_lat]), 2)
+              ln = round(float(row[c_lng]), 2)
+              hist_coords_rounded.add((la, ln))
+            except Exception:
+              pass
+      except Exception:
+        pass
+  return (hist_mmsis, hist_coords_rounded)
+
+def update_coverage_from_all_latest(existing_latest, valid_coords_filter=None):
   t_cov = time.time()
   current_time = time.time()
   six_months_ago = current_time - EXPIRATION_SECONDS
@@ -2329,7 +2422,9 @@ def update_coverage_from_all_latest(existing_latest):
         raw_data = json.load(f)
         for item in raw_data:
           if len(item) >= 2 and (not is_deep_inland(item[0], item[1])):
-            (lat, lng) = (item[0], item[1])
+            (lat, lng) = (round(float(item[0]), 2), round(float(item[1]), 2))
+            if valid_coords_filter and (lat, lng) not in valid_coords_filter:
+              continue
             ts = item[2] if len(item) >= 3 else current_time
             existing_points_dict[lat, lng] = ts
     except Exception:
@@ -2370,17 +2465,25 @@ def main():
   load_gemini_caches()
   (port_dict, existing_ais_names) = get_port_dictionary(client)
   (master_map, master_counts) = get_master_data(client)
+  (history_mmsis, history_coords_rounded) = get_aisstream_history_mmsis_and_points()
   existing_latest = {}
+  purged_gemini_ships = 0
   if os.path.exists(LATEST_FILE):
     try:
       with open(LATEST_FILE, 'r', encoding='utf-8') as f:
         for s in json.load(f).get('latest', []):
           m_key = str(s.get('mmsi', '')).strip().split('.')[0]
+          # Gemini検索由来の位置データ（source_note付き、またはAISStream実測履歴CSVに一度も存在しない船）を除外
+          if s.get('source_note') or (history_mmsis and m_key not in history_mmsis):
+            purged_gemini_ships += 1
+            continue
           if m_key and m_key in master_map and (s.get('lat') is not None) and (s.get('lng') is not None):
             if not is_deep_inland(float(s['lat']), float(s['lng'])):
               existing_latest[m_key] = s
     except Exception:
       pass
+  if purged_gemini_ships > 0:
+    print(f'[INFO] 過去のGemini検索由来の船舶位置 {purged_gemini_ships} 隻を表示対象(latest)から除外しました。', flush=True)
   bboxes = generate_targeted_bboxes(master_map, existing_latest)
   live_ships = asyncio.run(collect_ais_data(set(master_map.keys()), bboxes))
   for (mmsi, ship) in live_ships.items():
@@ -2424,15 +2527,12 @@ def main():
       ship_data['dest_name'] = p_info.get('name', '') if p_info.get('source') == 'manual' else ''
     else:
       ship_data['dest_name'] = ''
-  observed_mmsis = set(existing_latest.keys())
-  located_unseen = search_unseen_vessels_fixed(master_map, observed_mmsis)
-  for (u_mmsi, u_rec) in located_unseen.items():
-    if u_mmsi in master_map and u_mmsi not in existing_latest:
-      m_info = master_map[u_mmsi]
-      if not is_deep_inland(float(u_rec['lat']), float(u_rec['lng'])):
-        u_ts = f"{u_rec['date']} 00:00:00" if len(u_rec.get('date', '')) == 10 else datetime.now(timezone.utc).strftime('%Y/%m/%d %H:%M:%S')
-        existing_latest[u_mmsi] = {'mmsi': u_mmsi, 'name': m_info.get('name') or f'MMSI:{u_mmsi}', 'imo': m_info.get('imo', '-'), 'category': m_info.get('category', '日本船社運航船'), 'flag': m_info.get('flag', '-'), 'type': m_info.get('type', '-'), 'gt': m_info.get('gt', '-'), 'owner': m_info.get('owner', '-'), 'operator': m_info.get('operator', '-'), 'survey': m_info.get('survey', '-'), 'lat': float(u_rec['lat']), 'lng': float(u_rec['lng']), 'speed': 0.0, 'heading': 0.0, 'destination': u_rec.get('destination') or '-', 'eta': '-', 'timestamp': u_ts, 'source_note': f"GeminiWeb({u_rec.get('location', '')})"}
-  active_coords = update_coverage_from_all_latest(existing_latest)
+  # Gemini API による未捕捉船の位置プロットは完全停止（実測AISStream位置のみ表示し、Geminiはルート補正専用とする）
+  for (mmsi, s) in existing_latest.items():
+    if s.get('lat') is not None and s.get('lng') is not None:
+      history_coords_rounded.add((round(float(s['lat']), 2), round(float(s['lng']), 2)))
+  valid_cov_filter = history_coords_rounded if history_mmsis else None
+  active_coords = update_coverage_from_all_latest(existing_latest, valid_coords_filter=valid_cov_filter)
   sync_and_load_algorithm_map(client, active_points=active_coords)
   (_, effective_port_dict) = update_history_and_generate_tracks(live_ships, master_map, existing_latest, port_dict)
   recent_count = len([mmsi for (mmsi, ship) in live_ships.items() if ship.get('lat') is not None and ship.get('lng') is not None])
