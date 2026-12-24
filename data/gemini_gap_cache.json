@@ -6510,5 +6510,336 @@
     ],
     "route_summary": "Vessel departed Tokyo Bay (Chiba area) on 2026-12-03, sailed southwest through the Philippine Sea and Taiwan Strait past Kaohsiung, arriving at Hong Kong / Pearl River approaches on 2026-12-17.",
     "queried_at": "2026-12-23 19:29:26"
+  },
+  "431000661|2026-11-26|35.59,140.05->2026-12-13|40.55,141.53": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [],
+    "features": [
+      "coastal_japan",
+      "tokyo_bay_to_hachinohe",
+      "domestic_tanker_voyage"
+    ],
+    "route_summary": "NANIWA MARU NO. 65 is a domestic Japanese coastal oil products tanker operating within Japanese territorial waters. The vessel departed Tokyo Bay (Chiba/Kawasaki area) around 2026-11-26 and transit was along the eastern Pacific coast of Hon",
+    "queried_at": "2026-12-24 00:57:11"
+  },
+  "431000661|2026-12-13|40.55,141.53->2026-12-22|35.42,139.78": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Hakodate departure",
+        "lat": 41.7687,
+        "lng": 140.729,
+        "timestamp": "2026-12-15 03:31"
+      },
+      {
+        "name": "Anegasaki arrival / Tokyo Bay",
+        "lat": 35.483,
+        "lng": 140.017,
+        "timestamp": "2026-12-17 14:00"
+      },
+      {
+        "name": "Mutsu Bay / Aomori Anchorage",
+        "lat": 40.8903,
+        "lng": 140.7675,
+        "timestamp": "2026-12-20 12:49"
+      }
+    ],
+    "features": [
+      "coastal_japan_domestic",
+      "honshu_hokkaido_trade",
+      "tokyo_bay_operations"
+    ],
+    "route_summary": "Between December 13 and December 22, 2026, the domestic Japanese product tanker operated entirely along coastal Japan routes between northern Honshu/Hokkaido and Tokyo Bay/Kawasaki, calling at Hakodate, Anegasaki, and Aomori anchorage rathe",
+    "queried_at": "2026-12-24 00:57:17"
+  },
+  "432986000|2026-11-08|34.18,134.97->2026-11-15|1.27,104.03": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Sakai-Senboku, Japan (Departure)",
+        "lat": 34.55,
+        "lng": 135.43,
+        "timestamp": "2026-11-08 08:42"
+      },
+      {
+        "name": "Singapore Strait / Changi Anchorage",
+        "lat": 1.271,
+        "lng": 104.0281,
+        "timestamp": "2026-11-15 13:00"
+      }
+    ],
+    "features": [
+      "ballast_transit",
+      "east_asia_to_singapore",
+      "south_china_sea_standard_route"
+    ],
+    "route_summary": "Following departure from Sakai-Senboku, Japan on 2026-11-08, ENEOS OCEAN navigated southwest through Japanese coastal waters and the South China Sea in ballast along the standard East Asian shipping corridor, arriving at Singapore / Changi ",
+    "queried_at": "2026-12-24 00:57:24"
+  },
+  "353139000|2026-11-14|32.9,137.6->2026-11-22|1.28,104.11": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Sendai Shiogama Departure",
+        "lat": 38.28,
+        "lng": 141.05,
+        "timestamp": "2026-11-13 01:37"
+      },
+      {
+        "name": "Singapore / Changi Arrival",
+        "lat": 1.2848,
+        "lng": 104.1052,
+        "timestamp": "2026-11-22 07:20"
+      }
+    ],
+    "features": [
+      "ballast_transit",
+      "direct_open_sea_voyage",
+      "japan_to_singapore"
+    ],
+    "route_summary": "Following departure from Sendai (Sendaishiogama), Japan on November 13, 2026, ENEOS GLORY navigated southwestward through the Philippine Sea and South China Sea on a direct ballast transit to Singapore, arriving at the Singapore/Changi anch",
+    "queried_at": "2026-12-24 00:57:32"
+  },
+  "354408000|2026-11-08|36.4,14.19->2026-11-20|37.46,25.8": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Alexandria",
+        "lat": 31.1932,
+        "lng": 29.8708,
+        "timestamp": "2026-11-19 07:45"
+      }
+    ],
+    "features": [
+      "mediterranean_transit",
+      "port_call_alexandria",
+      "aegean_transit_to_black_sea"
+    ],
+    "route_summary": "Following transit south of Sicily on 2026-11-08, NORD DUBAI called at Alexandria, Egypt (undergoing PSC inspection on 2026-11-12 and departing on 2026-11-19 07:45 UTC) before heading northward through the Aegean Sea towards the Turkish Stra",
+    "queried_at": "2026-12-24 00:57:41"
+  },
+  "354408000|2026-11-22|43.33,28.51->2026-12-07|37.39,24.13": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Port of Constanta (Arrival)",
+        "lat": 44.1833,
+        "lng": 28.65,
+        "timestamp": "2026-11-25 18:54"
+      },
+      {
+        "name": "Port of Constanta (Departure)",
+        "lat": 44.1833,
+        "lng": 28.65,
+        "timestamp": "2026-12-04 21:54"
+      }
+    ],
+    "features": [
+      "black_sea",
+      "port_call_constanta",
+      "turkish_straits_transit",
+      "aegean_sea",
+      "westbound_mediterranean"
+    ],
+    "route_summary": "After being observed heading northbound off the Bulgarian coast on 2026-11-22, NORD DUBAI called at the Port of Constanta, Romania, arriving on 2026-11-25 and departing on 2026-12-04. The vessel subsequently transited southbound through the",
+    "queried_at": "2026-12-24 00:57:53"
+  },
+  "548110000|2026-11-08|13.66,100.54->2026-11-23|33.4,136.13": {
+    "corridor": "CHINA_COAST",
+    "confidence": "medium",
+    "waypoints": [],
+    "features": [
+      "bangkok_departure",
+      "south_china_sea_transit",
+      "kinuura_bound",
+      "no_intermediate_port_calls"
+    ],
+    "route_summary": "Vessel LEMONA departed Bangkok, Thailand following its port stay on 2026-11-08 and transited along the standard Southeast Asian / China Coast corridor towards Japan, reaching the southern coast of Honshu off Kii Peninsula on 2026-11-23 prio",
+    "queried_at": "2026-12-24 00:58:16"
+  },
+  "354015000|2026-11-08|34.23,132.93->2026-11-20|-1.88,105.03": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Takehara",
+        "lat": 34.2309,
+        "lng": 132.931,
+        "timestamp": "2026-11-08 03:30"
+      },
+      {
+        "name": "Muara Banyuasin / Palembang Anchorage",
+        "lat": -1.8795,
+        "lng": 105.0329,
+        "timestamp": "2026-11-20 04:50"
+      }
+    ],
+    "features": [
+      "japan-indonesia",
+      "direct_transit",
+      "southbound",
+      "ballast"
+    ],
+    "route_summary": "Following departure from the Seto Inland Sea (Takehara/Kikuma area, Japan) on 2026-11-08, SAIKAI MARU II sailed direct in ballast via the standard East Asia - South China Sea shipping lane toward Sumatra, arriving at the Muara Banyuasin / P",
+    "queried_at": "2026-12-24 00:58:21"
+  },
+  "353105000|2026-11-09|34.21,134.96->2026-12-03|38.2,-123.59": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Taicang",
+        "lat": 31.63,
+        "lng": 121.23,
+        "timestamp": "2026-11-12 05:01"
+      },
+      {
+        "name": "Tacoma",
+        "lat": 47.27,
+        "lng": -122.41,
+        "timestamp": "2026-11-29 00:08"
+      },
+      {
+        "name": "New Westminster",
+        "lat": 49.2,
+        "lng": -122.91,
+        "timestamp": "2026-11-30 15:59"
+      }
+    ],
+    "features": [
+      "transpacific_transit",
+      "china_east_coast",
+      "pacific_northwest_ports"
+    ],
+    "route_summary": "Departed Japan/Seto Inland Sea area after Higashiharima, called at Taicang (China) from Nov 12-13, completed a transpacific crossing to Tacoma (US) on Nov 29, followed by New Westminster (Canada) on Nov 30, and then proceeded south along th",
+    "queried_at": "2026-12-24 00:58:28"
+  },
+  "431010707|2026-12-03|35.37,139.86->2026-12-13|40.53,141.55": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Port of Kisarazu",
+        "lat": 35.3684,
+        "lng": 139.862,
+        "timestamp": "2026-12-03 06:32"
+      },
+      {
+        "name": "Port of Hachinohe",
+        "lat": 40.532,
+        "lng": 141.5497,
+        "timestamp": "2026-12-06 00:00"
+      }
+    ],
+    "features": [
+      "japan_coastal",
+      "kisarazu_to_hachinohe",
+      "domestic_limestone_trade"
+    ],
+    "route_summary": "The vessel completed a standard domestic Japanese coastal voyage from Kisarazu (Tokyo Bay) to Hachinohe (Aomori Prefecture), arriving at Hachinohe on 6 December 2026 where it remained berthed.",
+    "queried_at": "2026-12-24 00:58:36"
+  },
+  "352082000|2026-11-15|36.07,-5.4->2026-12-12|29.76,-95.09": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Strait of Gibraltar (westbound exit)",
+        "lat": 35.9595,
+        "lng": -5.9425,
+        "timestamp": "2026-11-15 04:15"
+      },
+      {
+        "name": "Houston",
+        "lat": 29.7622,
+        "lng": -95.091,
+        "timestamp": "2026-12-07 23:56"
+      }
+    ],
+    "features": [
+      "transatlantic_westbound",
+      "strait_of_gibraltar",
+      "gulf_of_mexico",
+      "houston_arrival"
+    ],
+    "route_summary": "After transiting westbound through the Strait of Gibraltar into the North Atlantic on 2026-11-15, IC PHOENIX conducted a standard direct transatlantic voyage to the Gulf of Mexico, arriving at Houston on 2026-12-07.",
+    "queried_at": "2026-12-24 00:58:43"
+  },
+  "563701000|2026-11-09|1.17,103.8->2026-12-10|-21.8,-40.98": {
+    "corridor": "CAPE",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "South Atlantic Ocean off Brazil",
+        "lat": -23.4595,
+        "lng": -33.9985,
+        "timestamp": "2026-12-06 02:10"
+      },
+      {
+        "name": "Porto do Açu (São João da Barra), Brazil",
+        "lat": -21.8286,
+        "lng": -41.0006,
+        "timestamp": "2026-12-06 21:04"
+      }
+    ],
+    "features": [
+      "singapore_brazil_transit",
+      "cape_of_good_hope_ballast",
+      "porto_do_acu_arrival"
+    ],
+    "route_summary": "Following departure from the Singapore/Pengerang area on 2026-11-09/10, AZUMASAN made a direct ballast voyage to Porto do Açu, Brazil via the Cape of Good Hope, reporting AIS position in the South Atlantic approaching Brazil on 2026-12-06 b",
+    "queried_at": "2026-12-24 00:58:53"
+  },
+  "352005752|2026-11-08|34.1,132.83->2026-11-18|1.26,103.9": {
+    "corridor": "CHINA_COAST",
+    "confidence": "high",
+    "waypoints": [],
+    "features": [],
+    "route_summary": "Vessel departed from the Seto Inland Sea near Fukuyama, Japan (34.1030° N, 132.8300° E) on 2026-11-08 and proceeded southwest via standard East Asian shipping corridors through the East China Sea / South China Sea to the Singapore Strait of",
+    "queried_at": "2026-12-24 00:59:01"
+  },
+  "431000162|2026-11-20|35.35,139.71->2026-11-26|39.86,139.89": {
+    "corridor": "STANDARD",
+    "confidence": "medium",
+    "waypoints": [],
+    "features": [
+      "domestic_japan",
+      "tokyo_bay",
+      "sea_of_japan",
+      "funakawa"
+    ],
+    "route_summary": "KAIYU MARU transited domestically from Tokyo Bay (approx. 35.35°N, 139.71°E) to the Funakawa/Akita port area (approx. 39.86°N, 139.89°E) along the Japanese coast between 2026-11-20 and 2026-11-26, with no intermediate AIS waypoints or port ",
+    "queried_at": "2026-12-24 00:59:16"
+  },
+  "538007592|2026-11-09|37.42,126.57->2026-11-25|38.22,-123.71": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Port of Masan, South Korea (Arrival)",
+        "lat": 35.1886,
+        "lng": 128.5817,
+        "timestamp": "2026-11-10 21:13"
+      },
+      {
+        "name": "Port of Masan, South Korea (Departure)",
+        "lat": 35.1886,
+        "lng": 128.5817,
+        "timestamp": "2026-11-11 04:49"
+      }
+    ],
+    "features": [
+      "transpacific_crossing",
+      "south_korea_port_call",
+      "us_west_coast_bound"
+    ],
+    "route_summary": "Following departure from Incheon on 2026-11-09, NORTHERN HIGHWAY called at the Port of Masan, South Korea from 2026-11-10 21:13 to 2026-11-11 04:49 UTC before making a standard transpacific crossing to California, approaching the San Franci",
+    "queried_at": "2026-12-24 00:59:29"
   }
 }
