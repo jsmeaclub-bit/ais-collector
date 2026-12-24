@@ -7129,5 +7129,371 @@
     ],
     "route_summary": "ORIENTAL GLORY operates as a regional coaster LPG carrier managed by Tosoh Logistics, trading exclusively within East and Southeast Asia between petrochemical hubs in Japan (Tokuyamakudamatsu), South Korea (Yeosu), and the Philippines (Bata",
     "queried_at": "2026-12-24 00:51:06"
+  },
+  "356590000": {
+    "found": true,
+    "lat": 14.3359,
+    "lng": 119.7501,
+    "location": "West Luzon coastal waters / South China Sea transit corridor",
+    "date": "2026-11-23",
+    "destination": "Jintang / Dantou (CNFZL), China",
+    "corridor": "CHINA_COAST",
+    "features": [
+      "china_port_call",
+      "long_haul_corridor",
+      "strait_transit"
+    ],
+    "waypoints": [
+      {
+        "name": "Port Walcott, Australia",
+        "lat": -20.627,
+        "lng": 117.185,
+        "timestamp": "2026-11-14"
+      },
+      {
+        "name": "Celebes Sea / Makassar route",
+        "lat": 2.6243,
+        "lng": 119.652,
+        "timestamp": "2026-11-20"
+      },
+      {
+        "name": "Off West Luzon coast",
+        "lat": 14.3359,
+        "lng": 119.7501,
+        "timestamp": "2026-11-23"
+      },
+      {
+        "name": "Jingtang (CN TGS), China",
+        "lat": 39.2,
+        "lng": 119.03,
+        "timestamp": "2026-12-16"
+      }
+    ],
+    "route_summary": "Capesize bulk carrier operating in primary Pacific bulk iron ore/coal trade corridors between Western Australia (Port Walcott) and industrial ports in northern/eastern China (Jintang, Jingtang, Dantou/CNFZL), transiting the Celebes Sea, Phi",
+    "queried_at": "2026-12-24 08:35:10"
+  },
+  "356600000": {
+    "found": true,
+    "lat": 34.8515,
+    "lng": 127.6783,
+    "location": "Yeosu coastal approaches, South Korea",
+    "date": "2026-12-19",
+    "destination": "YEOSU",
+    "corridor": "REGIONAL",
+    "features": [
+      "china_port_call",
+      "east_asia_regional_shuttle"
+    ],
+    "waypoints": [
+      {
+        "name": "Lianyungang, China",
+        "lat": 34.75,
+        "lng": 119.45,
+        "timestamp": "2026-12-19"
+      },
+      {
+        "name": "Yeosu Approaches, South Korea",
+        "lat": 34.8515,
+        "lng": 127.6783,
+        "timestamp": "2026-12-19"
+      }
+    ],
+    "route_summary": "BUENA LUNA operates as a regional LPG carrier trading across East Asia between coastal China (e.g., Lianyungang) and South Korean petrochemical ports (e.g., Yeosu / Gyeongsangnam-do coastal zone), maintaining a regular short-sea cross-Yello",
+    "queried_at": "2026-12-24 08:35:10"
+  },
+  "356619000": {
+    "found": true,
+    "lat": 38.0,
+    "lng": 121.0,
+    "location": "Yantai Anchorage, Bohai Sea / Yellow Sea, China",
+    "date": "2026-12-18",
+    "destination": "Susaki, Japan",
+    "corridor": "REGIONAL",
+    "features": [
+      "china_port_call",
+      "regional_intra_asia_trade",
+      "bohai_sea_anchorage"
+    ],
+    "waypoints": [
+      {
+        "name": "Singapore Strait",
+        "lat": 1.29,
+        "lng": 103.9,
+        "timestamp": "2026-11-04"
+      },
+      {
+        "name": "Ishikariwan Shinko, Japan",
+        "lat": 43.23,
+        "lng": 141.28,
+        "timestamp": "2026-12-08"
+      },
+      {
+        "name": "Yantai, China",
+        "lat": 38.0,
+        "lng": 121.0,
+        "timestamp": "2026-12-13"
+      }
+    ],
+    "route_summary": "The vessel operates primarily as a regional Handysize/Open Hatch bulk carrier within East and Southeast Asia, regularly connecting ports in China (such as Yantai), Japan (Ishikariwan Shinko, Susaki, Senzaki), South Korea (Yeosu), and Southe",
+    "queried_at": "2026-12-24 08:35:10"
+  },
+  "356660000": {
+    "found": true,
+    "lat": 33.2557,
+    "lng": 131.8683,
+    "location": "Approaches to Saganoseki / Bungo Channel, Japan",
+    "date": "2026-12-15",
+    "destination": "Saganoseki, Japan",
+    "corridor": "REGIONAL",
+    "features": [
+      "coastal_japan_trade",
+      "transpacific_long_haul",
+      "kanmon_inland_sea_transit"
+    ],
+    "waypoints": [
+      {
+        "name": "Kashima / Off Chiba, Japan",
+        "lat": 35.5466,
+        "lng": 141.0582,
+        "timestamp": "2026-11-03"
+      },
+      {
+        "name": "Tomakomai, Japan",
+        "lat": 42.634,
+        "lng": 141.605,
+        "timestamp": "2026-11-20"
+      },
+      {
+        "name": "Mutsure Anchorage / Kanmon Strait, Japan",
+        "lat": 33.985,
+        "lng": 130.871,
+        "timestamp": "2026-11-24"
+      },
+      {
+        "name": "Kanmon Strait / Inland Sea, Japan",
+        "lat": 33.9323,
+        "lng": 130.9349,
+        "timestamp": "2026-12-04"
+      },
+      {
+        "name": "Saganoseki approaches, Japan",
+        "lat": 33.2557,
+        "lng": 131.8683,
+        "timestamp": "2026-12-15"
+      },
+      {
+        "name": "Port of Ube, Japan",
+        "lat": 33.945,
+        "lng": 131.242,
+        "timestamp": "2026-12-23"
+      }
+    ],
+    "route_summary": "MARTIN ISLAND operates primarily in Pacific trade routes connecting East Asia (especially domestic Japanese industrial ports like Tomakomai, Kashima, Ube, and Saganoseki) and the US West Coast (e.g., Portland). Recent terrestrial AIS shows ",
+    "queried_at": "2026-12-24 08:35:10"
+  },
+  "356688000": {
+    "found": true,
+    "lat": 32.503,
+    "lng": 132.9598,
+    "location": "Bungo Channel / South coast of Shikoku, Japan",
+    "date": "2026-12-23",
+    "destination": "JP KND (Kanda, Japan)",
+    "corridor": "REGIONAL",
+    "features": [
+      "east_asia_regional_car_carrier",
+      "taiwan_port_call",
+      "japan_coastal_transit",
+      "strait_transit"
+    ],
+    "waypoints": [
+      {
+        "name": "Taipei, Taiwan",
+        "lat": 25.148,
+        "lng": 121.385,
+        "timestamp": "2026-12-17"
+      },
+      {
+        "name": "Nagoya, Japan",
+        "lat": 35.0507,
+        "lng": 136.8384,
+        "timestamp": "2026-12-20"
+      },
+      {
+        "name": "Bungo Channel approach en route to Kanda",
+        "lat": 32.503,
+        "lng": 132.9598,
+        "timestamp": "2026-12-23"
+      }
+    ],
+    "route_summary": "DENEB LEADER operates as a pure car and truck carrier (PCTC) on East Asia regional vehicle transport routes, rotating between Greater China/Taiwan ports (such as Taipei) and major Japanese vehicle export/manufacturing hubs including Nagoya ",
+    "queried_at": "2026-12-24 08:35:10"
+  },
+  "356785000": {
+    "found": true,
+    "lat": 6.205,
+    "lng": 60.983,
+    "location": "North Arabian Sea / Indian Ocean, en route from Port Qasim",
+    "date": "2026-12-17",
+    "destination": "Santos, Brazil",
+    "corridor": "CAPE",
+    "features": [
+      "long_haul_corridor",
+      "cape_detour",
+      "south_asia_port_call",
+      "south_america_trade"
+    ],
+    "waypoints": [
+      {
+        "name": "Port Qasim / Karachi, Pakistan",
+        "lat": 24.783,
+        "lng": 67.333,
+        "timestamp": "2026-12-14"
+      },
+      {
+        "name": "Santos, Brazil",
+        "lat": -23.967,
+        "lng": -46.333,
+        "timestamp": "2026-10-14"
+      },
+      {
+        "name": "Haldia, India",
+        "lat": 22.028,
+        "lng": 88.066,
+        "timestamp": "2026-09-13"
+      }
+    ],
+    "route_summary": "Kamsarmax bulk carrier operating on intercontinental long-haul dry bulk routes between South America (Santos, Paranaguá) and South/East Asian hubs (Pakistan, India, China) rounding the Cape of Good Hope corridor.",
+    "queried_at": "2026-12-24 08:35:10"
+  },
+  "356844000": {
+    "found": false,
+    "lat": null,
+    "lng": null,
+    "location": "Zhoushan, China",
+    "date": "2026-12-22",
+    "destination": "CN ZOS",
+    "corridor": "CHINA_COAST",
+    "features": [
+      "china_port_call"
+    ],
+    "waypoints": [
+      {
+        "name": "Zhoushan, China",
+        "lat": 0.0,
+        "lng": 0.0,
+        "timestamp": "2026-12-18"
+      }
+    ],
+    "route_summary": "UNIVERSAL GLORIA operates as a dedicated wood chip carrier. Terrestrial AIS reporting records the vessel arriving and moored at the port of Zhoushan, China (CN ZOS) in mid-to-late December 2026 along the China Coast corridor. Specific geogr",
+    "queried_at": "2026-12-24 08:35:10"
+  },
+  "356896000": {
+    "found": true,
+    "lat": 38.98,
+    "lng": 117.75,
+    "location": "Tianjin Xingang, Bohai Sea, China",
+    "date": "2026-12-20",
+    "destination": "CN TXG (Tianjin, China)",
+    "corridor": "CHINA_COAST",
+    "features": [
+      "china_port_call",
+      "regional_chemical_trade",
+      "southeast_asia_to_china_corridor"
+    ],
+    "waypoints": [
+      {
+        "name": "Sandakan / Kunak, Malaysia",
+        "lat": 5.84,
+        "lng": 118.12,
+        "timestamp": "2026-12-06"
+      },
+      {
+        "name": "East China Sea / Taiwan Strait corridor",
+        "lat": 25.0,
+        "lng": 122.0,
+        "timestamp": "2026-12-16"
+      },
+      {
+        "name": "Tianjin Xingang, China",
+        "lat": 38.98,
+        "lng": 117.75,
+        "timestamp": "2026-12-19"
+      }
+    ],
+    "route_summary": "GLOBAL FLORA operates primarily in intra-Asia regional chemical and clean petroleum products shipping, frequently plying routes between Southeast Asian loading ports (such as Malaysia and Indonesia) and major Chinese discharging ports (incl",
+    "queried_at": "2026-12-24 08:35:10"
+  },
+  "356935000": {
+    "found": true,
+    "lat": 34.0117,
+    "lng": 125.9067,
+    "location": "Yellow Sea / Korean Coastal Waters off Daesan and Yeosu",
+    "date": "2026-12-23",
+    "destination": "YEOSU",
+    "corridor": "REGIONAL",
+    "features": [
+      "regional_gas_feeder",
+      "china_port_call",
+      "south_china_sea_transit",
+      "malacca_singapore_strait_transit"
+    ],
+    "waypoints": [
+      {
+        "name": "Gulf of Tonkin / South China Sea",
+        "lat": 19.4898,
+        "lng": 107.0796,
+        "timestamp": "2026-10-27"
+      },
+      {
+        "name": "Bohai Bay / Tianjin approach",
+        "lat": 38.8,
+        "lng": 118.5,
+        "timestamp": "2026-12-11"
+      },
+      {
+        "name": "South Coast off Korea (en route Yeosu)",
+        "lat": 34.0117,
+        "lng": 125.9067,
+        "timestamp": "2026-12-23"
+      }
+    ],
+    "route_summary": "MORNING HOPE operates as a regional coastal/short-sea pressurized/semi-refrigerated LPG carrier primarily trading between East Asian and Southeast Asian terminals. Key port calls include major petrochem hubs in South Korea (Daesan, Gwangyan",
+    "queried_at": "2026-12-24 08:35:10"
+  },
+  "356950000": {
+    "found": true,
+    "lat": 28.7067,
+    "lng": 33.1567,
+    "location": "Wadi Feiran Anchorage, Gulf of Suez, Egypt",
+    "date": "2026-12-17",
+    "destination": "EG WAF",
+    "corridor": "SUEZ",
+    "features": [
+      "gulf_of_suez_transit",
+      "red_sea_regional_trade",
+      "anchorage_operations"
+    ],
+    "waypoints": [
+      {
+        "name": "Ain Sokhna",
+        "lat": 29.6,
+        "lng": 32.33,
+        "timestamp": "2026-09-21"
+      },
+      {
+        "name": "Suez Anchorage",
+        "lat": 29.6999,
+        "lng": 32.6094,
+        "timestamp": "2026-11-22"
+      },
+      {
+        "name": "Wadi Feiran Anchorage",
+        "lat": 28.7067,
+        "lng": 33.1567,
+        "timestamp": "2026-12-17"
+      }
+    ],
+    "route_summary": "SUNNY JOY operates primarily in the northern Red Sea and Gulf of Suez regional corridor, handling LPG shuttle and lightering/anchorage voyages between Egyptian terminals such as Ain Sokhna, Suez anchorage, and Wadi Feiran.",
+    "queried_at": "2026-12-24 08:35:10"
   }
 }

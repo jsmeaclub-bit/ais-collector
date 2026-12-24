@@ -6841,5 +6841,290 @@
     ],
     "route_summary": "Following departure from Incheon on 2026-11-09, NORTHERN HIGHWAY called at the Port of Masan, South Korea from 2026-11-10 21:13 to 2026-11-11 04:49 UTC before making a standard transpacific crossing to California, approaching the San Franci",
     "queried_at": "2026-12-24 00:59:29"
+  },
+  "538007592|2026-11-28|38.51,-123.72->2026-12-18|33.37,136.0": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Port of Benicia / Carquinez Strait",
+        "lat": 38.0494,
+        "lng": -122.1464,
+        "timestamp": "2026-11-28 01:16"
+      },
+      {
+        "name": "Rivergate / Port of Portland",
+        "lat": 45.6322,
+        "lng": -122.7661,
+        "timestamp": "2026-11-29 16:30"
+      },
+      {
+        "name": "Port of Nagoya",
+        "lat": 35.0505,
+        "lng": 136.8522,
+        "timestamp": "2026-12-18 12:22"
+      }
+    ],
+    "features": [
+      "transpacific_westbound",
+      "us_west_coast",
+      "japan_approach"
+    ],
+    "route_summary": "After departing Benicia, California on 2026-11-28, NORTHERN HIGHWAY called at Rivergate (Portland, Oregon) on 2026-11-29 before undertaking a standard westbound North Pacific ocean transit to Japan, calling at Nagoya on 2026-12-17/18 and co",
+    "queried_at": "2026-12-24 08:40:08"
+  },
+  "431014492|2026-11-23|35.63,139.76->2026-12-03|40.56,141.49": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [],
+    "features": [
+      "coastal_domestic_liner",
+      "tokyo_hachinohe_service",
+      "kuribayashi_steamship"
+    ],
+    "route_summary": "SHIN-OH MARU is a domestic Japanese Ro-Ro cargo liner operated by Kuribayashi Steamship primarily on the regular Tokyo - Hachinohe - Tomakomai domestic coastal circuit along the eastern coast of Honshu, remaining strictly within Japanese co",
+    "queried_at": "2026-12-24 08:40:13"
+  },
+  "548806000|2026-11-15|29.64,-94.97->2026-12-04|41.33,2.21": {
+    "corridor": "UNKNOWN",
+    "confidence": "low",
+    "waypoints": [],
+    "features": [
+      "transatlantic",
+      "us_gulf_to_mediterranean"
+    ],
+    "route_summary": "Vessel departed Houston (US HOU) on 2026-11-15 bound for Barcelona (ES BCN), arriving on 2026-12-04. No verified public intermediate AIS coordinates or port calls were recorded during the open-ocean transit.",
+    "queried_at": "2026-12-24 08:40:23"
+  },
+  "311919000|2026-11-09|21.39,-157.25->2026-11-20|20.23,-107.17": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Lazaro Cardenas",
+        "lat": 17.946,
+        "lng": -102.193,
+        "timestamp": "2026-11-17 11:15"
+      },
+      {
+        "name": "Lazaro Cardenas",
+        "lat": 17.946,
+        "lng": -102.193,
+        "timestamp": "2026-11-19 22:07"
+      }
+    ],
+    "features": [
+      "transpacific_crossing",
+      "mexico_west_coast",
+      "port_call_lazaro_cardenas"
+    ],
+    "route_summary": "Following departure from Honolulu, Hawaii on 2026-11-09, JASPER ARROW transited eastward across the North Pacific to Port of Lazaro Cardenas, Mexico, arriving on 2026-11-17 11:15 UTC. The vessel departed Lazaro Cardenas on 2026-11-19 22:07 ",
+    "queried_at": "2026-12-24 08:40:29"
+  },
+  "352006969|2026-11-11|1.17,103.8->2026-12-23|32.31,-16.39": {
+    "corridor": "CAPE",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Singapore Strait Departure",
+        "lat": 1.1742,
+        "lng": 103.7957,
+        "timestamp": "2026-11-11 22:38"
+      },
+      {
+        "name": "Portuguese Exclusive Economic Zone (Madeira)",
+        "lat": 32.3093,
+        "lng": -16.3918,
+        "timestamp": "2026-12-23 00:50"
+      }
+    ],
+    "features": [
+      "cape_route",
+      "singapore_to_ijmuiden",
+      "south_atlantic_transit",
+      "west_africa_transit"
+    ],
+    "route_summary": "Following departure from Singapore on 2026-11-11, the bulk carrier FIRST SHIRAZ transited the Indian Ocean, rounded the Cape of Good Hope, and navigated northbound up the Atlantic Ocean along West Africa toward IJmuiden, reaching waters nea",
+    "queried_at": "2026-12-24 08:40:36"
+  },
+  "538012947|2026-11-08|-23.96,-46.3->2026-12-08|26.58,-79.37": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [],
+    "features": [
+      "transatlantic_south_to_north",
+      "brazil_to_us_east_coast",
+      "deep_sea_transit"
+    ],
+    "route_summary": "GRAND VEGA departed the Port of Santos, Brazil (-23.9573, -46.3004) on 2026-11-08 and conducted a standard direct South-to-North Atlantic open-ocean passage bound for the US East Coast (Jacksonville, Florida), arriving off the Florida coast",
+    "queried_at": "2026-12-24 08:40:43"
+  },
+  "431000792|2026-11-08|40.57,141.55->2026-12-07|39.78,139.98": {
+    "corridor": "STANDARD",
+    "confidence": "low",
+    "waypoints": [],
+    "features": [
+      "coastal_domestic_japan",
+      "lng_feeder_distribution",
+      "no_public_intermediate_waypoints_reporte"
+    ],
+    "route_summary": "KAKUREI MARU is an 86-meter coastal LNG carrier operating exclusively in Japanese domestic waters between domestic terminals (such as Hachinohe / Akita). No intermediate international transit waypoints or port calls outside Japanese coastal",
+    "queried_at": "2026-12-24 08:40:48"
+  },
+  "548704000|2026-11-08|-34.56,-58.3->2026-11-27|38.63,-9.46": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Rio de la Plata off Buenos Aires",
+        "lat": -34.5586,
+        "lng": -58.2976,
+        "timestamp": "2026-11-08 14:29"
+      },
+      {
+        "name": "Approaches to Lisbon (Cascais / Tagus entrance)",
+        "lat": 38.6287,
+        "lng": -9.4565,
+        "timestamp": "2026-11-27 05:27"
+      }
+    ],
+    "features": [
+      "transatlantic_passage",
+      "south_to_north_atlantic",
+      "argentina_to_portugal"
+    ],
+    "route_summary": "Following departure from the River Plate / San Lorenzo basin, EPSON TRADER executed a standard direct South-to-North Atlantic open-ocean voyage towards Europe, arriving off Lisbon, Portugal on 27 November 2026 without calling intermediate p",
+    "queried_at": "2026-12-24 08:40:55"
+  },
+  "538011088|2026-11-10|29.13,-93.22->2026-11-29|51.43,0.7": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [],
+    "features": [
+      "transatlantic",
+      "gulf_of_mexico_to_uk",
+      "lng_export"
+    ],
+    "route_summary": "MARVEL SWALLOW departed the Cameron / Sabine Pass LNG terminal area in the US Gulf of Mexico on November 10, 2026, and sailed directly across the North Atlantic to the Isle of Grain LNG terminal (GBIOG) in the United Kingdom, arriving on No",
+    "queried_at": "2026-12-24 08:41:03"
+  },
+  "431029167|2026-11-21|35.24,139.77->2026-12-10|39.78,139.97": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Hakodate",
+        "lat": 41.77,
+        "lng": 140.72,
+        "timestamp": "2026-12-01 01:48"
+      }
+    ],
+    "features": [
+      "japan_coastal_navigation",
+      "hakodate_port_call",
+      "tsugaru_strait"
+    ],
+    "route_summary": "The vessel conducted a domestic Japanese coastal transit following its departure from Tokyo Bay/Kimitsu on 2026-11-21, making an intermediate port call at Hakodate on 2026-12-01 before continuing through the Tsugaru Strait into the Sea of J",
+    "queried_at": "2026-12-24 08:41:18"
+  },
+  "352008456|2026-11-21|35.33,139.71->2026-12-08|1.46,104.01": {
+    "corridor": "STANDARD",
+    "confidence": "low",
+    "waypoints": [],
+    "features": [
+      "direct-transit",
+      "no-intermediate-terrestrial-ais"
+    ],
+    "route_summary": "Vessel departed Tokyo Bay / Yokosuka area on 2026-11-21 reporting destination 'CN HKG OFF' and next recorded an AIS fix upon entering the Singapore Strait / East Johor Strait approach (Pasir Gudang anchorage) on 2026-12-08, with no publicly",
+    "queried_at": "2026-12-24 08:41:24"
+  },
+  "636093439|2026-11-09|1.29,104.33->2026-11-23|33.28,136.05": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Singapore Strait exit / South China Sea entry",
+        "lat": 1.2873,
+        "lng": 104.3284,
+        "timestamp": "2026-11-09 23:25"
+      },
+      {
+        "name": "Approaching Kii Channel / Pacific Coast of Japan",
+        "lat": 33.2781,
+        "lng": 136.0493,
+        "timestamp": "2026-11-23 19:12"
+      }
+    ],
+    "features": [
+      "singapore_to_japan",
+      "south_china_sea_transit",
+      "direct_passage"
+    ],
+    "route_summary": "PISCES LEADER departed the Singapore Strait on 2026-11-09 and conducted a direct standard maritime passage across the South China Sea and Philippine Sea towards Japan, arriving off the Kii Peninsula on 2026-11-23 without intermediate port s",
+    "queried_at": "2026-12-24 08:41:29"
+  },
+  "563102200|2026-11-09|-34.74,17.21->2026-11-21|-24.09,-46.31": {
+    "corridor": "CAPE",
+    "confidence": "high",
+    "waypoints": [],
+    "features": [
+      "transatlantic_transit",
+      "south_atlantic",
+      "cape_route",
+      "ballast_voyage"
+    ],
+    "route_summary": "En route from Singapore to Santos, Brazil, TOKYO QUEEN rounded the Cape of Good Hope on 2026-11-09 and conducted a continuous South Atlantic open-ocean crossing without intermediate port calls, arriving off Santos on 2026-11-21.",
+    "queried_at": "2026-12-24 08:41:38"
+  },
+  "352002489|2026-11-08|40.83,28.6->2026-11-15|37.82,24.41": {
+    "corridor": "STANDARD",
+    "confidence": "low",
+    "waypoints": [],
+    "features": [
+      "sea_of_marmara",
+      "dardanelles_transit",
+      "aegean_sea"
+    ],
+    "route_summary": "Observed passage between the Sea of Marmara (Istanbul/Ambarli anchorage) and the central Aegean Sea (near Cavo Doro / Andros), consistent with a southbound Turkish Straits transit; no intermediate AIS records or port calls were publicly ver",
+    "queried_at": "2026-12-24 08:41:48"
+  },
+  "352002489|2026-11-27|38.15,-28.47->2026-12-14|27.82,-97.42": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "North Atlantic Ocean (west of Azores)",
+        "lat": 38.1563,
+        "lng": -29.6828,
+        "timestamp": "2026-11-27 12:00"
+      },
+      {
+        "name": "North Atlantic Ocean (west of Azores)",
+        "lat": 38.1493,
+        "lng": -30.0552,
+        "timestamp": "2026-11-27 14:00"
+      },
+      {
+        "name": "Corpus Christi Anchorage",
+        "lat": 27.82,
+        "lng": -97.05,
+        "timestamp": "2026-12-13 14:44"
+      },
+      {
+        "name": "Corpus Christi Port",
+        "lat": 27.8151,
+        "lng": -97.4158,
+        "timestamp": "2026-12-13 19:16"
+      }
+    ],
+    "features": [
+      "transatlantic",
+      "westbound",
+      "azores_transit",
+      "gulf_of_mexico",
+      "corpus_christi_arrival"
+    ],
+    "route_summary": "OCEAN AZURE completed a direct westbound transatlantic crossing originating from Gibraltar past the Azores (recorded west of Faial/Flores on November 27, 2026), continuing across the North Atlantic and Gulf of Mexico to arrive at the Corpus",
+    "queried_at": "2026-12-24 08:42:00"
   }
 }
