@@ -7126,5 +7126,418 @@
     ],
     "route_summary": "OCEAN AZURE completed a direct westbound transatlantic crossing originating from Gibraltar past the Azores (recorded west of Faial/Flores on November 27, 2026), continuing across the North Atlantic and Gulf of Mexico to arrive at the Corpus",
     "queried_at": "2026-12-24 08:42:00"
+  },
+  "636021014|2026-11-09|-32.23,15.06->2026-11-18|19.91,-18.37": {
+    "corridor": "CAPE",
+    "confidence": "high",
+    "waypoints": [],
+    "features": [
+      "cape_of_good_hope_transit",
+      "south_atlantic_northbound",
+      "singapore_to_sidi_kerir",
+      "west_africa_offshore"
+    ],
+    "route_summary": "Following departure from Singapore en route to Sidi Kerir, Egypt via the Cape of Good Hope, TATESHINA transited northwest through the South Atlantic Ocean off West Africa between 2026-11-09 (off Namibia/South Africa at -32.2265, 15.0613) an",
+    "queried_at": "2026-12-24 12:06:53"
+  },
+  "352003162|2026-11-11|33.37,136.21->2026-12-21|-23.83,151.63": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Oita, Japan",
+        "lat": 33.26,
+        "lng": 131.67,
+        "timestamp": "2026-11-15 00:00"
+      },
+      {
+        "name": "Longyan Port, China (CNLGY)",
+        "lat": 37.42,
+        "lng": 122.64,
+        "timestamp": "2026-11-21 00:00"
+      },
+      {
+        "name": "Longyan Port departure, China",
+        "lat": 37.42,
+        "lng": 122.64,
+        "timestamp": "2026-11-29 04:45"
+      },
+      {
+        "name": "Gladstone Anchorage, Australia",
+        "lat": -23.83,
+        "lng": 151.63,
+        "timestamp": "2026-12-13 01:48"
+      }
+    ],
+    "features": [
+      "japan_coastal",
+      "yellow_sea",
+      "china_port_call",
+      "trans_equatorial_pacific",
+      "east_australia"
+    ],
+    "route_summary": "After departing central Japan on 2026-11-11, SYLVANER called at Oita, Japan on 2026-11-15 before transiting to Longyan Port, China, where it berthed from 2026-11-21 to 2026-11-29. The vessel then sailed across the western Pacific to Gladsto",
+    "queried_at": "2026-12-24 12:07:03"
+  },
+  "636026729|2026-11-09|-33.07,13.75->2026-12-03|29.71,-93.85": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [],
+    "features": [
+      "transatlantic",
+      "south_atlantic_to_us_gulf",
+      "direct_ocean_crossing"
+    ],
+    "route_summary": "ELKA CASSIAN navigated directly across the South and North Atlantic Ocean from off the southwest coast of Africa / South Africa waters towards the US Gulf Coast (Sabine Pass / Port Arthur / Nederland area), with no intermediate canal transi",
+    "queried_at": "2026-12-24 12:07:10"
+  },
+  "357987000|2026-11-08|34.16,132.94->2026-11-27|1.24,103.95": {
+    "corridor": "CHINA_COAST",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Kakogawa Departure",
+        "lat": 34.75,
+        "lng": 134.83,
+        "timestamp": "2026-11-08 10:06"
+      },
+      {
+        "name": "Rayong Arrival",
+        "lat": 12.67,
+        "lng": 101.28,
+        "timestamp": "2026-11-21 11:44"
+      },
+      {
+        "name": "Rayong Departure",
+        "lat": 12.67,
+        "lng": 101.28,
+        "timestamp": "2026-11-22 11:41"
+      },
+      {
+        "name": "Si Racha Arrival",
+        "lat": 13.17,
+        "lng": 100.93,
+        "timestamp": "2026-11-23 03:57"
+      },
+      {
+        "name": "Si Racha Departure",
+        "lat": 13.17,
+        "lng": 100.93,
+        "timestamp": "2026-11-24 06:25"
+      },
+      {
+        "name": "Singapore Arrival",
+        "lat": 1.25,
+        "lng": 103.85,
+        "timestamp": "2026-11-27 09:47"
+      }
+    ],
+    "features": [
+      "japan_to_thailand",
+      "gulf_of_thailand",
+      "south_china_sea_transit",
+      "singapore_strait"
+    ],
+    "route_summary": "After departing Kakogawa/Seto Inland Sea on 2026-11-08, TROPICAL BINTANG sailed through the East and South China Seas to Thailand, calling at Rayong (2026-11-21 to 2026-11-22) and Si Racha (2026-11-23 to 2026-11-24), before transiting south",
+    "queried_at": "2026-12-24 12:07:22"
+  },
+  "357987000|2026-11-27|1.24,103.95->2026-12-15|33.65,136.35": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Tanjung Manis, Malaysia",
+        "lat": 2.1583,
+        "lng": 111.3411,
+        "timestamp": "2026-11-29 00:00"
+      },
+      {
+        "name": "Tanjung Manis Departure, Malaysia",
+        "lat": 2.1583,
+        "lng": 111.3411,
+        "timestamp": "2026-12-05 00:00"
+      },
+      {
+        "name": "Hannan / Sakai Senboku, Osaka Bay, Japan",
+        "lat": 34.46,
+        "lng": 135.25,
+        "timestamp": "2026-12-13 15:36"
+      },
+      {
+        "name": "Sakai Senboku Departure, Japan",
+        "lat": 34.55,
+        "lng": 135.4167,
+        "timestamp": "2026-12-15 07:38"
+      }
+    ],
+    "features": [
+      "singapore_strait_departure",
+      "tanjung_manis_call",
+      "south_china_sea_transit",
+      "philippine_sea_transit",
+      "osaka_bay_call",
+      "japan_coastal_transit"
+    ],
+    "route_summary": "Departing near Singapore on 2026-11-27, TROPICAL BINTANG proceeded to Tanjung Manis, Sarawak, Malaysia (arrived 2026-11-29, departed 2026-12-05). It then transited northeastward across the South China Sea / Philippine Sea to Osaka Bay, Japa",
+    "queried_at": "2026-12-24 12:07:32"
+  },
+  "352467000|2026-11-08|22.11,114.34->2026-11-15|33.48,136.16": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Waters off Hong Kong",
+        "lat": 22.1079,
+        "lng": 114.3419,
+        "timestamp": "2026-11-08 22:19"
+      },
+      {
+        "name": "Approaches to Shingu / Kumano Sea",
+        "lat": 33.4847,
+        "lng": 136.1617,
+        "timestamp": "2026-11-15 09:02"
+      },
+      {
+        "name": "Shingu Port (Arrival)",
+        "lat": 33.725,
+        "lng": 136.002,
+        "timestamp": "2026-11-15 22:28"
+      }
+    ],
+    "features": [
+      "Hong Kong departure",
+      "East China Sea / Philippine Sea transit",
+      "Shingu port call"
+    ],
+    "route_summary": "Following departure from waters south of Hong Kong on 2026-11-08, HK DELIGHT crossed the northern Philippine Sea directly towards the Kii Peninsula of Japan, arriving at the port of Shingu (JPSHN) on 2026-11-15.",
+    "queried_at": "2026-12-24 12:07:40"
+  },
+  "352467000|2026-11-16|33.67,135.98->2026-12-11|-35.04,117.91": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Shingu, Japan (Departure)",
+        "lat": 33.725,
+        "lng": 136.002,
+        "timestamp": "2026-11-20 04:44"
+      },
+      {
+        "name": "Albany, Western Australia (Arrival)",
+        "lat": -35.038,
+        "lng": 117.902,
+        "timestamp": "2026-12-11 00:36"
+      }
+    ],
+    "features": [
+      "japan_to_australia",
+      "philippine_sea",
+      "direct_oceanic_transit"
+    ],
+    "route_summary": "HK DELIGHT completed port operations at Shingu, Japan, departing on 2026-11-20 at 04:44 UTC. The vessel proceeded southward on a standard oceanic route through the Philippine Sea and Western Pacific/Eastern Indian Ocean directly toward Alba",
+    "queried_at": "2026-12-24 12:07:46"
+  },
+  "636026088|2026-11-14|28.94,-95.31->2026-12-23|37.63,137.8": {
+    "corridor": "PANAMA",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Panama Canal Transit / Cristóbal",
+        "lat": 9.35,
+        "lng": -79.9,
+        "timestamp": "2026-11-22 05:46"
+      },
+      {
+        "name": "Panama Canal / Gulf of Panama",
+        "lat": 8.85,
+        "lng": -79.52,
+        "timestamp": "2026-11-24 16:26"
+      }
+    ],
+    "features": [
+      "US_Gulf_departure",
+      "freeport_lng",
+      "panama_canal_transit",
+      "pacific_crossing",
+      "japan_arrival"
+    ],
+    "route_summary": "Departed Freeport, Texas LNG area in mid-November 2026, transited south through the Caribbean to the Panama Canal (arriving at Cristóbal / canal entry on 2026-11-22 and clearing into the Gulf of Panama on 2026-11-24), subsequently performin",
+    "queried_at": "2026-12-24 12:07:52"
+  },
+  "538009374|2026-11-11|50.39,-0.57->2026-11-22|36.83,-75.75": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [],
+    "features": [
+      "transatlantic",
+      "maasvlakte_to_cove_point",
+      "direct_passage"
+    ],
+    "route_summary": "Following departure from Maasvlakte (Rotterdam), Netherlands, on 2026-11-11, MOL HESTIA conducted a direct westbound transatlantic crossing via the English Channel and the North Atlantic Ocean towards the US East Coast (Cove Point LNG termi",
+    "queried_at": "2026-12-24 12:08:01"
+  },
+  "538009374|2026-11-26|38.37,-76.35->2026-12-10|36.16,14.53": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [],
+    "features": [
+      "transatlantic",
+      "gibraltar_strait",
+      "mediterranean_transit"
+    ],
+    "route_summary": "Departed Cove Point LNG terminal area on the US East Coast around 2026-11-26, completing a standard transatlantic voyage across the North Atlantic and entering the Mediterranean Sea via the Strait of Gibraltar toward the central Mediterrane",
+    "queried_at": "2026-12-24 12:08:08"
+  },
+  "353013000|2026-11-08|25.28,120.88->2026-11-14|33.26,136.07": {
+    "corridor": "CHINA_COAST",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Taicang (Arrival)",
+        "lat": 31.6214,
+        "lng": 121.2338,
+        "timestamp": "2026-11-11 04:09"
+      },
+      {
+        "name": "Taicang (Departure)",
+        "lat": 31.6214,
+        "lng": 121.2338,
+        "timestamp": "2026-11-12 04:29"
+      }
+    ],
+    "features": [
+      "taiwan_strait",
+      "east_china_sea",
+      "yangtze_river_estuary",
+      "port_call_taicang",
+      "trans_east_china_sea_to_japan"
+    ],
+    "route_summary": "After transiting northbound through the Taiwan Strait on 2026-11-08, APOLLON HIGHWAY called at the Port of Taicang along the Yangtze River, arriving on 2026-11-11 04:09 UTC and departing on 2026-11-12 04:29 UTC before crossing towards the P",
+    "queried_at": "2026-12-24 12:08:15"
+  },
+  "353013000|2026-11-15|35.46,139.7->2026-12-10|33.48,-117.92": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Off Southern California / approach to Long Beach",
+        "lat": 32.6327,
+        "lng": -117.7811,
+        "timestamp": "2026-12-09 06:10"
+      }
+    ],
+    "features": [
+      "transpacific_eastbound",
+      "yokohama_to_long_beach"
+    ],
+    "route_summary": "Vessel completed a standard eastbound transpacific crossing from Yokohama, Japan to Long Beach, California, recorded en route off the Southern California coast approaching Long Beach on 2026-12-09 before reaching the destination.",
+    "queried_at": "2026-12-24 12:08:21"
+  },
+  "431007188|2026-11-12|35.31,139.73->2026-12-07|40.53,141.54": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [],
+    "features": [
+      "japan_domestic_coastal",
+      "tokyo_bay_to_hachinohe",
+      "no_transit_candidate_regions"
+    ],
+    "route_summary": "HAN EI MARU is a Japanese domestic coastal cement carrier operating exclusively in Japanese home waters between Tokyo Bay (Yokohama/Kawasaki) and northern Honshu (Hachinohe / JP HKP). The vessel did not enter Russian, Arctic NSR, Chinese, o",
+    "queried_at": "2026-12-24 12:08:27"
+  },
+  "356143000|2026-11-09|1.27,104.24->2026-12-03|22.24,114.13": {
+    "corridor": "CHINA_COAST",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Port of Batangas",
+        "lat": 13.76,
+        "lng": 121.05,
+        "timestamp": "2026-11-12 20:17"
+      },
+      {
+        "name": "Port of Hakata (Fukuoka)",
+        "lat": 33.6,
+        "lng": 130.4,
+        "timestamp": "2026-11-19 21:58"
+      },
+      {
+        "name": "Port of Shanghai",
+        "lat": 31.36,
+        "lng": 121.61,
+        "timestamp": "2026-11-28 07:49"
+      },
+      {
+        "name": "Port of Taipei",
+        "lat": 25.16,
+        "lng": 121.39,
+        "timestamp": "2026-11-29 23:36"
+      },
+      {
+        "name": "Shilou, Guangzhou",
+        "lat": 22.98,
+        "lng": 113.52,
+        "timestamp": "2026-12-02 12:00"
+      }
+    ],
+    "features": [
+      "singapore_departure",
+      "philippines_call",
+      "japan_call",
+      "east_china_sea",
+      "taiwan_strait",
+      "pearl_river_delta"
+    ],
+    "route_summary": "Following departure from Singapore on November 9, 2026, TRANS FUTURE 10 conducted an intra-Asian vehicle carrier rotation calling at Batangas (Philippines), Hakata/Fukuoka (Japan), Shanghai (China), Taipei (Taiwan), and Shilou (Guangzhou) b",
+    "queried_at": "2026-12-24 12:08:52"
+  },
+  "356143000|2026-12-03|22.24,114.13->2026-12-21|25.34,121.33": {
+    "corridor": "CHINA_COAST",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Hong Kong",
+        "lat": 22.2404,
+        "lng": 114.1275,
+        "timestamp": "2026-12-03 06:05"
+      },
+      {
+        "name": "Hakata",
+        "lat": 33.606,
+        "lng": 130.401,
+        "timestamp": "2026-12-09 21:57"
+      },
+      {
+        "name": "Hakata Departure",
+        "lat": 33.606,
+        "lng": 130.401,
+        "timestamp": "2026-12-14 07:34"
+      },
+      {
+        "name": "Shanghai (Haitong)",
+        "lat": 31.385,
+        "lng": 121.579,
+        "timestamp": "2026-12-20 09:22"
+      },
+      {
+        "name": "Shanghai Departure",
+        "lat": 31.385,
+        "lng": 121.579,
+        "timestamp": "2026-12-20 12:56"
+      },
+      {
+        "name": "Taipei Approach / North Taiwan",
+        "lat": 25.3429,
+        "lng": 121.3268,
+        "timestamp": "2026-12-21 18:18"
+      }
+    ],
+    "features": [
+      "east_asia_regional_loop",
+      "china_japan_taiwan_route",
+      "vehicles_carrier"
+    ],
+    "route_summary": "Following departure from Hong Kong on 2026-12-03, TRANS FUTURE 10 voyaged north to Hakata, Japan (arrived 2026-12-09, departed 2026-12-14). It then crossed the East China Sea to Shanghai, China (arrived/departed 2026-12-20) before sailing s",
+    "queried_at": "2026-12-24 12:09:02"
   }
 }
