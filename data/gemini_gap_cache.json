@@ -7539,5 +7539,385 @@
     ],
     "route_summary": "Following departure from Hong Kong on 2026-12-03, TRANS FUTURE 10 voyaged north to Hakata, Japan (arrived 2026-12-09, departed 2026-12-14). It then crossed the East China Sea to Shanghai, China (arrived/departed 2026-12-20) before sailing s",
     "queried_at": "2026-12-24 12:09:02"
+  },
+  "351915000|2026-11-16|34.18,134.97->2026-11-23|1.29,104.05": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [],
+    "features": [
+      "japan_to_singapore",
+      "south_china_sea_transit",
+      "ballast_voyage"
+    ],
+    "route_summary": "Following departure from Sakai-Senboku, Japan, TEDORIGAWA completed a direct ballast transit of approximately 2,660 nautical miles across the Philippine Sea, Luzon Strait/South China Sea to Singapore (Changi/Singapore Strait anchorage area)",
+    "queried_at": "2026-12-24 19:26:09"
+  },
+  "352006529|2026-11-14|35.36,139.85->2026-12-07|1.24,103.87": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Ciwandan, Indonesia",
+        "lat": -6.013,
+        "lng": 105.952,
+        "timestamp": "2026-11-30 00:00"
+      },
+      {
+        "name": "South China Sea / Bangka Strait approach",
+        "lat": -1.8086,
+        "lng": 105.0135,
+        "timestamp": "2026-12-03 19:26"
+      },
+      {
+        "name": "Muara Sabak / Jambi approach",
+        "lat": -0.8317,
+        "lng": 103.87,
+        "timestamp": "2026-12-04 23:47"
+      },
+      {
+        "name": "Muara Sabak (Jambi), Indonesia",
+        "lat": -1.13,
+        "lng": 103.85,
+        "timestamp": "2026-12-05 06:00"
+      }
+    ],
+    "features": [
+      "japan_to_indonesia",
+      "ciwandan_call",
+      "muara_sabak_call",
+      "sunda_strait_transit",
+      "singapore_arrival"
+    ],
+    "route_summary": "Departed Kisarazu/Tokyo Bay on 2026-11-16 heading south across East Asian waters to Ciwandan, Indonesia (arrived 2026-11-30, departed 2026-12-02). Proceeded through the Bangka Strait to Muara Sabak / Jambi, Sumatra (stayed 2026-12-04 to 202",
+    "queried_at": "2026-12-24 19:26:25"
+  },
+  "636015557|2026-11-10|8.83,-79.56->2026-12-18|-37.85,144.91": {
+    "corridor": "CHINA_COAST",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Shanghai (Waigaoqiao), China",
+        "lat": 31.3411,
+        "lng": 121.6023,
+        "timestamp": "2026-12-02 10:13"
+      },
+      {
+        "name": "Xiamen, China",
+        "lat": 24.4798,
+        "lng": 118.0617,
+        "timestamp": "2026-12-05 04:38"
+      },
+      {
+        "name": "Melbourne (Webb Dock), Australia",
+        "lat": -37.8467,
+        "lng": 144.9059,
+        "timestamp": "2026-12-16 21:52"
+      }
+    ],
+    "features": [
+      "transpacific_crossing",
+      "china_port_calls",
+      "shanghai_waigaoqiao",
+      "xiamen_port_call",
+      "east_asia_to_oceania"
+    ],
+    "route_summary": "Departed Balboa, Panama on 2026-11-10 following a transpacific crossing to East Asia. The vessel called at Shanghai (Waigaoqiao) from 2026-12-02 to 2026-12-03, then called at Xiamen on 2026-12-05 before proceeding south across the Western P",
+    "queried_at": "2026-12-24 19:26:41"
+  },
+  "636019761|2026-11-23|35.55,140.02->2026-12-14|25.26,121.25": {
+    "corridor": "CHINA_COAST",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Ichihara, Japan (JPICH)",
+        "lat": 35.5464,
+        "lng": 140.0184,
+        "timestamp": "2026-11-24 05:59"
+      },
+      {
+        "name": "Off Weifang, China (CNWEF)",
+        "lat": 37.421,
+        "lng": 119.432,
+        "timestamp": "2026-11-30 02:56"
+      },
+      {
+        "name": "Port of Weifang, China",
+        "lat": 37.2379,
+        "lng": 119.4322,
+        "timestamp": "2026-11-30 06:33"
+      },
+      {
+        "name": "Port of Weifang Departure",
+        "lat": 37.2379,
+        "lng": 119.4322,
+        "timestamp": "2026-12-01 06:09"
+      }
+    ],
+    "features": [
+      "Japan-to-Bohai-Sea",
+      "China-port-call-Weifang",
+      "East-China-Sea-transit"
+    ],
+    "route_summary": "Departed Ichihara/Tokyo Bay, Japan on November 24, transited to the Bohai Sea/Gulf of Bohai calling at Weifang, China from November 30 to December 1, before sailing southwards along the Chinese/East Asian coast towards Taiwan/East China Sea",
+    "queried_at": "2026-12-24 19:26:54"
+  },
+  "636019761|2026-12-14|25.26,121.25->2026-12-19|33.83,136.43": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Departure Port of Taipei, Taiwan",
+        "lat": 25.15,
+        "lng": 121.37,
+        "timestamp": "2026-12-15 23:25"
+      }
+    ],
+    "features": [
+      "taiwan_to_japan",
+      "direct_transit",
+      "tokyo_bay_anchorage"
+    ],
+    "route_summary": "Following departure from Taipei Port (Taiwan) at 23:25 UTC on December 15 (07:25 local on Dec 16), EASTERN POSEIDON navigated standard direct coastal/open-water shipping lanes northeast through the East China Sea and southern Japanese coast",
+    "queried_at": "2026-12-24 19:27:09"
+  },
+  "432817000|2026-11-19|19.63,-17.71->2026-12-16|1.24,103.88": {
+    "corridor": "CAPE",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "South Atlantic Ocean off Namibia/South Africa",
+        "lat": -25.3676,
+        "lng": 10.4761,
+        "timestamp": "2026-11-26 11:44"
+      }
+    ],
+    "features": [
+      "cape_of_good_hope_transit",
+      "south_atlantic",
+      "singapore_arrival"
+    ],
+    "route_summary": "After departing northwest Africa / Mauritania waters heading south in mid-November 2026, ALTAIR LEADER transited southbound down the South Atlantic Ocean past Namibia (-25.3676, 10.4761) on 2026-11-26, rounding the Cape of Good Hope into th",
+    "queried_at": "2026-12-24 19:27:15"
+  },
+  "374909000|2026-11-09|22.27,114.1->2026-11-15|1.25,103.99": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [],
+    "features": [
+      "south_china_sea_transit",
+      "hong_kong_to_singapore_strait",
+      "direct_open_sea_passage"
+    ],
+    "route_summary": "The vessel completed a direct southbound transit across the South China Sea from Hong Kong waters (22.2724°N, 114.1009°E) to the eastern approaches of the Singapore Strait (1.2548°N, 103.9931°E) between November 9 and November 15, 2026. No ",
+    "queried_at": "2026-12-24 19:27:25"
+  },
+  "352006977|2026-11-10|1.27,104.23->2026-11-19|35.52,139.92": {
+    "corridor": "STANDARD",
+    "confidence": "low",
+    "waypoints": [],
+    "features": [
+      "singapore_strait_departure",
+      "tokyo_bay_arrival",
+      "south_china_sea_transit",
+      "direct_passage"
+    ],
+    "route_summary": "Vessel departed Singapore Strait on 2026-11-10 heading northeast toward Japan, arriving in Tokyo Bay / Chiba on 2026-11-19. No intermediate AIS positions or port calls between 2026-11-10 11:32 UTC and 2026-11-19 22:02 UTC are publicly docum",
+    "queried_at": "2026-12-24 19:27:29"
+  },
+  "563078100|2026-11-09|1.24,103.97->2026-11-14|25.45,121.55": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [],
+    "features": [
+      "singapore_strait_departure",
+      "south_china_sea_transit",
+      "taiwan_arrival",
+      "shalun_offshore_terminal"
+    ],
+    "route_summary": "The vessel departed the Singapore Strait on 2026-11-09 and sailed northeast across the South China Sea toward Taiwan, arriving off Sha-lun / northern Taiwan waters on 2026-11-14 following the standard open-sea maritime corridor.",
+    "queried_at": "2026-12-24 19:27:38"
+  },
+  "563078100|2026-11-15|25.41,121.35->2026-12-14|-34.76,18.5": {
+    "corridor": "CAPE",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Taiwan Strait / Sha-lun Offshore",
+        "lat": 25.3582,
+        "lng": 121.1854,
+        "timestamp": "2026-11-15 22:36"
+      },
+      {
+        "name": "Kaohsiung Departure",
+        "lat": 22.61,
+        "lng": 120.26,
+        "timestamp": "2026-11-19 23:07"
+      },
+      {
+        "name": "Singapore Port Call / Departure",
+        "lat": 1.26,
+        "lng": 103.82,
+        "timestamp": "2026-11-26 16:04"
+      }
+    ],
+    "features": [
+      "kaohsiung_call",
+      "singapore_call",
+      "indian_ocean_transit",
+      "cape_of_good_hope"
+    ],
+    "route_summary": "Following operations in Taiwan waters (Sha-lun and Kaohsiung departure on 2026-11-19/20), the VLCC sailed south to Singapore, departing Singapore on 2026-11-26. It then crossed the Indian Ocean via the standard Cape of Good Hope route bound",
+    "queried_at": "2026-12-24 19:27:46"
+  },
+  "636023440|2026-11-10|1.18,103.64->2026-12-13|34.43,32.12": {
+    "corridor": "CAPE",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Strait of Malacca / Singapore Departure",
+        "lat": 1.1849,
+        "lng": 103.6387,
+        "timestamp": "2026-11-10 02:58"
+      },
+      {
+        "name": "Central Mediterranean (Strait of Sicily)",
+        "lat": 37.1935,
+        "lng": 11.6883,
+        "timestamp": "2026-12-10 15:53"
+      },
+      {
+        "name": "Sicily Channel / Ionian Approach",
+        "lat": 36.7383,
+        "lng": 13.2033,
+        "timestamp": "2026-12-10 20:47"
+      },
+      {
+        "name": "Eastern Mediterranean (Approaching Cyprus)",
+        "lat": 34.4278,
+        "lng": 32.1231,
+        "timestamp": "2026-12-13 08:59"
+      }
+    ],
+    "features": [
+      "cape_of_good_hope_transit",
+      "strait_of_gibraltar_entry",
+      "west_to_east_mediterranean"
+    ],
+    "route_summary": "Following departure from Singapore on 2026-11-10, CRUX LEADER circumnavigated via the Cape of Good Hope into the Atlantic, entering the Mediterranean Sea through the Strait of Gibraltar before being detected in the Strait of Sicily on 2026-",
+    "queried_at": "2026-12-24 19:27:56"
+  },
+  "432664000|2026-11-14|8.65,-79.46->2026-11-21|32.55,-117.55": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [],
+    "features": [
+      "panama_canal_departure",
+      "eastern_pacific_transit",
+      "us_west_coast_approach",
+      "non_stop_transit"
+    ],
+    "route_summary": "After completing its Panama Canal transit on 2026-11-14 at the Pacific approach (8.6486°N, 79.4589°W), RHEA LEADER sailed non-stop along the Pacific coast of Central America and Mexico directly toward Southern California, reaching waters of",
+    "queried_at": "2026-12-24 19:28:12"
+  },
+  "432664000|2026-11-24|33.75,-118.21->2026-12-12|35.45,139.68": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Port of Tomakomai arrival, Japan",
+        "lat": 42.633,
+        "lng": 141.633,
+        "timestamp": "2026-12-08 21:45"
+      },
+      {
+        "name": "Port of Tomakomai departure, Japan",
+        "lat": 42.633,
+        "lng": 141.633,
+        "timestamp": "2026-12-09 05:29"
+      },
+      {
+        "name": "Yokohama arrival / Tokyo Bay, Japan",
+        "lat": 35.455,
+        "lng": 139.684,
+        "timestamp": "2026-12-10 22:29"
+      }
+    ],
+    "features": [
+      "transpacific_crossing",
+      "tomakomai_port_call",
+      "japan_coastal"
+    ],
+    "route_summary": "After departing the Long Beach / Los Angeles area on 2026-11-24, RHEA LEADER crossed the North Pacific Ocean directly to Japan, calling at Tomakomai, Hokkaido from 2026-12-08 to 2026-12-09 before arriving in Yokohama on 2026-12-10.",
+    "queried_at": "2026-12-24 19:28:27"
+  },
+  "374674000|2026-11-14|33.4,135.94->2026-12-09|1.43,103.91": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Verde Island Passage / Approach to Batangas",
+        "lat": 13.5691,
+        "lng": 120.7333,
+        "timestamp": "2026-11-20 11:18"
+      },
+      {
+        "name": "Panjang Port",
+        "lat": -5.465,
+        "lng": 105.312,
+        "timestamp": "2026-12-02 09:04"
+      },
+      {
+        "name": "Pasir Gudang / Johor Port",
+        "lat": 1.4325,
+        "lng": 103.9114,
+        "timestamp": "2026-12-08 09:50"
+      }
+    ],
+    "features": [
+      "japan_to_philippines",
+      "south_china_sea_transit",
+      "sunda_strait_panjang",
+      "singapore_strait_pasir_gudang"
+    ],
+    "route_summary": "After departing central Japan on 2026-11-14 heading towards Batangas, Philippines ('PH BTG'), COSMIC POLARIS transited standard western Pacific/South China Sea corridors, reporting off Batangas on 2026-11-20. The vessel subsequently proceed",
+    "queried_at": "2026-12-24 19:28:42"
+  },
+  "538012669|2026-11-27|33.66,136.3->2026-12-23|22.16,114.15": {
+    "corridor": "CHINA_COAST",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Hong Kong Port Arrival",
+        "lat": 22.3,
+        "lng": 114.1,
+        "timestamp": "2026-12-05 08:48"
+      },
+      {
+        "name": "Off Labuan, Sabah, Malaysia / Brunei Bay (en route BN MUA)",
+        "lat": 5.14,
+        "lng": 115.24,
+        "timestamp": "2026-12-10 21:59"
+      },
+      {
+        "name": "Merak / Tanjung Gerem (Prointal), Indonesia Departure",
+        "lat": -5.92,
+        "lng": 105.99,
+        "timestamp": "2026-12-16 01:01"
+      },
+      {
+        "name": "South China Sea (en route to Hong Kong)",
+        "lat": 13.55,
+        "lng": 112.25,
+        "timestamp": "2026-12-20 06:05"
+      }
+    ],
+    "features": [
+      "japan_to_hong_kong",
+      "brunei_sabah_transit",
+      "indonesia_port_call",
+      "south_china_sea_transit"
+    ],
+    "route_summary": "After departing off southern Honshu, Japan in late November 2026, GRACE SULPHUR called at Hong Kong on Dec 5, navigated south past Labuan/Brunei around Dec 10, called at Tanjung Gerem/Merak (Indonesia) around Dec 15-16, and transited north ",
+    "queried_at": "2026-12-24 19:28:54"
   }
 }

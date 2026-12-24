@@ -7883,5 +7883,366 @@
     ],
     "route_summary": "YOZAN operates as an international wood chips and dry bulk carrier. Following woodchip cargo discharge and port calls across the Pearl River / China coast (Hon Gai, Vietnam to Guangzhou / Huangpu New Port and Hong Kong), the vessel departed",
     "queried_at": "2026-12-24 12:01:05"
+  },
+  "357465000": {
+    "found": true,
+    "lat": 22.5283,
+    "lng": 69.0926,
+    "location": "Okha Anchorage, Gulf of Kutch, India",
+    "date": "2026-12-22",
+    "destination": "OKHA ANCH",
+    "corridor": "CAPE",
+    "features": [
+      "long_haul_corridor",
+      "cape_detour",
+      "china_port_call"
+    ],
+    "waypoints": [
+      {
+        "name": "Tangshan, China",
+        "lat": 39.18,
+        "lng": 118.98,
+        "timestamp": "2026-07-03"
+      },
+      {
+        "name": "Newport News / Norfolk, United States",
+        "lat": 36.98,
+        "lng": -76.43,
+        "timestamp": "2026-11-02"
+      },
+      {
+        "name": "Off KwaZulu-Natal, South Africa",
+        "lat": -29.85,
+        "lng": 31.05,
+        "timestamp": "2026-12-05"
+      },
+      {
+        "name": "Okha Anchorage, India",
+        "lat": 22.5283,
+        "lng": 69.0926,
+        "timestamp": "2026-12-22"
+      }
+    ],
+    "route_summary": "Supramax bulk carrier operating on global deep-sea dry bulk trading patterns. Historical trading includes China port calls (e.g. Tangshan, Tieshan). The recent long-haul laden voyage originated from the US East Coast (Newport News/Norfolk) ",
+    "queried_at": "2026-12-24 19:19:31"
+  },
+  "357536000": {
+    "found": true,
+    "lat": -41.7892,
+    "lng": -73.1992,
+    "location": "Calbuco (San Jose), Chile",
+    "date": "2026-12-12",
+    "destination": "Quintero / Ventanas (CL VNT), Chile",
+    "corridor": "REGIONAL",
+    "features": [
+      "coastal_bulk_trade",
+      "south_america_west_coast",
+      "china_port_call",
+      "transpacific_long_haul"
+    ],
+    "waypoints": [
+      {
+        "name": "Golfo Corcovado, Chile",
+        "lat": -43.35,
+        "lng": -73.7,
+        "timestamp": "2026-12-11"
+      },
+      {
+        "name": "Calbuco, Chile",
+        "lat": -41.7892,
+        "lng": -73.1992,
+        "timestamp": "2026-12-12"
+      },
+      {
+        "name": "Quintero / Ventanas, Chile",
+        "lat": -32.78,
+        "lng": -71.53,
+        "timestamp": "2026-12-22"
+      }
+    ],
+    "route_summary": "SANYU (IMO 9811878) is a Supramax bulk carrier operating on global long-haul dry bulk trades connecting East Asia (historical port calls in China, Hong Kong, and Japan), the US Gulf (New Orleans/Houston via the Panama corridor), and South A",
+    "queried_at": "2026-12-24 19:19:31"
+  },
+  "357570000": {
+    "found": true,
+    "lat": 12.9625,
+    "lng": 120.2598,
+    "location": "Makassar Strait / Mindoro Strait coastal corridor en route to Mamuju Anchorage",
+    "date": "2026-12-18",
+    "destination": "ID MJU (Mamuju, Indonesia)",
+    "corridor": "REGIONAL",
+    "features": [
+      "china_port_call",
+      "southeast_asia_trade",
+      "strait_transit",
+      "coastal_anchorage"
+    ],
+    "waypoints": [
+      {
+        "name": "Zhangjiagang, China",
+        "lat": 31.9833,
+        "lng": 120.5667,
+        "timestamp": "2026-12-14"
+      },
+      {
+        "name": "East of Taiwan / Philippine Sea",
+        "lat": 24.7249,
+        "lng": 122.5214,
+        "timestamp": "2026-12-06"
+      },
+      {
+        "name": "Mindoro Strait / West Philippines",
+        "lat": 12.9625,
+        "lng": 120.2598,
+        "timestamp": "2026-12-18"
+      },
+      {
+        "name": "Makassar Strait / Mamuju, Indonesia",
+        "lat": -2.67,
+        "lng": 118.88,
+        "timestamp": "2026-12-24"
+      }
+    ],
+    "route_summary": "GLOBAL JUPITER operates in regular regional East Asia and Southeast Asia liquid chemical/product distribution trades. Recent AIS port call records show repeated shuttle rotations between Malaysian/Indonesian loading ports (e.g., Lahad Datu,",
+    "queried_at": "2026-12-24 19:19:31"
+  },
+  "357726000": {
+    "found": true,
+    "lat": 33.2588,
+    "lng": 131.6819,
+    "location": "Oita Anchorage, Japan",
+    "date": "2026-12-23",
+    "destination": "JPOIT",
+    "corridor": "REGIONAL",
+    "features": [
+      "china_port_call",
+      "east_asia_regional_trade",
+      "japan_coast",
+      "anchorage_arrival"
+    ],
+    "waypoints": [
+      {
+        "name": "Taizhou / Gaogang, China",
+        "lat": 32.3167,
+        "lng": 119.8833,
+        "timestamp": "2026-12-08"
+      },
+      {
+        "name": "Taiwan Strait / East China Sea Passage",
+        "lat": 25.0,
+        "lng": 122.0,
+        "timestamp": "2026-12-19"
+      },
+      {
+        "name": "Oita Anchorage, Japan",
+        "lat": 33.2588,
+        "lng": 131.6819,
+        "timestamp": "2026-12-21"
+      }
+    ],
+    "route_summary": "Operates primarily in East Asia regional bulk and breakbulk trade between China and Japan. Terrestrial AIS and port logs record a departure from Gaogang (Taizhou, China) in early December 2026, transiting northeastward through coastal water",
+    "queried_at": "2026-12-24 19:19:31"
+  },
+  "357740000": {
+    "found": true,
+    "lat": -9.413,
+    "lng": -34.9762,
+    "location": "Coastal waters off Northeast Brazil, South Atlantic Ocean",
+    "date": "2026-12-12",
+    "destination": "SW PASS / US MSY",
+    "corridor": "REGIONAL",
+    "features": [
+      "transatlantic_long_haul",
+      "south_atlantic_transit",
+      "gulf_of_mexico_inbound",
+      "chemical_trade"
+    ],
+    "waypoints": [
+      {
+        "name": "Paranaguá Anchorage, Brazil",
+        "lat": -25.52,
+        "lng": -48.51,
+        "timestamp": "2026-12-08"
+      },
+      {
+        "name": "Northeast Brazil Coast (T-AIS Station)",
+        "lat": -9.413,
+        "lng": -34.9762,
+        "timestamp": "2026-12-12"
+      }
+    ],
+    "route_summary": "Chemical/products tanker CHEMROAD WING departed Paranaguá, Brazil on December 8, 2026, transiting northward along the Brazilian coastline across terrestrial AIS tracking stations en route to Southwest Pass / New Orleans, United States (ETA ",
+    "queried_at": "2026-12-24 19:19:31"
+  },
+  "357918000": {
+    "found": true,
+    "lat": 2.5944,
+    "lng": 101.4701,
+    "location": "Malacca Strait",
+    "date": "2026-12-08",
+    "destination": "DJENO OIL TERM.",
+    "corridor": "CAPE",
+    "features": [
+      "china_port_call",
+      "strait_transit",
+      "long_haul_corridor",
+      "cape_detour"
+    ],
+    "waypoints": [
+      {
+        "name": "Ningbo Anchorage, East China Sea",
+        "lat": 29.6072,
+        "lng": 123.0457,
+        "timestamp": "2026-11-20"
+      },
+      {
+        "name": "Huizhou Anchorage, China",
+        "lat": 22.65,
+        "lng": 114.75,
+        "timestamp": "2026-12-01"
+      },
+      {
+        "name": "Strait of Malacca",
+        "lat": 2.5944,
+        "lng": 101.4701,
+        "timestamp": "2026-12-08"
+      }
+    ],
+    "route_summary": "VLCC operating on intercontinental crude oil routes between China and West Africa/Latin America. AIS track shows discharge/anchorage calls along coastal China (Ningbo and Huizhou), followed by southbound passage through the Malacca Strait h",
+    "queried_at": "2026-12-24 19:19:31"
+  },
+  "357932000": {
+    "found": true,
+    "lat": 25.559,
+    "lng": 120.4894,
+    "location": "Taiwan Strait / East China Sea off Zhoushan approach",
+    "date": "2026-10-19",
+    "destination": "Mejillones, Chile",
+    "corridor": "CHINA_COAST",
+    "features": [
+      "china_port_call",
+      "transpacific_long_haul",
+      "taiwan_strait_transit",
+      "coastal_ais_coverage"
+    ],
+    "waypoints": [
+      {
+        "name": "East China Sea / Taiwan Strait",
+        "lat": 25.559,
+        "lng": 120.4894,
+        "timestamp": "2026-10-19"
+      },
+      {
+        "name": "Yizheng, China",
+        "lat": 32.27,
+        "lng": 119.18,
+        "timestamp": "2026-11-14"
+      },
+      {
+        "name": "Yeosu Anchorage, South Korea",
+        "lat": 34.74,
+        "lng": 127.76,
+        "timestamp": "2026-11-17"
+      }
+    ],
+    "route_summary": "Chemical/products tanker trading across East Asia and long-haul Pacific routes. Terrestrial AIS recorded transit through the Taiwan Strait/East China Sea towards Zhoushan and subsequent departure from Yizheng (Yangtze River, China) and Yeos",
+    "queried_at": "2026-12-24 19:19:31"
+  },
+  "370096000": {
+    "found": true,
+    "lat": -20.5833,
+    "lng": 117.1833,
+    "location": "Port Walcott (Cape Lambert), Western Australia",
+    "date": "2026-12-21",
+    "destination": "Kakogawa, Japan",
+    "corridor": "REGIONAL",
+    "features": [
+      "strait_transit",
+      "long_haul_corridor",
+      "china_port_call"
+    ],
+    "waypoints": [
+      {
+        "name": "Lombok Strait",
+        "lat": -8.9418,
+        "lng": 115.6522,
+        "timestamp": "2026-12-17"
+      },
+      {
+        "name": "Port Walcott, Western Australia",
+        "lat": -20.5833,
+        "lng": 117.1833,
+        "timestamp": "2026-12-21"
+      }
+    ],
+    "route_summary": "Capesize bulk carrier operating regular dry-bulk iron ore and raw materials trade loops linking Western Australian iron ore export terminals (such as Port Walcott / Cape Lambert) and South Africa (Saldanha Bay) with East Asian industrial ce",
+    "queried_at": "2026-12-24 19:19:31"
+  },
+  "370168000": {
+    "found": true,
+    "lat": 36.4172,
+    "lng": 126.4889,
+    "location": "Boryeong LNG Terminal, South Korea",
+    "date": "2026-12-17",
+    "destination": "Bintuni (ID NTI)",
+    "corridor": "REGIONAL",
+    "features": [
+      "tangguh_lng_dedicated_trade",
+      "east_asia_regional_corridor",
+      "strait_transit"
+    ],
+    "waypoints": [
+      {
+        "name": "Tangguh LNG Terminal (Bintuni), Indonesia",
+        "lat": -2.44,
+        "lng": 133.15,
+        "timestamp": "2026-12-06"
+      },
+      {
+        "name": "Boryeong LNG Terminal, South Korea",
+        "lat": 36.4172,
+        "lng": 126.4889,
+        "timestamp": "2026-12-17"
+      }
+    ],
+    "route_summary": "TANGGUH FOJA operates as a dedicated regional LNG shuttle carrier transporting liquefied natural gas from the Tangguh LNG export terminal in Papua/Bintuni, Indonesia to East Asian receiving terminals in South Korea (e.g., Boryeong, Yeosu), ",
+    "queried_at": "2026-12-24 19:19:31"
+  },
+  "370221000": {
+    "found": true,
+    "lat": -18.7,
+    "lng": 153.5,
+    "location": "Coral Sea / East Coast Australia approach",
+    "date": "2026-12-19",
+    "destination": "Newcastle, Australia",
+    "corridor": "REGIONAL",
+    "features": [
+      "east_asia_australia_dry_bulk_trade",
+      "south_korea_port_call",
+      "japan_port_call",
+      "australian_coal_corridor"
+    ],
+    "waypoints": [
+      {
+        "name": "Noshiro, Japan",
+        "lat": 40.21,
+        "lng": 140.02,
+        "timestamp": "2026-12-04"
+      },
+      {
+        "name": "Yeosu, South Korea",
+        "lat": 34.74,
+        "lng": 127.74,
+        "timestamp": "2026-12-07"
+      },
+      {
+        "name": "Newcastle Approaches, Australia",
+        "lat": -18.7,
+        "lng": 153.5,
+        "timestamp": "2026-12-19"
+      }
+    ],
+    "route_summary": "Operates primarily in the Asia-Pacific bulk cargo trade (coal/mineral commodities), serving round trips between East Asian discharge/bunkering ports (such as Noshiro, Japan and Yeosu, South Korea) and major Australian loading hubs like Newc",
+    "queried_at": "2026-12-24 19:19:31"
   }
 }
