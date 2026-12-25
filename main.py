@@ -35,7 +35,7 @@ try:
   from shapely.geometry import Point, mapping
   from shapely.ops import unary_union
 except ImportError:
-  subprocess.check_call([sys.executable, '-m', 'pip', 'install', 'searoute', 'shapely'])
+  subprocess.check_call([sys.executable, '-m', 'pip', 'install', 'searoute', 'igraph', 'shapely'])
   import searoute as sr
   from shapely.geometry import Point, mapping
   from shapely.ops import unary_union
@@ -1041,12 +1041,45 @@ def route_transits_suez_or_red_sea(coords):
   if not coords:
     return False
   for pt in coords:
-    if 12.2 <= pt[0] <= 31.3 and 32.1 <= pt[1] <= 43.6:
+    if 12.2 <= pt[0] <= 31.1 and 32.1 <= pt[1] <= 43.6:
+      return True
+  return False
+
+def route_transits_bab_el_mandeb(coords):
+  """バブ・エル・マンデブ海峡（紅海南口〜アデン湾西端）を通過するか判定"""
+  if not coords:
+    return False
+  for pt in coords:
+    if 11.8 <= pt[0] <= 14.5 and 42.3 <= pt[1] <= 44.5:
       return True
   return False
 
 def is_in_red_sea_or_suez_endpoint(pt):
-  return 11.5 <= pt[0] <= 31.6 and 32.0 <= pt[1] <= 44.2
+  """
+  紅海内部・アカバ湾・スエズ湾南側（30.05N以南）のみを紅海内実測端点とみなす。
+  ポートサイド地中海側沖合（31.2N〜31.6N）は含めないことで、アジア<->ポートサイド間の
+  長距離空白区間が未検証のままスエズ直通になるのを防止する。
+  """
+  return 12.3 <= pt[0] <= 30.05 and 32.2 <= pt[1] <= 43.8
+
+def is_strictly_confirmed_suez_transit(gemini_rec, p1, p2):
+  """
+  紅海内に実測端点がない長距離区間において、Gemini検索結果がスエズ・紅海通航を
+  十分な根拠（high信頼度、または紅海・スエズ内の中継waypoint付きmedium）で裏付けているか判定。
+  """
+  if not gemini_rec or str(gemini_rec.get('corridor', '')).upper() != 'SUEZ':
+    return False
+  conf = str(gemini_rec.get('confidence', '')).lower()
+  wps = gemini_rec.get('waypoints') or []
+  has_red_sea_wp = any(
+    12.0 <= float(w.get('lat', 0)) <= 30.9 and 32.1 <= float(w.get('lng', 0)) <= 44.0
+    for w in wps if isinstance(w, dict) and w.get('lat') is not None and w.get('lng') is not None
+  )
+  # バブ・エル・マンデブを跨いでインド洋と地中海/大西洋を直結する区間は、紅海内の中継実績またはhigh信頼度を必須とする
+  crosses_full_red_sea = (p1[1] < 33.0 and p2[1] > 45.0) or (p1[1] > 45.0 and p2[1] < 33.0)
+  if crosses_full_red_sea:
+    return (conf == 'high' and has_red_sea_wp)
+  return conf == 'high' or (conf == 'medium' and has_red_sea_wp)
 
 def get_offshore_candidates(pt):
   candidates = []
@@ -1482,9 +1515,11 @@ def reroute_via_cape_of_good_hope(p1, p2):
   return None
 
 def should_divert_suez_to_cape(suez_coords, p1, p2, time_diff_hrs=None, prev_vec=None, next_vec=None, confirmed_suez=False):
-  # ポートサイド・スエズ湾・アカバ・紅海内に実測AIS端点がある区間（例: HELIOS LEADER のポートサイド<->アカバ）はそのまま維持
+  # アカバ・紅海内部・スエズ湾南側（30.05N以南）に実測AIS端点がある短・中距離区間のみ保護
   if is_in_red_sea_or_suez_endpoint(p1) or is_in_red_sea_or_suez_endpoint(p2):
-    return False
+    # ただし他端が東アジア（95E以東）でバブ・エル・マンデブを跨ぐ超長距離区間は保護しない
+    if not ((p1[1] > 95.0 or p2[1] > 95.0) and route_transits_bab_el_mandeb(suez_coords)):
+      return False
   if confirmed_suez:
     return False
   if not route_transits_suez_or_red_sea(suez_coords):
@@ -1495,9 +1530,9 @@ def should_divert_suez_to_cape(suez_coords, p1, p2, time_diff_hrs=None, prev_vec
   if p1[1] > 60.0 and p2[1] < 30.0 and (next_vec is not None):
     if p2[0] < 37.5 and p2[1] < 0.0 and (next_vec[1] > 0.4):
       return True
-  # 紅海・スエズ内に実測点が1つもない東西長距離空白区間は、GeminiでSUEZ通航と確認されない限り原則喜望峰迂回を優先
-  crosses_east_west = (p1[1] < 31.5 and p2[1] > 45.0) or (p1[1] > 45.0 and p2[1] < 31.5)
-  if crosses_east_west:
+  # ポートサイド地中海側（31.2N〜32.6E付近）を含む地中海/欧州側(<33.5E)とインド洋/アジア側(>44.5E)を跨ぐ区間は原則喜望峰迂回
+  crosses_east_west = (p1[1] < 33.5 and p2[1] > 44.5) or (p1[1] > 44.5 and p2[1] < 33.5)
+  if crosses_east_west or route_transits_bab_el_mandeb(suez_coords):
     if not time_diff_hrs or time_diff_hrs <= 0:
       return True
     cape_est_nm = haversine_nm(p1, CAPE_GOOD_HOPE) + haversine_nm(CAPE_GOOD_HOPE, p2)
@@ -1946,6 +1981,29 @@ def register_segment_to_grid(p1, p2, mmsi, grid_map, grid_size):
     keys.add(gk)
   return list(keys)
 
+def split_polyline_by_max_span(coords, max_span_deg=3.5, max_pts=24):
+  """
+  1セグメントが数千kmに跨って別海域（例：ポートサイド沖やマラッカ海峡）の船舶まで
+  shared_mmsis に巻き込むのを防ぐため、角度距離ベースで細かくセグメント分割する。
+  """
+  if not coords or len(coords) < 2:
+    return []
+  chunks = []
+  curr = [coords[0]]
+  acc_deg = 0.0
+  for i in range(1, len(coords)):
+    d = geo_dist_deg(coords[i - 1], coords[i])
+    if len(curr) >= 2 and (acc_deg + d > max_span_deg or len(curr) >= max_pts):
+      chunks.append(curr)
+      curr = [coords[i - 1], coords[i]]
+      acc_deg = d
+    else:
+      curr.append(coords[i])
+      acc_deg += d
+  if len(curr) >= 2:
+    chunks.append(curr)
+  return chunks
+
 def update_history_and_generate_tracks(live_ships, master_map, existing_latest, port_dict):
   t_start = time.time()
   ROUTE_ERROR_COUNTS.clear()
@@ -2192,29 +2250,29 @@ def update_history_and_generate_tracks(live_ships, master_map, existing_latest, 
             nsr_fn = lambda a, b, extra_waypoints=None: reroute_via_northern_sea_route(a, b, query_valid_searoute, subdivide_long_segments, route_crosses_land, extra_waypoints=extra_waypoints)
             leg_fn = lambda a, b: interpolate_sea_route_linear(a, b, is_port_route=True, mmsi=mmsi)
             gemini_route = build_route_from_gemini_guidance(prev_p, curr_p, time_diff_hrs, gemini_rec, get_port_approach_point, leg_fn, reroute_via_cape_of_good_hope, nsr_fn, max_speed_knots=MAX_GENERAL_SPEED_KNOTS, mmsi=mmsi)
+            # Gemini構築ルートがバブ・エル・マンデブ/紅海を通る場合も、厳格裏付けがなければ採用しない
+            if gemini_route and route_transits_suez_or_red_sea(gemini_route) and (not is_in_red_sea_or_suez_endpoint(prev_p)) and (not is_in_red_sea_or_suez_endpoint(curr_p)):
+              if not is_strictly_confirmed_suez_transit(gemini_rec, prev_p, curr_p):
+                gemini_route = None
             if gemini_route:
               interpolated = finalize_endpoints(gemini_route, prev_p, curr_p)
               curr_protect = True
               curr_searoute = True
               gemini_assisted_legs += 1
-        confirmed_suez_by_gemini = bool(
-            gemini_rec and gemini_rec.get('corridor') == 'SUEZ' and gemini_rec.get('confidence') in ('high', 'medium')
-        )
+        confirmed_suez_by_gemini = is_strictly_confirmed_suez_transit(gemini_rec, prev_p, curr_p)
         if not interpolated:
           err_info = {}
           # スエズ通過の可能性がある区間が未照会なら先に個別照会して実績回廊(SUEZ/CAPE/NSR)を確認
           if (not gemini_rec) and (not is_in_red_sea_or_suez_endpoint(prev_p)) and (not is_in_red_sea_or_suez_endpoint(curr_p)):
-            prelim_cross = (prev_p[1] < 31.5 and curr_p[1] > 45.0) or (prev_p[1] > 45.0 and curr_p[1] < 31.5)
+            prelim_cross = (prev_p[1] < 33.5 and curr_p[1] > 44.5) or (prev_p[1] > 44.5 and curr_p[1] < 33.5)
             if prelim_cross:
               gemini_rec = query_gemini_suez_verification(mmsi, ship_meta, prev_t, prev_p, curr_t, curr_p, prev_dest=prev_d, curr_dest=curr_d)
-              confirmed_suez_by_gemini = bool(
-                  gemini_rec and gemini_rec.get('corridor') == 'SUEZ' and gemini_rec.get('confidence') in ('high', 'medium')
-              )
+              confirmed_suez_by_gemini = is_strictly_confirmed_suez_transit(gemini_rec, prev_p, curr_p)
               if gemini_rec and gemini_rec.get('corridor') != 'SUEZ':
                 nsr_fn = lambda a, b, extra_waypoints=None: reroute_via_northern_sea_route(a, b, query_valid_searoute, subdivide_long_segments, route_crosses_land, extra_waypoints=extra_waypoints)
                 leg_fn = lambda a, b: interpolate_sea_route_linear(a, b, is_port_route=True, mmsi=mmsi)
                 suez_alt_route = build_route_from_gemini_guidance(prev_p, curr_p, time_diff_hrs, gemini_rec, get_port_approach_point, leg_fn, reroute_via_cape_of_good_hope, nsr_fn, max_speed_knots=MAX_GENERAL_SPEED_KNOTS, mmsi=mmsi)
-                if suez_alt_route:
+                if suez_alt_route and (not route_transits_suez_or_red_sea(suez_alt_route)):
                   interpolated = finalize_endpoints(suez_alt_route, prev_p, curr_p)
                   curr_protect = True
                   curr_searoute = True
@@ -2222,16 +2280,19 @@ def update_history_and_generate_tracks(live_ships, master_map, existing_latest, 
                   print(f"[INFO][GEMINI_SUEZ_VERIFY] MMSI={mmsi} スエズ案を {gemini_rec.get('corridor')} へ補正", flush=True)
           if not interpolated:
             interpolated = interpolate_sea_route_linear(prev_p, curr_p, time_diff_hrs=time_diff_hrs, prev_speed=prev_s, mmsi=mmsi, prev_vec=prev_vec, next_vec=next_vec, error_out=err_info, ship_info=ship_meta, gemini_rec=gemini_rec, confirmed_suez=confirmed_suez_by_gemini)
-          # sparse_zonesの有無にかかわらず、紅海端点がなくスエズ通過案が残った場合の最終検証・迂回フォールバック
-          if interpolated and route_transits_suez_or_red_sea(interpolated) and (not is_in_red_sea_or_suez_endpoint(prev_p)) and (not is_in_red_sea_or_suez_endpoint(curr_p)) and (not confirmed_suez_by_gemini):
+          # 紅海内(30.05N以南)の実測端点がなくスエズ通過案が残った場合の最終検証・迂回フォールバック
+          red_sea_protected = (is_in_red_sea_or_suez_endpoint(prev_p) or is_in_red_sea_or_suez_endpoint(curr_p)) and not ((prev_p[1] > 95.0 or curr_p[1] > 95.0) and route_transits_bab_el_mandeb(interpolated or []))
+          if interpolated and route_transits_suez_or_red_sea(interpolated) and (not red_sea_protected) and (not confirmed_suez_by_gemini):
             suez_rec = gemini_rec or query_gemini_suez_verification(mmsi, ship_meta, prev_t, prev_p, curr_t, curr_p, prev_dest=prev_d, curr_dest=curr_d)
-            suez_confirmed = bool(suez_rec and suez_rec.get('corridor') == 'SUEZ' and suez_rec.get('confidence') in ('high', 'medium'))
+            suez_confirmed = is_strictly_confirmed_suez_transit(suez_rec, prev_p, curr_p)
             if not suez_confirmed:
               nsr_fn = lambda a, b, extra_waypoints=None: reroute_via_northern_sea_route(a, b, query_valid_searoute, subdivide_long_segments, route_crosses_land, extra_waypoints=extra_waypoints)
               leg_fn = lambda a, b: interpolate_sea_route_linear(a, b, is_port_route=True, mmsi=mmsi)
               suez_alt_route = None
-              if suez_rec:
-                suez_alt_route = build_route_from_gemini_guidance(prev_p, curr_p, time_diff_hrs, suez_rec, get_port_approach_point, leg_fn, reroute_via_cape_of_good_hope, nsr_fn, max_speed_knots=MAX_GENERAL_SPEED_KNOTS, mmsi=mmsi)
+              if suez_rec and suez_rec.get('corridor') != 'SUEZ':
+                cand_alt = build_route_from_gemini_guidance(prev_p, curr_p, time_diff_hrs, suez_rec, get_port_approach_point, leg_fn, reroute_via_cape_of_good_hope, nsr_fn, max_speed_knots=MAX_GENERAL_SPEED_KNOTS, mmsi=mmsi)
+                if cand_alt and (not route_transits_suez_or_red_sea(cand_alt)):
+                  suez_alt_route = cand_alt
               if not suez_alt_route:
                 if should_divert_to_nsr(interpolated, prev_p, curr_p, time_diff_hrs, nsr_fn, ship_info=ship_meta, prev_vec=prev_vec, next_vec=next_vec, gemini_rec=suez_rec):
                   suez_alt_route = nsr_fn(prev_p, curr_p)
@@ -2313,15 +2374,8 @@ def update_history_and_generate_tracks(live_ships, master_map, existing_latest, 
     calculated_headings[mmsi] = heading
     segments = []
     for coords in processed_blocks:
-      n_pts = len(coords)
-      num_chunks = min(12, max(1, (n_pts - 1) // 6))
-      chunk_size = (n_pts - 1) / float(num_chunks)
-      for c_idx in range(num_chunks):
-        s_i = int(round(c_idx * chunk_size))
-        e_i = int(round((c_idx + 1) * chunk_size))
-        if e_i <= s_i:
-          e_i = min(n_pts - 1, s_i + 1)
-        sub_chunk = coords[s_i:e_i + 1]
+      fine_chunks = split_polyline_by_max_span(coords, max_span_deg=3.5, max_pts=24)
+      for sub_chunk in fine_chunks:
         if len(sub_chunk) >= 2:
           chunk_g_keys = set()
           for k in range(len(sub_chunk) - 1):
