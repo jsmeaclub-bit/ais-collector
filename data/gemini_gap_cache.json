@@ -9591,5 +9591,657 @@
     ],
     "route_summary": "The vessel departed the US Gulf / Mississippi River region (New Orleans) in mid-November 2026 and proceeded via a standard direct North Atlantic open-ocean transit directly to the North Sea / Rotterdam approaches.",
     "queried_at": "2026-12-25 00:56:41"
+  },
+  "538008524|2026-11-16|34.4,135.05->2026-12-13|-28.32,154.17": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Port of Hakata (Fukuoka), Japan - Arrival",
+        "lat": 33.6287,
+        "lng": 130.3766,
+        "timestamp": "2026-11-20 20:03"
+      },
+      {
+        "name": "Port of Hakata (Fukuoka), Japan - Departure",
+        "lat": 33.6287,
+        "lng": 130.3766,
+        "timestamp": "2026-11-28 13:08"
+      }
+    ],
+    "features": [
+      "japan_coastal_transit",
+      "port_call_hakata",
+      "western_pacific_southbound"
+    ],
+    "route_summary": "Following departure from Nishinomiya/Kobe on 2026-11-16, MONDIAL SUN transited to Hakata (Fukuoka), Japan, berthing from 2026-11-20 to 2026-11-28. The vessel subsequently departed Hakata heading southward across the Western Pacific toward P",
+    "queried_at": "2026-12-25 11:58:29"
+  },
+  "431000175|2026-12-12|35.55,140.02->2026-12-22|39.8,139.97": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Port of Goi (Chiba)",
+        "lat": 35.53,
+        "lng": 140.06,
+        "timestamp": "2026-12-14 03:52"
+      }
+    ],
+    "features": [
+      "japan_coastal",
+      "tokyo_bay",
+      "honshu_coastal"
+    ],
+    "route_summary": "Domestic Japanese coastal transit from Tokyo Bay (departing Goi on 2026-12-14 03:52 UTC) navigating along Honshu towards northern/western Japan waters (approaching Akita / Sea of Japan area by Dec 22).",
+    "queried_at": "2026-12-25 11:58:36"
+  },
+  "370298000|2026-11-11|25.21,121.01->2026-11-15|33.59,136.11": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [],
+    "features": [
+      "taiwan_strait",
+      "east_china_sea",
+      "kii_channel_approach",
+      "japan_coastal"
+    ],
+    "route_summary": "Vessel departed northwestern Taiwan waters (25.2061°N, 121.0085°E) on 2026-11-11 and followed a standard East China Sea / Pacific coastal transit northeast toward Japan, arriving off the Kii Peninsula / Kumano Sea approach (33.5921°N, 136.1",
+    "queried_at": "2026-12-25 11:58:41"
+  },
+  "431450000|2026-11-16|41.52,-71.35->2026-11-26|53.62,6.35": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [],
+    "features": [
+      "transatlantic_crossing",
+      "us_east_coast_to_north_sea",
+      "davisville_to_emden_corridor"
+    ],
+    "route_summary": "Vessel completed a direct standard North Atlantic crossing from Davisville, Rhode Island (US East Coast) to the German Bight / North Sea approaches toward Emden over a 10-day period with no intermediate port calls or canal transits.",
+    "queried_at": "2026-12-25 11:58:44"
+  },
+  "431007132|2026-11-11|39.77,140.04->2026-11-23|37.18,137.72": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [],
+    "features": [
+      "japan-domestic-coastal",
+      "sea-of-japan",
+      "feeder-service"
+    ],
+    "route_summary": "NATORI is a Japanese domestic coastal container feeder vessel operating regular routes between ports along the Sea of Japan coast (including Akita and Naoetsu/Toyama Bay). The start coordinate (39.7679, 140.0381) lies at Akita and the end c",
+    "queried_at": "2026-12-25 11:58:50"
+  },
+  "431007132|2026-12-04|37.63,137.66->2026-12-23|39.78,139.97": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Hibikishinko / Kitakyushu, Japan",
+        "lat": 33.9167,
+        "lng": 130.7833,
+        "timestamp": "2026-12-06 00:00"
+      },
+      {
+        "name": "Off Nikaho / Akita, Sea of Japan",
+        "lat": 39.02,
+        "lng": 139.68,
+        "timestamp": "2026-12-13 13:14"
+      },
+      {
+        "name": "Off Wajima / Noto Peninsula, Sea of Japan",
+        "lat": 37.45,
+        "lng": 136.9,
+        "timestamp": "2026-12-15 00:00"
+      },
+      {
+        "name": "Hibiki-nada / Kitakyushu approaches",
+        "lat": 33.95,
+        "lng": 130.75,
+        "timestamp": "2026-12-17 10:34"
+      }
+    ],
+    "features": [
+      "domestic_coastal_feeder",
+      "sea_of_japan_circuit",
+      "kitakyushu_hibiki_call",
+      "akita_funagawa_service"
+    ],
+    "route_summary": "NATORI operated exclusively along standard Japanese domestic coastal/feeder shipping routes in the Sea of Japan and Tsushima/Kanmon approaches, shuttling between ports in western Honshu/Kyushu (Hibikishinko/Kitakyushu) and northwestern Hons",
+    "queried_at": "2026-12-25 11:58:56"
+  },
+  "352005274|2026-11-13|33.39,136.05->2026-11-17|22.34,114.11": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Off Shionomisaki / Kii Peninsula, Japan",
+        "lat": 33.3939,
+        "lng": 136.0519,
+        "timestamp": "2026-11-13 17:59"
+      },
+      {
+        "name": "Hong Kong Port Arrival",
+        "lat": 22.3401,
+        "lng": 114.1149,
+        "timestamp": "2026-11-17 01:16"
+      },
+      {
+        "name": "Hong Kong Port (Kwai Chung)",
+        "lat": 22.3401,
+        "lng": 114.1149,
+        "timestamp": "2026-11-17 06:40"
+      }
+    ],
+    "features": [
+      "japan_hongkong_direct",
+      "philippine_sea_transit",
+      "luzon_strait_or_taiwan_strait",
+      "toyofuji_shipping_service"
+    ],
+    "route_summary": "Direct open-water voyage from central Japan (off Kii Peninsula/Nagoya corridor) across the Philippine Sea and northern South China Sea directly to Hong Kong, arriving on 2026-11-17 without intermediate port calls.",
+    "queried_at": "2026-12-25 11:59:04"
+  },
+  "431651000|2026-11-11|13.2,80.45->2026-11-21|-29.58,31.79": {
+    "corridor": "CAPE",
+    "confidence": "high",
+    "waypoints": [],
+    "features": [
+      "indian-ocean-transit",
+      "direct-passage",
+      "ennore-to-durban"
+    ],
+    "route_summary": "Following departure from Ennore (Kamarajar Port, Chennai) on 2026-11-11, Olympian Highway executed an open-ocean transit across the Indian Ocean directly toward South Africa without intermediate port calls, arriving off Durban on 2026-11-21",
+    "queried_at": "2026-12-25 11:59:10"
+  },
+  "352002184|2026-11-13|33.3,136.34->2026-12-01|1.29,104.23": {
+    "corridor": "CHINA_COAST",
+    "confidence": "low",
+    "waypoints": [],
+    "features": [
+      "japan-to-singapore-transit",
+      "south-china-sea",
+      "no-intermediate-terrestrial-ais-position"
+    ],
+    "route_summary": "Vessel departed off the southern coast of Honshu, Japan on 2026-11-13 and arrived at the eastern approaches of the Singapore Strait on 2026-12-01. No intermediate publicly reported waypoints or port calls were verified between these two dat",
+    "queried_at": "2026-12-25 11:59:15"
+  },
+  "374316000|2026-11-11|25.19,121.06->2026-12-02|33.91,136.77": {
+    "corridor": "STANDARD",
+    "confidence": "low",
+    "waypoints": [],
+    "features": [
+      "taiwan_strait",
+      "east_china_sea",
+      "south_coast_japan",
+      "no_intermediate_terrestrial_ais"
+    ],
+    "route_summary": "Vessel departed offshore north Taiwan (Taiwan Strait / East China Sea entrance) on 2026-11-11 and arrived off the southern coast of Honshu, Japan near Kumano Sea on 2026-12-02. No publicly verified intermediate AIS positions or port calls w",
+    "queried_at": "2026-12-25 11:59:31"
+  },
+  "357259000|2026-11-11|25.44,121.12->2026-11-15|33.3,136.02": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [],
+    "features": [
+      "taiwan_strait_north_exit",
+      "east_china_sea_transit",
+      "south_coast_japan",
+      "kuroshio_route_to_nagoya"
+    ],
+    "route_summary": "Vessel departed northern Taiwan waters on 2026-11-11 heading northeast through the East China Sea towards the southern coast of Honshu, Japan, passing off the Kii Peninsula on 2026-11-15 en route to Nagoya port.",
+    "queried_at": "2026-12-25 11:59:36"
+  },
+  "431474000|2026-11-12|1.28,103.75->2026-12-07|-29.68,31.48": {
+    "corridor": "CAPE",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Singapore (Departure)",
+        "lat": 1.2829,
+        "lng": 103.7477,
+        "timestamp": "2026-11-12 15:13"
+      },
+      {
+        "name": "Hambantota, Sri Lanka (Port Call Arrival)",
+        "lat": 6.119,
+        "lng": 81.135,
+        "timestamp": "2026-11-23 00:00"
+      },
+      {
+        "name": "Hambantota, Sri Lanka (Departure)",
+        "lat": 6.119,
+        "lng": 81.135,
+        "timestamp": "2026-11-27 08:57"
+      },
+      {
+        "name": "Indian Ocean (Intermediate AIS Position)",
+        "lat": -26.1221,
+        "lng": 43.4198,
+        "timestamp": "2026-12-05 12:00"
+      },
+      {
+        "name": "Durban Approach, South Africa (Arrival)",
+        "lat": -29.6835,
+        "lng": 31.4818,
+        "timestamp": "2026-12-07 02:35"
+      }
+    ],
+    "features": [
+      "singapore_departure",
+      "strait_of_malacca",
+      "hambantota_call",
+      "south_indian_ocean_transit",
+      "durban_arrival"
+    ],
+    "route_summary": "Following departure from Singapore on 2026-11-12, JUPITER LEADER transited westward across the Bay of Bengal to call at Hambantota, Sri Lanka (arriving 2026-11-23 and departing 2026-11-27). The vessel subsequently crossed the South Indian O",
+    "queried_at": "2026-12-25 11:59:43"
+  },
+  "548854000|2026-11-16|1.22,103.8->2026-12-16|33.73,136.3": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Singapore",
+        "lat": 1.2169,
+        "lng": 103.8008,
+        "timestamp": "2026-11-16 00:33"
+      },
+      {
+        "name": "Pulau Indah (Port Klang), Malaysia",
+        "lat": 2.955,
+        "lng": 101.355,
+        "timestamp": "2026-11-18 00:00"
+      },
+      {
+        "name": "Tanjung Priok, Indonesia",
+        "lat": -6.101,
+        "lng": 106.883,
+        "timestamp": "2026-11-26 07:00"
+      },
+      {
+        "name": "Dumai, Indonesia",
+        "lat": 1.688,
+        "lng": 101.455,
+        "timestamp": "2026-12-04 00:00"
+      },
+      {
+        "name": "Off Kumano / Shionomisaki, Japan",
+        "lat": 33.7278,
+        "lng": 136.2981,
+        "timestamp": "2026-12-16 21:28"
+      }
+    ],
+    "features": [
+      "malacca_strait",
+      "southeast_asia_regional_calls",
+      "philippine_sea_transit",
+      "japan_approach"
+    ],
+    "route_summary": "After departing Singapore in mid-November 2026, the vessel operated intra-Southeast Asia routes calling at Pulau Indah (Port Klang), Tanjung Priok (Jakarta), and Dumai, before proceeding along the standard East Asian sea lanes across the Ph",
+    "queried_at": "2026-12-25 11:59:52"
+  },
+  "352003070|2026-11-21|29.49,-93.68->2026-12-23|35.47,139.97": {
+    "corridor": "PANAMA",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Cristóbal (Panama Canal Atlantic entrance)",
+        "lat": 9.35,
+        "lng": -79.9,
+        "timestamp": "2026-11-26 12:00"
+      }
+    ],
+    "features": [
+      "panama_canal_transit",
+      "gulf_to_pacific",
+      "transpacific_voyage"
+    ],
+    "route_summary": "Departed Nederland / Sunoco Logistics, Texas on 2026-11-21, transited the Panama Canal via Cristóbal between 2026-11-26 and 2026-11-28, crossed the Pacific Ocean, and arrived at Anegasaki / Sodegaura (Tokyo Bay), Japan on 2026-12-23.",
+    "queried_at": "2026-12-25 12:00:03"
+  },
+  "374077000|2026-11-16|40.55,141.5->2026-11-23|35.36,139.79": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Hachinohe",
+        "lat": 40.5549,
+        "lng": 141.501,
+        "timestamp": "2026-11-16 11:22"
+      },
+      {
+        "name": "Kashima",
+        "lat": 35.95,
+        "lng": 140.67,
+        "timestamp": "2026-11-21 05:24"
+      },
+      {
+        "name": "Kashima departure",
+        "lat": 35.95,
+        "lng": 140.67,
+        "timestamp": "2026-11-22 02:57"
+      },
+      {
+        "name": "Tokyo Bay / Kimitsu approaches",
+        "lat": 35.3616,
+        "lng": 139.7857,
+        "timestamp": "2026-11-23 05:36"
+      }
+    ],
+    "features": [
+      "japan_coastal",
+      "hachinohe_departure",
+      "kashima_call",
+      "tokyo_bay_approach"
+    ],
+    "route_summary": "CEBU ISLAND departed Hachinohe, Japan on 2026-11-16, sailed south along the Pacific coast of Honshu, called at the Port of Kashima from 2026-11-21 to 2026-11-22, and then proceeded into Tokyo Bay towards Kimitsu.",
+    "queried_at": "2026-12-25 12:00:27"
+  },
+  "636020745|2026-11-14|33.29,136.19->2026-12-22|14.5,120.8": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Kanda Anchorage, Japan",
+        "lat": 33.7904,
+        "lng": 131.2129,
+        "timestamp": "2026-11-20 05:16"
+      }
+    ],
+    "features": [
+      "japan_coastal",
+      "kanda_anchorage",
+      "bunbury_call",
+      "makassar_strait_transit",
+      "manila_anchorage"
+    ],
+    "route_summary": "After departing Tokyo waters and anchoring at Kanda, Japan on 2026-11-20, FUJISUKA voyaged south to Bunbury, Australia (calling 2026-12-08 to 2026-12-10). It subsequently transited northbound via the Makassar Strait and Sulawesi Sea towards",
+    "queried_at": "2026-12-25 12:00:42"
+  },
+  "431501797|2026-11-12|39.79,139.99->2026-11-21|33.62,136.19": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Akita",
+        "lat": 39.75,
+        "lng": 140.06,
+        "timestamp": "2026-11-12 09:00"
+      },
+      {
+        "name": "Fushiki-Toyama",
+        "lat": 36.79,
+        "lng": 137.11,
+        "timestamp": "2026-11-15 12:00"
+      },
+      {
+        "name": "Yokkaichi",
+        "lat": 34.96,
+        "lng": 136.65,
+        "timestamp": "2026-11-20 19:23"
+      }
+    ],
+    "features": [
+      "japan_coastal_trade",
+      "sea_of_japan_transit",
+      "domestic_tanker_voyage"
+    ],
+    "route_summary": "Following departure from the Akita area on 12 November 2026, the vessel transited the domestic coastal waters of the Sea of Japan, calling at Fushiki-Toyama on 15 November 2026 before repositioning around the Pacific side of Honshu to call ",
+    "queried_at": "2026-12-25 12:00:50"
+  },
+  "431011571|2026-11-13|39.76,140.04->2026-11-23|40.58,141.55": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [],
+    "features": [
+      "japanese_domestic_coastal",
+      "honshu_coastal",
+      "tsugaru_strait_transit",
+      "cement_carrier"
+    ],
+    "route_summary": "TAIKI MARU operates strictly in Japanese domestic coastal cement transport. The voyage between November 13 and November 23, 2026, represents a standard domestic transit in northern Honshu between Akita/Funagawa port area on the Sea of Japan",
+    "queried_at": "2026-12-25 12:00:57"
+  },
+  "431011571|2026-11-28|40.53,141.55->2026-12-07|33.72,136.32": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [],
+    "features": [
+      "japan_coastal",
+      "cement_carrier",
+      "hachinohe_departure",
+      "honshu_pacific_coast"
+    ],
+    "route_summary": "TAIKI MARU conducted domestic Japanese coastal transit along the Pacific coast of Honshu from Hachinohe (JP HHE) towards southern Honshu waters without transiting international corridors or candidate foreign regions.",
+    "queried_at": "2026-12-25 12:01:04"
+  },
+  "431005000|2026-11-13|35.36,139.7->2026-12-23|1.3,104.07": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Tomakomai Port",
+        "lat": 42.636,
+        "lng": 141.616,
+        "timestamp": "2026-12-04 01:48"
+      },
+      {
+        "name": "Off Northern Honshu / Pacific Ocean",
+        "lat": 41.2056,
+        "lng": 141.8635,
+        "timestamp": "2026-12-05 07:44"
+      },
+      {
+        "name": "Off Hachinohe / Pacific Ocean",
+        "lat": 40.5447,
+        "lng": 141.9658,
+        "timestamp": "2026-12-05 10:20"
+      },
+      {
+        "name": "Singapore Strait Eastern Approaches",
+        "lat": 1.2994,
+        "lng": 104.0709,
+        "timestamp": "2026-12-23 21:33"
+      }
+    ],
+    "features": [
+      "japan_domestic_discharge",
+      "tomakomai_call",
+      "southbound_pacific_transit",
+      "south_china_sea_transit",
+      "singapore_strait_arrival"
+    ],
+    "route_summary": "After departing Tokyo Bay/Yokosuka area in mid-November, RYUOHSAN called at Tomakomai (December 4–5) to complete crude discharge before proceeding southbound along the Japanese Pacific coast and across the South China Sea directly to the Si",
+    "queried_at": "2026-12-25 12:01:10"
+  },
+  "353453000|2026-11-29|22.66,-109.58->2026-12-18|33.28,136.02": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "North Pacific Ocean (off Mexico)",
+        "lat": 21.5326,
+        "lng": -116.873,
+        "timestamp": "2026-11-30 01:08"
+      },
+      {
+        "name": "Port of Hitachi (arrival)",
+        "lat": 36.48,
+        "lng": 140.63,
+        "timestamp": "2026-12-13 22:26"
+      },
+      {
+        "name": "Port of Hitachi (departure)",
+        "lat": 36.48,
+        "lng": 140.63,
+        "timestamp": "2026-12-15 04:06"
+      },
+      {
+        "name": "Port of Yokohama (arrival)",
+        "lat": 35.44,
+        "lng": 139.65,
+        "timestamp": "2026-12-15 21:47"
+      },
+      {
+        "name": "Port of Yokohama (departure)",
+        "lat": 35.44,
+        "lng": 139.65,
+        "timestamp": "2026-12-16 21:00"
+      },
+      {
+        "name": "Port of Kawasaki (arrival)",
+        "lat": 35.52,
+        "lng": 139.75,
+        "timestamp": "2026-12-16 21:56"
+      }
+    ],
+    "features": [
+      "transpacific_crossing",
+      "hitachi_port_call",
+      "yokohama_port_call",
+      "kawasaki_port_call",
+      "japan_coastal"
+    ],
+    "route_summary": "After departing Mazatlan, Mexico, DUGONG ACE made a standard transpacific crossing to Japan. Intermediate AIS reports record the vessel entering open waters west of Mexico on 2026-11-30, followed by arrivals and departures at Hitachi, Yokoh",
+    "queried_at": "2026-12-25 12:01:33"
+  },
+  "432665000|2026-11-18|-27.38,153.16->2026-12-22|1.25,103.97": {
+    "corridor": "CHINA_COAST",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Brisbane, Australia (departure)",
+        "lat": -27.3795,
+        "lng": 153.1649,
+        "timestamp": "2026-11-19 14:17"
+      },
+      {
+        "name": "Yokohama, Japan",
+        "lat": 35.4437,
+        "lng": 139.638,
+        "timestamp": "2026-11-30 00:00"
+      },
+      {
+        "name": "Changjiangkou / Shanghai Approaches",
+        "lat": 31.2267,
+        "lng": 122.69,
+        "timestamp": "2026-12-06 03:15"
+      },
+      {
+        "name": "Laem Chabang, Thailand",
+        "lat": 13.0653,
+        "lng": 100.8813,
+        "timestamp": "2026-12-20 04:02"
+      },
+      {
+        "name": "Singapore PEBGA (arrival)",
+        "lat": 1.2487,
+        "lng": 103.9686,
+        "timestamp": "2026-12-22 19:44"
+      }
+    ],
+    "features": [
+      "east_asia_transits",
+      "australia_to_japan",
+      "china_port_calls",
+      "southeast_asia_passage"
+    ],
+    "route_summary": "Following departure from Brisbane, ADRIATIC HIGHWAY sailed northward through the Western Pacific to Yokohama, Japan (arriving November 30), proceeded to Changjiangkou / Shanghai waters in early December, called at Laem Chabang, Thailand on ",
+    "queried_at": "2026-12-25 12:01:42"
+  },
+  "636020413|2026-11-12|1.22,103.91->2026-11-21|33.22,136.25": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Singapore Strait",
+        "lat": 1.2166,
+        "lng": 103.9099,
+        "timestamp": "2026-11-12 05:08"
+      },
+      {
+        "name": "Philippine Sea / Off Southern Honshu Approach",
+        "lat": 33.2193,
+        "lng": 136.2533,
+        "timestamp": "2026-11-21 11:57"
+      }
+    ],
+    "features": [
+      "singapore_strait",
+      "south_china_sea",
+      "philippine_sea",
+      "japan_approach",
+      "yokkaichi_inbound"
+    ],
+    "route_summary": "Following transit through the Singapore Strait on 2026-11-12, NAVE TEMPO followed the standard East Asia tanker route across the South China Sea and Philippine Sea bound for Yokkaichi (JP YKK), Japan, arriving off Kii Peninsula/Ise Bay wate",
+    "queried_at": "2026-12-25 12:01:53"
+  },
+  "636015032|2026-11-17|35.5,139.77->2026-12-01|49.19,-122.92": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Kawasaki, Japan",
+        "lat": 35.4957,
+        "lng": 139.7704,
+        "timestamp": "2026-11-17 07:15"
+      },
+      {
+        "name": "Annacis Island / Fraser River (New Westminster), Canada",
+        "lat": 49.1861,
+        "lng": -122.9215,
+        "timestamp": "2026-12-01 11:37"
+      }
+    ],
+    "features": [
+      "transpacific_great_circle",
+      "japan_to_pnw",
+      "annacis_auto_terminal"
+    ],
+    "route_summary": "Following departure from Kawasaki, Japan on 2026-11-17, VENUS SPIRIT executed a direct standard transpacific transit across the North Pacific directly to the Annacis Island vehicle terminal (Fraser River / New Westminster, BC, Canada), arri",
+    "queried_at": "2026-12-25 12:01:59"
+  },
+  "353580000|2026-11-12|1.24,103.86->2026-11-25|35.47,139.69": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Singapore Port / Anchorage",
+        "lat": 1.2372,
+        "lng": 103.8629,
+        "timestamp": "2026-11-12 23:52"
+      },
+      {
+        "name": "Laem Chabang Port",
+        "lat": 13.0833,
+        "lng": 100.8833,
+        "timestamp": "2026-11-14 22:01"
+      },
+      {
+        "name": "Batangas Port",
+        "lat": 13.7583,
+        "lng": 121.0456,
+        "timestamp": "2026-11-18 22:29"
+      },
+      {
+        "name": "Yokohama Port",
+        "lat": 35.4714,
+        "lng": 139.6867,
+        "timestamp": "2026-11-25 21:58"
+      }
+    ],
+    "features": [
+      "singapore_departure",
+      "gulf_of_thailand",
+      "laem_chabang_call",
+      "south_china_sea_transit",
+      "batangas_call",
+      "philippine_sea_transit",
+      "yokohama_arrival"
+    ],
+    "route_summary": "After departing Singapore on 2026-11-12, BELUGA ACE called at Laem Chabang, Thailand (2026-11-14 to 2026-11-15), followed by Batangas, Philippines (2026-11-18 to 2026-11-20), before transiting the Philippine Sea to arrive at Yokohama, Japan",
+    "queried_at": "2026-12-25 12:02:06"
   }
 }
