@@ -13146,5 +13146,658 @@
     ],
     "route_summary": "Departed Japan (Seto Inland Sea / Fukuyama area) in late November 2026, transited southward via the standard East Asian / South China Sea coastal shipping corridor, arriving at Singapore anchorage on December 8, 2026 at 16:32 UTC.",
     "queried_at": "2026-12-26 15:32:39"
+  },
+  "352005008|2026-11-21|1.15,103.76->2026-12-23|33.85,136.47": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Mangkasa Oil Terminal (Malili), Indonesia",
+        "lat": -2.7333,
+        "lng": 121.0667,
+        "timestamp": "2026-12-03 16:00"
+      },
+      {
+        "name": "Port of Niihama, Japan",
+        "lat": 33.98,
+        "lng": 133.28,
+        "timestamp": "2026-12-20 08:00"
+      },
+      {
+        "name": "Matsusaka, Japan",
+        "lat": 34.6,
+        "lng": 136.55,
+        "timestamp": "2026-12-23 07:40"
+      }
+    ],
+    "features": [
+      "singapore_bunkering",
+      "indonesia_sulawesi_call",
+      "philippine_sea_transit",
+      "niihama_japan_port_call",
+      "matsusaka_japan_anchorage"
+    ],
+    "route_summary": "After departing Singapore bunkering waters on 2026-11-21, APOLLO 18 proceeded across Indonesian waters to call at Mangkasa Oil Terminal (Malili, Sulawesi) on 2026-12-03 to 2026-12-04. The vessel subsequently navigated northbound through the",
+    "queried_at": "2026-12-26 20:39:24"
+  },
+  "636018519|2026-11-23|-5.51,111.29->2026-12-16|34.32,133.72": {
+    "corridor": "CHINA_COAST",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Zhangjiagang, China",
+        "lat": 31.98,
+        "lng": 120.58,
+        "timestamp": "2026-12-08 00:00"
+      },
+      {
+        "name": "Zhangjiagang Departure",
+        "lat": 31.98,
+        "lng": 120.58,
+        "timestamp": "2026-12-10 00:00"
+      },
+      {
+        "name": "Matsuyama, Japan",
+        "lat": 33.86,
+        "lng": 132.71,
+        "timestamp": "2026-12-16 00:00"
+      }
+    ],
+    "features": [
+      "java_sea_departure",
+      "china_coast",
+      "zhangjiagang_port_call",
+      "east_china_sea_transit",
+      "japan_inland_sea"
+    ],
+    "route_summary": "After departing the Java Sea region in late November 2026, SOUTHERN TURKEY navigated north along the East Asian/China shipping corridor, calling at Zhangjiagang, China (arrived December 8, departed December 10, 2026), before transiting acro",
+    "queried_at": "2026-12-26 20:39:37"
+  },
+  "351600000|2026-11-20|-34.98,19.89->2026-12-12|1.29,103.99": {
+    "corridor": "CAPE",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Off Cape Agulhas, South Africa",
+        "lat": -34.9278,
+        "lng": 20.2551,
+        "timestamp": "2026-11-20 05:50"
+      },
+      {
+        "name": "Singapore Anchorage",
+        "lat": 1.2933,
+        "lng": 103.9875,
+        "timestamp": "2026-12-11 23:00"
+      }
+    ],
+    "features": [
+      "cape_route",
+      "transoceanic_transit",
+      "south_indian_ocean",
+      "singapore_call"
+    ],
+    "route_summary": "En route from the US Gulf to Longkou, China, INFINITY SKY rounded the Cape of Good Hope, reporting off Cape Agulhas on 2026-11-20 before making a deep-sea Indian Ocean transit directly to Singapore Anchorage, arriving late on 2026-12-11 wit",
+    "queried_at": "2026-12-26 20:39:52"
+  },
+  "353870000|2026-11-23|34.14,135.12->2026-12-16|1.27,104.06": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Singapore Anchorage",
+        "lat": 1.272,
+        "lng": 103.7404,
+        "timestamp": "2026-12-14 04:18"
+      },
+      {
+        "name": "Singapore Port / Jurong",
+        "lat": 1.272,
+        "lng": 103.7404,
+        "timestamp": "2026-12-14 05:19"
+      },
+      {
+        "name": "Singapore Strait",
+        "lat": 1.2684,
+        "lng": 104.0553,
+        "timestamp": "2026-12-16 09:25"
+      }
+    ],
+    "features": [
+      "japan_to_singapore",
+      "south_china_sea_transit",
+      "singapore_port_call"
+    ],
+    "route_summary": "Vessel departed Japan (Seto Inland Sea / Kii Channel region) bound southward along standard East Asian shipping corridors across the East China Sea and South China Sea, arriving at Singapore Anchorage / Port on December 14, 2026 before mane",
+    "queried_at": "2026-12-26 20:40:02"
+  },
+  "538009633|2026-11-21|46.25,-123.45->2026-12-17|40.55,141.51": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [],
+    "features": [
+      "transpacific",
+      "columbia_river_to_japan",
+      "great_circle_route",
+      "open_ocean_transit"
+    ],
+    "route_summary": "EVER ZENITH departed the lower Columbia River (Longview / US LOG area at 46.2523, -123.4452) on 2026-11-21 and conducted a direct standard North Pacific transit across the open ocean to off Hachinohe, Japan (40.5485, 141.5098) arriving arou",
+    "queried_at": "2026-12-26 20:40:09"
+  },
+  "355558000|2026-12-03|-27.38,153.17->2026-12-15|37.46,126.61": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Brisbane (Departure)",
+        "lat": -27.3763,
+        "lng": 153.1675,
+        "timestamp": "2026-12-03 16:28"
+      },
+      {
+        "name": "Incheon (Arrival)",
+        "lat": 37.4608,
+        "lng": 126.6053,
+        "timestamp": "2026-12-15 13:29"
+      }
+    ],
+    "features": [
+      "direct_ocean_transit",
+      "western_pacific",
+      "philippine_sea",
+      "yellow_sea",
+      "no_intermediate_port_calls"
+    ],
+    "route_summary": "Following departure from Brisbane, Australia on 2026-12-03, BLUE RIDGE HIGHWAY completed a direct non-stop Western Pacific/Philippine Sea northbound ocean transit to Incheon, South Korea, arriving on 2026-12-15 without intermediate port cal",
+    "queried_at": "2026-12-26 20:40:21"
+  },
+  "564352000|2026-11-20|25.15,121.38->2026-12-22|33.92,136.6": {
+    "corridor": "CHINA_COAST",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Nansha Port, China",
+        "lat": 22.7533,
+        "lng": 113.6708,
+        "timestamp": "2026-12-10 00:00"
+      },
+      {
+        "name": "Guangzhou Port, China",
+        "lat": 23.0933,
+        "lng": 113.4867,
+        "timestamp": "2026-12-10 12:00"
+      },
+      {
+        "name": "Asahimachi / Yokohama, Japan",
+        "lat": 35.4683,
+        "lng": 139.68,
+        "timestamp": "2026-12-17 12:18"
+      }
+    ],
+    "features": [
+      "china_coast",
+      "pearl_river_delta",
+      "nansha_guangzhou_call",
+      "japan_transpacific_feed"
+    ],
+    "route_summary": "Departed northern Taiwan waters around 2026-11-20/21 and traded along the southern China coast into the Pearl River Delta, calling at Nansha and Guangzhou on 2026-12-10 before transiting back northeastward to Asahimachi/Yokohama, Japan on 2",
+    "queried_at": "2026-12-26 20:40:28"
+  },
+  "352005634|2026-11-20|1.28,103.95->2026-12-17|-26.51,154.0": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Singapore Strait",
+        "lat": 1.2792,
+        "lng": 103.9475,
+        "timestamp": "2026-11-20 17:08"
+      },
+      {
+        "name": "Mailiao, Taiwan (departure)",
+        "lat": 23.7744,
+        "lng": 120.155,
+        "timestamp": "2026-12-03 14:11"
+      },
+      {
+        "name": "Coral Sea / Offshore Queensland, Australia",
+        "lat": -24.1379,
+        "lng": 154.0327,
+        "timestamp": "2026-12-16 10:51"
+      },
+      {
+        "name": "Offshore Sunshine Coast / Fraser Coast, Australia",
+        "lat": -26.507,
+        "lng": 154.0024,
+        "timestamp": "2026-12-17 06:37"
+      }
+    ],
+    "features": [
+      "singapore_to_taiwan",
+      "port_call_mailiao",
+      "southbound_western_pacific",
+      "australia_east_coast"
+    ],
+    "route_summary": "Following AIS observation off Singapore in late November 2026, METTLE STAR transited north through East Asia to call at Mailiao, Taiwan (departed Dec 3, 2026, 14:11 UTC), subsequently voyaging southbound via the Western Pacific and Coral Se",
+    "queried_at": "2026-12-26 20:40:37"
+  },
+  "352003708|2026-11-20|-34.14,18.12->2026-12-07|43.48,-9.51": {
+    "corridor": "CAPE",
+    "confidence": "high",
+    "waypoints": [],
+    "features": [
+      "cape_of_good_hope_transit",
+      "south_atlantic_northbound",
+      "north_atlantic_transit",
+      "approaching_english_channel"
+    ],
+    "route_summary": "Vessel departed the Cape of Good Hope area off South Africa on 2026-11-20 heading north-northwest through the South and North Atlantic Ocean directly toward Port of Gent (BE GNE), reaching the waters off northwest Spain (Cape Finisterre) by",
+    "queried_at": "2026-12-26 20:40:43"
+  },
+  "370087000|2026-11-20|-34.92,19.55->2026-12-14|50.39,0.38": {
+    "corridor": "CAPE",
+    "confidence": "high",
+    "waypoints": [],
+    "features": [
+      "cape_route",
+      "south_atlantic_transit",
+      "english_channel_inbound"
+    ],
+    "route_summary": "Departed waters off the southern tip of South Africa (Cape Agulhas region) heading northwest across the South and North Atlantic Ocean directly toward Northern Europe, arriving in the English Channel and approaching Amsterdam (NL AMS) witho",
+    "queried_at": "2026-12-26 20:40:48"
+  },
+  "352001015|2026-11-29|9.22,-79.93->2026-12-23|33.36,136.17": {
+    "corridor": "PANAMA",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Panama Canal / Balboa",
+        "lat": 8.955,
+        "lng": -79.563,
+        "timestamp": "2026-11-29 16:58"
+      },
+      {
+        "name": "North Pacific Ocean",
+        "lat": 32.5955,
+        "lng": 179.2146,
+        "timestamp": "2026-12-16 15:58"
+      }
+    ],
+    "features": [
+      "panama_canal_transit",
+      "transpacific",
+      "gulf_coast_to_japan"
+    ],
+    "route_summary": "Following departure from the US Gulf (Houston/Galveston), CALLUNA GAS transited the Panama Canal on 2026-11-29 (clearing Balboa around 16:58 UTC) and navigated westbound across the North Pacific Ocean, passing mid-ocean near the dateline on",
+    "queried_at": "2026-12-26 20:41:05"
+  },
+  "538011701|2026-11-21|-35.04,18.9->2026-12-12|30.04,-94.04": {
+    "corridor": "CAPE",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Caribbean Sea (south of Grenada)",
+        "lat": 11.6422,
+        "lng": -61.9735,
+        "timestamp": "2026-12-04 06:22"
+      }
+    ],
+    "features": [
+      "cape_of_good_hope_route",
+      "south_atlantic_transit",
+      "caribbean_sea_entry",
+      "gulf_of_mexico_inbound"
+    ],
+    "route_summary": "Following transit around the Cape of Good Hope, ETHANE CORAL crossed the South Atlantic northwestward, entering the southeastern Caribbean Sea south of Grenada on 2026-12-04 before proceeding across the Caribbean and Gulf of Mexico to Beaum",
+    "queried_at": "2026-12-26 20:41:18"
+  },
+  "370737000|2026-12-01|48.5,-125.77->2026-12-21|37.2,137.44": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Sea of Japan / West of Tsugaru Strait",
+        "lat": 41.1895,
+        "lng": 139.9705,
+        "timestamp": "2026-12-20 20:00"
+      }
+    ],
+    "features": [
+      "transpacific_great_circle",
+      "tsugaru_strait_transit",
+      "sea_of_japan"
+    ],
+    "route_summary": "Following departure from Roberts Bank / Strait of Juan de Fuca on 2026-12-01, SUN EXCELSIOR completed a standard transpacific crossing across the North Pacific. The vessel transited the Tsugaru Strait into the Sea of Japan around 2026-12-20",
+    "queried_at": "2026-12-26 20:41:29"
+  },
+  "431729000|2026-12-08|32.74,-79.84->2026-12-21|-21.13,-39.36": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "US East Coast offshore (south of Charleston)",
+        "lat": 31.6553,
+        "lng": -78.7002,
+        "timestamp": "2026-12-08 14:00"
+      },
+      {
+        "name": "Port of Cartagena (Mamonal), Colombia - Arrival",
+        "lat": 10.3265,
+        "lng": -75.5072,
+        "timestamp": "2026-12-12 08:12"
+      },
+      {
+        "name": "Port of Cartagena (Mamonal), Colombia - Departure",
+        "lat": 10.3265,
+        "lng": -75.5072,
+        "timestamp": "2026-12-12 14:44"
+      }
+    ],
+    "features": [
+      "charleston_departure",
+      "caribbean_transit",
+      "cartagena_mamonal_call",
+      "south_atlantic_transit",
+      "brazil_bound"
+    ],
+    "route_summary": "After departing Charleston, USA on December 8, 2026, PLEIADES SPIRIT transited the Caribbean Sea to call at the port of Mamonal/Cartagena, Colombia on December 12 (08:12–14:44 UTC). From Cartagena, the vessel proceeded along the northern an",
+    "queried_at": "2026-12-26 20:41:45"
+  },
+  "373392000|2026-11-22|35.42,139.73->2026-12-07|48.65,-126.62": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Tokyo Bay / Chiba offshore departure",
+        "lat": 35.4165,
+        "lng": 139.7329,
+        "timestamp": "2026-11-22 04:04"
+      },
+      {
+        "name": "Approach to Juan de Fuca Strait / SW Vancouver Island",
+        "lat": 48.6544,
+        "lng": -126.6215,
+        "timestamp": "2026-12-07 02:35"
+      }
+    ],
+    "features": [
+      "transpacific_eastbound",
+      "great_circle_route",
+      "japan_to_pacific_northwest"
+    ],
+    "route_summary": "Direct standard North Pacific eastbound transit from Tokyo Bay (Japan) across the open Pacific to the Pacific Northwest / Roberts Bank (Canada) without calling at any intermediate ports.",
+    "queried_at": "2026-12-26 20:41:54"
+  },
+  "636022753|2026-11-21|1.29,103.75->2026-12-16|23.46,-17.05": {
+    "corridor": "CAPE",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Singapore Strait departure",
+        "lat": 1.2857,
+        "lng": 103.7511,
+        "timestamp": "2026-11-21 06:05"
+      },
+      {
+        "name": "South Atlantic Ocean off Namibia",
+        "lat": -21.4589,
+        "lng": 5.3536,
+        "timestamp": "2026-12-11 12:00"
+      },
+      {
+        "name": "North Atlantic off Western Sahara",
+        "lat": 23.4552,
+        "lng": -17.0456,
+        "timestamp": "2026-12-16 21:28"
+      }
+    ],
+    "features": [
+      "singapore_departure",
+      "cape_of_good_hope_transit",
+      "south_atlantic",
+      "bound_for_gibraltar"
+    ],
+    "route_summary": "DELPHINUS LEADER departed Singapore on 2026-11-21 bound for Gibraltar via the Cape of Good Hope, tracked across the South Atlantic Ocean off Namibia around 2026-12-11 before reaching waters off Western Sahara on 2026-12-16.",
+    "queried_at": "2026-12-26 20:42:00"
+  },
+  "636021624|2026-11-21|-35.05,19.45->2026-12-15|1.29,103.99": {
+    "corridor": "CAPE",
+    "confidence": "high",
+    "waypoints": [],
+    "features": [
+      "cape_route",
+      "south_atlantic_to_asia",
+      "indian_ocean_transit",
+      "singapore_arrival"
+    ],
+    "route_summary": "Vessel transited via the Cape of Good Hope route, passing off Cape Agulhas, South Africa on 2026-11-21 and making a non-stop open-ocean crossing across the southern/equatorial Indian Ocean before arriving at the Singapore Strait anchorage o",
+    "queried_at": "2026-12-26 20:42:12"
+  },
+  "355578000|2026-11-22|37.8,9.18->2026-12-22|43.12,-70.81": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Mediterranean Sea off Tunisia / Galite Channel",
+        "lat": 37.8017,
+        "lng": 9.1805,
+        "timestamp": "2026-11-22 09:01"
+      },
+      {
+        "name": "Gibraltar West Anchorage",
+        "lat": 36.14,
+        "lng": -5.37,
+        "timestamp": "2026-12-06 23:05"
+      },
+      {
+        "name": "North Atlantic Ocean (westbound transit)",
+        "lat": 36.7563,
+        "lng": -29.1315,
+        "timestamp": "2026-12-11 09:52"
+      },
+      {
+        "name": "Newington / Portsmouth (Piscataqua River)",
+        "lat": 43.1164,
+        "lng": -70.81,
+        "timestamp": "2026-12-22 19:44"
+      }
+    ],
+    "features": [
+      "mediterranean_transit",
+      "gibraltar_anchorage_call",
+      "transatlantic_westbound",
+      "us_east_coast_arrival"
+    ],
+    "route_summary": "Departed the central Mediterranean en route to Gibraltar, departed Gibraltar West Anchorage on December 6, transited west across the North Atlantic past the Azores, and arrived at Newington, New Hampshire on December 22.",
+    "queried_at": "2026-12-26 20:42:17"
+  },
+  "563106200|2026-11-26|-34.35,-58.48->2026-12-16|28.41,-13.4": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Mindelo, Cabo Verde",
+        "lat": 16.89,
+        "lng": -24.99,
+        "timestamp": "2026-12-13 03:55"
+      }
+    ],
+    "features": [
+      "transatlantic_crossing",
+      "intermediate_call_mindelo",
+      "south_to_north_atlantic",
+      "destination_casablanca"
+    ],
+    "route_summary": "After departing the River Plate area in late November 2026, bulk carrier ARAUCARIA completed a transatlantic passage northeastward, calling at Mindelo, Cabo Verde before departing on 2026-12-13 03:55 UTC bound for Casablanca, Morocco.",
+    "queried_at": "2026-12-26 20:42:35"
+  },
+  "431546000|2026-11-23|35.47,139.69->2026-12-08|-31.62,114.82": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Yokohama Departure",
+        "lat": 35.45,
+        "lng": 139.67,
+        "timestamp": "2026-11-25 00:22"
+      },
+      {
+        "name": "Hitachinaka Port Call",
+        "lat": 36.43,
+        "lng": 140.6,
+        "timestamp": "2026-11-25 21:37"
+      },
+      {
+        "name": "Hitachinaka Departure",
+        "lat": 36.43,
+        "lng": 140.6,
+        "timestamp": "2026-11-26 08:21"
+      }
+    ],
+    "features": [
+      "japan_to_australia",
+      "hitachinaka_loading",
+      "direct_western_australia_transit"
+    ],
+    "route_summary": "Departed Yokohama on 2026-11-25 and made a final loading call at Hitachinaka, Japan from 2026-11-25 21:37 to 2026-11-26 08:21 UTC before transiting south directly across the Western Pacific / Indonesian waters towards Fremantle, arriving of",
+    "queried_at": "2026-12-26 20:42:44"
+  },
+  "372191000|2026-11-22|1.25,104.05->2026-12-17|-34.83,138.51": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Kuantan Port, Malaysia (arrival)",
+        "lat": 3.978,
+        "lng": 103.427,
+        "timestamp": "2026-11-23 08:21"
+      },
+      {
+        "name": "Kuantan Port, Malaysia (departure)",
+        "lat": 3.978,
+        "lng": 103.427,
+        "timestamp": "2026-11-28 08:29"
+      },
+      {
+        "name": "Port Pirie, Australia (AIS position / arrival)",
+        "lat": -33.1751,
+        "lng": 138.0119,
+        "timestamp": "2026-12-10 17:30"
+      },
+      {
+        "name": "Port Pirie, Australia (departure)",
+        "lat": -33.1751,
+        "lng": 138.0119,
+        "timestamp": "2026-12-15 23:47"
+      },
+      {
+        "name": "Adelaide, Australia (arrival)",
+        "lat": -34.828,
+        "lng": 138.5094,
+        "timestamp": "2026-12-17 02:06"
+      }
+    ],
+    "features": [
+      "malaysia_kuantan_call",
+      "singapore_strait_transit",
+      "south_australia_port_pirie",
+      "adelaide_arrival"
+    ],
+    "route_summary": "Following departure from the Singapore Strait on 2026-11-22, FOREST TRADER called at Kuantan, Malaysia (2026-11-23 to 2026-11-28). The vessel then transited south to South Australia, calling at Port Pirie from 2026-12-10/11 until departure ",
+    "queried_at": "2026-12-26 20:42:57"
+  },
+  "538003835|2026-11-22|-19.25,146.84->2026-12-10|35.29,139.75": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Townsville, Australia (Departure)",
+        "lat": -19.2486,
+        "lng": 146.8357,
+        "timestamp": "2026-11-23 03:05"
+      },
+      {
+        "name": "Mutsure Anchorage, Japan",
+        "lat": 33.978,
+        "lng": 130.871,
+        "timestamp": "2026-12-07 12:00"
+      },
+      {
+        "name": "Tokyo Bay / Uraga Suido approach, Japan",
+        "lat": 35.2854,
+        "lng": 139.748,
+        "timestamp": "2026-12-10 05:47"
+      }
+    ],
+    "features": [
+      "direct_transpacific_western_pacific_tran",
+      "south_to_north_pacific",
+      "australia_to_japan"
+    ],
+    "route_summary": "Following departure from Townsville on 2026-11-23, KYOWA ROSE traversed northbound across the Western Pacific directly to Japan, calling/anchoring at Mutsure on 2026-12-07 before navigating east through Japanese waters to Tokyo Bay/Yokohama",
+    "queried_at": "2026-12-26 20:43:07"
+  },
+  "352001262|2026-11-23|40.55,141.5->2026-12-07|35.4,139.82": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Hachinohe Departure",
+        "lat": 40.5549,
+        "lng": 141.5009,
+        "timestamp": "2026-11-28 00:16"
+      },
+      {
+        "name": "Kimitsu Arrival",
+        "lat": 35.3333,
+        "lng": 139.8667,
+        "timestamp": "2026-12-05 04:02"
+      }
+    ],
+    "features": [
+      "japan-domestic-coastal",
+      "honshu-east-coast",
+      "tokyo-bay"
+    ],
+    "route_summary": "Following operations in northern Honshu, the vessel departed Hachinohe on 2026-11-28, transited south along the Pacific coast of Japan, and arrived at Kimitsu (Tokyo Bay) on 2026-12-05.",
+    "queried_at": "2026-12-26 20:43:15"
+  },
+  "352003726|2026-11-21|22.12,114.16->2026-11-28|33.6,136.66": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [],
+    "features": [
+      "hong_kong_to_japan",
+      "direct_transit",
+      "east_asia_coastal",
+      "philippine_sea"
+    ],
+    "route_summary": "The vessel completed a continuous ~7-day direct voyage from Hong Kong waters (Pearl River estuary) to Japan's southern Honshu coast (en route toward Shimizu and Tokyo Bay ports) at an average cruising speed of approximately 10–11 knots, wit",
+    "queried_at": "2026-12-26 20:43:23"
+  },
+  "374208000|2026-11-22|1.28,103.95->2026-12-21|35.49,139.72": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Muara Berau Anchorage, Indonesia",
+        "lat": -0.27,
+        "lng": 117.62,
+        "timestamp": "2026-12-06 17:40"
+      },
+      {
+        "name": "Kawasaki, Japan",
+        "lat": 35.52,
+        "lng": 139.75,
+        "timestamp": "2026-12-19 00:35"
+      }
+    ],
+    "features": [
+      "singapore_to_indonesia",
+      "muara_berau_loading",
+      "makassar_or_philippines_passage",
+      "kawasaki_discharge"
+    ],
+    "route_summary": "After departing the Singapore anchorage area following 2026-11-22, THOUSAND SPRING proceeded to the Muara Berau coal anchorage in East Kalimantan, Indonesia (arrived ~2026-12-04, departed 2026-12-06/07). The vessel subsequently traversed no",
+    "queried_at": "2026-12-26 20:43:31"
   }
 }
