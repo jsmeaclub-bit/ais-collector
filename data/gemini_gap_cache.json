@@ -10795,5 +10795,597 @@
     ],
     "route_summary": "Following departure from Caofeidian on 2026-11-30, EMPRESS MISTRAL transited south through the Taiwan Strait past coordinate (24.6801, 120.4553) on 2026-12-03, continuing standard transit across the South China Sea directly to Singapore anc",
     "queried_at": "2026-12-25 19:15:27"
+  },
+  "373098000|2026-11-20|34.15,136.64->2026-11-26|22.25,114.13": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [],
+    "features": [
+      "direct_transit",
+      "japan_to_hong_kong",
+      "east_china_sea_taiwan_strait"
+    ],
+    "route_summary": "Direct standard transit from Honshu/Kii Channel, Japan towards Hong Kong waters via the East China Sea / Taiwan Strait without intermediate port calls.",
+    "queried_at": "2026-12-26 00:45:03"
+  },
+  "432803000|2026-11-13|35.32,139.71->2026-11-21|21.15,-157.96": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [],
+    "features": [
+      "direct_transpacific_crossing",
+      "japan_to_hawaii",
+      "open_ocean_transit"
+    ],
+    "route_summary": "Vessel departed Tokyo Bay, Japan on 2026-11-13 and conducted a direct, nonstop open-ocean transpacific passage to Honolulu, Hawaii (USHNL), arriving on 2026-11-21 without intermediate port calls or canal transits.",
+    "queried_at": "2026-12-26 00:45:07"
+  },
+  "432803000|2026-11-22|21.33,-157.35->2026-12-21|35.32,139.72": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Honolulu",
+        "lat": 21.31,
+        "lng": -157.87,
+        "timestamp": "2026-11-22 15:34"
+      },
+      {
+        "name": "Lázaro Cárdenas",
+        "lat": 17.93,
+        "lng": -102.18,
+        "timestamp": "2026-11-30 00:00"
+      },
+      {
+        "name": "Lázaro Cárdenas Departure",
+        "lat": 17.93,
+        "lng": -102.18,
+        "timestamp": "2026-12-01 00:00"
+      },
+      {
+        "name": "Kawasaki / Tokyo Bay",
+        "lat": 35.52,
+        "lng": 139.75,
+        "timestamp": "2026-12-20 00:00"
+      }
+    ],
+    "features": [
+      "transpacific",
+      "mexico_call",
+      "honolulu_to_lazaro_cardenas",
+      "lazaro_cardenas_to_tokyo_bay"
+    ],
+    "route_summary": "Departed Honolulu following a port call on 2026-11-22, transited across the eastern Pacific to Lázaro Cárdenas, Mexico (arriving ~2026-11-30 and departing 2026-12-01), then completed a return transpacific crossing back to Tokyo Bay / Kawasa",
+    "queried_at": "2026-12-26 00:45:13"
+  },
+  "538007573|2026-11-14|37.23,-76.14->2026-11-23|37.64,-0.41": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "North Atlantic Ocean",
+        "lat": 36.3191,
+        "lng": -62.8257,
+        "timestamp": "2026-11-15 16:00"
+      }
+    ],
+    "features": [
+      "transatlantic_crossing",
+      "strait_of_gibraltar",
+      "sparrows_point_to_barcelona"
+    ],
+    "route_summary": "Departed Sparrows Point / Chesapeake Bay on 2026-11-14 bound for Barcelona (ES BCN), completing a direct transatlantic passage across the North Atlantic Ocean, entering the Mediterranean Sea via the Strait of Gibraltar, and proceeding along",
+    "queried_at": "2026-12-26 00:45:28"
+  },
+  "538007573|2026-12-01|51.14,1.82->2026-12-14|40.68,-69.11": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Port of Emden",
+        "lat": 53.35,
+        "lng": 7.19,
+        "timestamp": "2026-12-02 16:46"
+      },
+      {
+        "name": "Port of Emden departure",
+        "lat": 53.35,
+        "lng": 7.19,
+        "timestamp": "2026-12-04 18:12"
+      }
+    ],
+    "features": [
+      "north_sea",
+      "port_call_emden",
+      "transatlantic_westbound"
+    ],
+    "route_summary": "Following transit through the English Channel on 2026-12-01, SANDERLING ACE called at Emden, Germany on 2026-12-02, loaded cargo, and departed on 2026-12-04 across the North Atlantic toward the US East Coast (Davisville / Quonset Point).",
+    "queried_at": "2026-12-26 00:45:36"
+  },
+  "354787000|2026-11-13|1.14,103.72->2026-12-16|40.56,141.49": {
+    "corridor": "CHINA_COAST",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Kushiro",
+        "lat": 42.984,
+        "lng": 144.382,
+        "timestamp": "2026-12-08 00:00"
+      },
+      {
+        "name": "Tomakomai",
+        "lat": 42.636,
+        "lng": 141.632,
+        "timestamp": "2026-12-14 00:00"
+      },
+      {
+        "name": "Hachinohe",
+        "lat": 40.559,
+        "lng": 141.492,
+        "timestamp": "2026-12-15 19:11"
+      }
+    ],
+    "features": [
+      "singapore_strait_departure",
+      "south_china_sea_transit",
+      "east_asia_coastal",
+      "hokkaido_ports",
+      "tsugaru_strait_vicinity"
+    ],
+    "route_summary": "Departed the Singapore Strait / Malacca region mid-November bound for East Asia via the standard South China Sea and East Asian coastal shipping corridor, arriving in northern Japan with documented port calls at Kushiro, Tomakomai, and Hach",
+    "queried_at": "2026-12-26 00:45:47"
+  },
+  "354787000|2026-12-16|40.56,141.49->2026-12-22|33.59,136.36": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Off Shizuoka / Suruga Bay approach",
+        "lat": 34.285,
+        "lng": 138.5117,
+        "timestamp": "2026-12-20 02:06"
+      },
+      {
+        "name": "Port of Tagonoura",
+        "lat": 35.1419,
+        "lng": 138.6919,
+        "timestamp": "2026-12-22 08:14"
+      }
+    ],
+    "features": [
+      "japan_coastal",
+      "honshu_east_coast",
+      "port_call_tagonoura"
+    ],
+    "route_summary": "Following departure from northern Honshu (near Hachinohe), HAYABUSA proceeded south along the Pacific coast of Japan, called at Tagonoura (Suruga Bay), and subsequently departed on December 22, 2026 heading southwest along the southern coas",
+    "queried_at": "2026-12-26 00:45:53"
+  },
+  "373604000|2026-11-13|1.25,104.13->2026-11-22|33.47,136.73": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [],
+    "features": [
+      "singapore-to-japan",
+      "south-china-sea-transit",
+      "direct-deepsea-voyage"
+    ],
+    "route_summary": "SETAGAWA departed the Singapore Strait on 2026-11-13 and arrived off the southern coast of Honshu, Japan (Kumano Sea / Kii Channel approaches) on 2026-11-22 via the standard South China Sea and Philippine Sea transit corridor. No intermedia",
+    "queried_at": "2026-12-26 00:45:59"
+  },
+  "566448000|2026-11-21|33.75,-118.21->2026-12-22|35.41,139.82": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Off Southern California / Santa Barbara Channel departure",
+        "lat": 33.9095,
+        "lng": -118.9145,
+        "timestamp": "2026-11-25 00:00"
+      },
+      {
+        "name": "Northwest Pacific Ocean (East of Honshu approaching Tokyo Ba",
+        "lat": 33.74,
+        "lng": 146.9783,
+        "timestamp": "2026-12-18 22:38"
+      }
+    ],
+    "features": [
+      "transpacific_great_circle",
+      "direct_transpacific_crossing",
+      "long_beach_to_kisarazu"
+    ],
+    "route_summary": "Following departure from the Port of Long Beach on November 24, 2026, IRIS BLISS conducted a direct standard Transpacific crossing heading west-northwest across the North Pacific Ocean towards Tokyo Bay, arriving off Kisarazu/Kimitsu, Japan",
+    "queried_at": "2026-12-26 00:46:05"
+  },
+  "431082000|2026-11-13|-34.72,18.25->2026-11-24|27.88,-15.0": {
+    "corridor": "CAPE",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "South Atlantic Ocean",
+        "lat": -17.5707,
+        "lng": 3.2028,
+        "timestamp": "2026-11-16 12:00"
+      }
+    ],
+    "features": [
+      "cape_of_good_hope_transit",
+      "south_atlantic_passage",
+      "canary_islands_approach"
+    ],
+    "route_summary": "Vessel completed a Cape route transit from waters off South Africa (Cape of Good Hope) northbound through the open South Atlantic Ocean toward the Canary Islands and northern Europe.",
+    "queried_at": "2026-12-26 00:46:17"
+  },
+  "352005546|2026-11-13|-34.83,19.16->2026-11-27|39.64,-0.22": {
+    "corridor": "CAPE",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Off Cape Agulhas / South Africa",
+        "lat": -34.8336,
+        "lng": 19.1614,
+        "timestamp": "2026-11-13 06:07"
+      },
+      {
+        "name": "Port of Sagunto Approach",
+        "lat": 39.6361,
+        "lng": -0.2163,
+        "timestamp": "2026-11-27 07:32"
+      }
+    ],
+    "features": [
+      "cape_of_good_hope_transit",
+      "south_atlantic_northbound",
+      "strait_of_gibraltar_transit",
+      "destination_sagunto"
+    ],
+    "route_summary": "Following departure from Asia/Singapore en route to Sagunto, Spain, AMPHITRITE HIGHWAY rounded South Africa via the Cape of Good Hope corridor, proceeded northbound through the Atlantic Ocean, and passed the Strait of Gibraltar into the Wes",
+    "queried_at": "2026-12-26 00:46:25"
+  },
+  "431407000|2026-11-24|35.49,139.72->2026-12-10|-32.72,153.33": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [],
+    "features": [
+      "direct_transpacific_transit",
+      "japan_to_australia",
+      "ballast_voyage"
+    ],
+    "route_summary": "Following departure from Kawasaki, Japan on November 25, 2026, CORONA CITRUS proceeded on a direct open-ocean ballast voyage across the Western Pacific toward Newcastle, Australia, arriving off the New South Wales coast on December 10, 2026",
+    "queried_at": "2026-12-26 00:46:31"
+  },
+  "352004807|2026-11-15|1.22,103.9->2026-12-17|48.23,-123.51": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Mizushima, Japan",
+        "lat": 34.5087,
+        "lng": 133.7374,
+        "timestamp": "2026-11-26 11:19"
+      }
+    ],
+    "features": [
+      "singapore_departure",
+      "east_asia_port_call",
+      "mizushima_japan",
+      "transpacific_crossing",
+      "pacific_northwest_arrival"
+    ],
+    "route_summary": "Following departure from Singapore on 2026-11-15, CIELO ACE transited north to Mizushima, Japan, mooring on 2026-11-26 at (34.5087, 133.7374) before undertaking a standard trans-Pacific crossing toward the Pacific Northwest / Juan de Fuca S",
+    "queried_at": "2026-12-26 00:46:35"
+  },
+  "352005960|2026-11-19|33.38,135.92->2026-12-10|-5.39,110.49": {
+    "corridor": "STANDARD",
+    "confidence": "low",
+    "waypoints": [],
+    "features": [
+      "japan-to-indonesia",
+      "java-sea-transit"
+    ],
+    "route_summary": "Vessel NAGATO II departed southern Japan waters (off Kushimoto/Kii Peninsula) on 2026-11-19 and arrived in the Java Sea north of Java, Indonesia on 2026-12-10 en route toward Indonesian ports (subsequently calling Palembang/Muara Banyuasin ",
+    "queried_at": "2026-12-26 00:46:41"
+  },
+  "431005734|2026-11-21|35.36,139.71->2026-11-29|39.74,140.07": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Tokyo Bay / Yokohama",
+        "lat": 35.3619,
+        "lng": 139.7084,
+        "timestamp": "2026-11-21 01:20"
+      },
+      {
+        "name": "Tomakomai Port",
+        "lat": 42.6375,
+        "lng": 141.6314,
+        "timestamp": "2026-11-25 23:37"
+      },
+      {
+        "name": "Tomakomai Port",
+        "lat": 42.6375,
+        "lng": 141.6314,
+        "timestamp": "2026-11-26 22:33"
+      },
+      {
+        "name": "Akita Port",
+        "lat": 39.7411,
+        "lng": 140.0676,
+        "timestamp": "2026-11-28 03:02"
+      }
+    ],
+    "features": [
+      "japan_coastal",
+      "domestic_voyage",
+      "tsugaru_strait_transit",
+      "tokyo_bay_to_tomakomai_to_akita"
+    ],
+    "route_summary": "Standard Japanese domestic coastal voyage from Tokyo Bay/Yokohama northward to Tomakomai (Hokkaido) with calls on November 25-27, 2026, followed by transit through Tsugaru Strait to arrive at Akita Port on November 28, 2026.",
+    "queried_at": "2026-12-26 00:46:49"
+  },
+  "352003229|2026-11-13|34.1,133.05->2026-11-17|25.35,121.48": {
+    "corridor": "STANDARD",
+    "confidence": "low",
+    "waypoints": [],
+    "features": [
+      "japan_inland_sea_to_taiwan_strait",
+      "east_china_sea_transit"
+    ],
+    "route_summary": "Departed the Seto Inland Sea near Imabari/Kurushima Strait on 2026-11-13 09:38 UTC heading southwest across the East China Sea towards waters north of Taiwan, arriving off northern Taiwan near Taipei/Keelung on 2026-11-17 11:12 UTC without ",
+    "queried_at": "2026-12-26 00:46:54"
+  },
+  "352003229|2026-11-17|25.35,121.48->2026-12-18|34.78,134.64": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Taichung Port",
+        "lat": 24.29,
+        "lng": 120.51,
+        "timestamp": "2026-11-17 20:27"
+      },
+      {
+        "name": "Kaohsiung Port",
+        "lat": 22.61,
+        "lng": 120.28,
+        "timestamp": "2026-11-22 05:38"
+      },
+      {
+        "name": "Qui Nhon Port",
+        "lat": 13.77,
+        "lng": 109.25,
+        "timestamp": "2026-11-27 14:33"
+      },
+      {
+        "name": "South China Sea off Hong Kong",
+        "lat": 22.1485,
+        "lng": 114.673,
+        "timestamp": "2026-12-05 08:07"
+      },
+      {
+        "name": "Tahara Port",
+        "lat": 34.69,
+        "lng": 137.28,
+        "timestamp": "2026-12-11 03:34"
+      },
+      {
+        "name": "Off Shionomisaki / Kumano Sea",
+        "lat": 33.0,
+        "lng": 136.0,
+        "timestamp": "2026-12-16 16:41"
+      }
+    ],
+    "features": [
+      "taiwan_strait",
+      "vietnam_call",
+      "south_china_sea_transit",
+      "japan_coastal_transit"
+    ],
+    "route_summary": "Departed Keelung and called at Taichung and Kaohsiung before transiting the South China Sea to Qui Nhon, Vietnam. Returned northeast past Hong Kong to Japan, calling at Tahara prior to arriving at Hirohata.",
+    "queried_at": "2026-12-26 00:47:02"
+  },
+  "352001821|2026-11-27|35.44,139.67->2026-12-10|1.15,103.76": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Malacca Strait",
+        "lat": 1.4864,
+        "lng": 103.1467,
+        "timestamp": "2026-12-10 09:31"
+      }
+    ],
+    "features": [
+      "yokohama_departure",
+      "south_china_sea_transit",
+      "singapore_strait_transit",
+      "malacca_strait_transit",
+      "port_klang_arrival"
+    ],
+    "route_summary": "Departed Yokohama, Japan around 2026-11-28/29 following standard East Asia/South China Sea navigation routes toward the Singapore and Malacca Straits, arriving at Port Klang/Pulau Indah, Malaysia on 2026-12-10/11.",
+    "queried_at": "2026-12-26 00:47:08"
+  },
+  "353100000|2026-11-13|1.25,104.13->2026-11-20|33.34,136.48": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [],
+    "features": [
+      "direct_passage",
+      "south_china_sea_to_japan",
+      "no_intermediate_port_calls"
+    ],
+    "route_summary": "GALVESTON HIGHWAY departed the Singapore Strait area on 2026-11-13 bound directly across the South China Sea and Philippine Sea towards Japan, arriving off the Kii Peninsula / Honshu coast on 2026-11-20 ahead of scheduled calls at Yokohama ",
+    "queried_at": "2026-12-26 00:47:14"
+  },
+  "356398000|2026-11-13|1.28,103.93->2026-12-08|-34.97,19.09": {
+    "corridor": "CAPE",
+    "confidence": "high",
+    "waypoints": [],
+    "features": [
+      "singapore_to_houston",
+      "indian_ocean_transit",
+      "cape_of_good_hope_transit"
+    ],
+    "route_summary": "Following departure from the Singapore Strait on 2026-11-13, PACIFIC WIND transited westward across the southern Indian Ocean towards the Cape of Good Hope en route to Houston (USHOU), passing south of South Africa near Cape Agulhas by 2026",
+    "queried_at": "2026-12-26 00:47:18"
+  },
+  "538010383|2026-11-14|35.32,139.72->2026-11-22|25.31,121.24": {
+    "corridor": "CHINA_COAST",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Port of Hakata (Arrival)",
+        "lat": 33.6492,
+        "lng": 130.4082,
+        "timestamp": "2026-11-16 21:46"
+      },
+      {
+        "name": "Port of Hakata (Departure)",
+        "lat": 33.6492,
+        "lng": 130.4082,
+        "timestamp": "2026-11-19 07:54"
+      },
+      {
+        "name": "Port of Shanghai (Arrival)",
+        "lat": 31.35,
+        "lng": 121.6,
+        "timestamp": "2026-11-21 02:09"
+      },
+      {
+        "name": "Port of Shanghai (Departure)",
+        "lat": 31.35,
+        "lng": 121.6,
+        "timestamp": "2026-11-21 10:41"
+      }
+    ],
+    "features": [
+      "coastal_east_asia",
+      "port_call_hakata",
+      "port_call_shanghai",
+      "southbound_taiwan_strait"
+    ],
+    "route_summary": "Departing Tokyo Bay on 2026-11-14, SPRING WIND called at Hakata, Japan (Nov 16–19), crossed the East China Sea to call at Shanghai, China (Nov 21), and subsequently proceeded southbound toward northern Taiwan and the Taiwan Strait.",
+    "queried_at": "2026-12-26 00:47:33"
+  },
+  "355664000|2026-11-14|33.31,135.3->2026-12-06|-38.32,144.83": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Japan off Kii Peninsula (Start AIS position)",
+        "lat": 33.3064,
+        "lng": 135.3031,
+        "timestamp": "2026-11-14 01:06"
+      },
+      {
+        "name": "Port Phillip Approaches (End AIS position)",
+        "lat": -38.3226,
+        "lng": 144.8327,
+        "timestamp": "2026-12-06 20:31"
+      },
+      {
+        "name": "Geelong Port / Corio Bay",
+        "lat": -38.1125,
+        "lng": 144.3669,
+        "timestamp": "2026-12-06 22:04"
+      }
+    ],
+    "features": [
+      "japan_to_australia_transpacific_voyage",
+      "direct_open_ocean_transit",
+      "port_call_geelong"
+    ],
+    "route_summary": "Following departure from Japan (Himeji/Kii Peninsula area) in mid-November 2026, ANEMONA navigated a direct standard western Pacific route southward to southeastern Australia, reaching Port Phillip Heads on 2026-12-06 around 20:31 UTC and m",
+    "queried_at": "2026-12-26 00:47:40"
+  },
+  "636024964|2026-11-14|1.19,103.83->2026-11-28|-34.97,19.8": {
+    "corridor": "CAPE",
+    "confidence": "high",
+    "waypoints": [],
+    "features": [
+      "singapore_to_cape_of_good_hope",
+      "trans_indian_ocean",
+      "suez_avoidance"
+    ],
+    "route_summary": "Departed Singapore Strait (Malacca Strait exit) on 2026-11-14 bound westward across the southern Indian Ocean, arriving off Cape Agulhas / southern South Africa on 2026-11-28 en route via the Cape of Good Hope corridor without intermediate ",
+    "queried_at": "2026-12-26 00:47:48"
+  },
+  "636024964|2026-11-28|-34.97,19.8->2026-12-15|51.35,-3.19": {
+    "corridor": "CAPE",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "South Atlantic Ocean (off West Africa)",
+        "lat": -14.4033,
+        "lng": 0.0633,
+        "timestamp": "2026-12-02 16:35"
+      },
+      {
+        "name": "North Atlantic Ocean (Canary Islands passage)",
+        "lat": 28.2923,
+        "lng": -15.9478,
+        "timestamp": "2026-12-11 00:00"
+      },
+      {
+        "name": "Bristol Channel approach",
+        "lat": 51.3628,
+        "lng": -4.3785,
+        "timestamp": "2026-12-15 14:21"
+      }
+    ],
+    "features": [
+      "cape_of_good_hope_transit",
+      "south_atlantic_northbound",
+      "canaries_passage",
+      "bristol_portbury_arrival"
+    ],
+    "route_summary": "Departing Singapore and rounding the Cape of Good Hope, the vessel sailed northbound across the South and North Atlantic Ocean passing west of Africa and through the Canary Islands waters before arriving at the Bristol Channel / Portbury, U",
+    "queried_at": "2026-12-26 00:47:54"
+  },
+  "373603000|2026-11-24|1.25,103.81->2026-12-23|35.6,139.96": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Singapore Strait",
+        "lat": 1.248,
+        "lng": 103.8055,
+        "timestamp": "2026-11-24 01:20"
+      },
+      {
+        "name": "Lumut, Malaysia",
+        "lat": 4.237,
+        "lng": 100.627,
+        "timestamp": "2026-12-05 16:23"
+      },
+      {
+        "name": "Singapore Strait",
+        "lat": 1.2792,
+        "lng": 104.3004,
+        "timestamp": "2026-12-07 00:46"
+      },
+      {
+        "name": "Mishima-Kawanoe / Shikokuchuo, Japan",
+        "lat": 33.987,
+        "lng": 133.568,
+        "timestamp": "2026-12-16 23:00"
+      },
+      {
+        "name": "Tokyo Bay Anchorage / Funabashi, Japan",
+        "lat": 35.5973,
+        "lng": 139.9593,
+        "timestamp": "2026-12-23 00:50"
+      }
+    ],
+    "features": [
+      "malacca_strait",
+      "singapore_strait",
+      "south_china_sea",
+      "seto_inland_sea",
+      "tokyo_bay"
+    ],
+    "route_summary": "Following operations around Singapore in late November 2026, MISHIMA called at Lumut, Malaysia, departing on December 5. It transited the Singapore Strait on December 7 en route to East Asia via the standard South China Sea shipping lane, c",
+    "queried_at": "2026-12-26 00:48:04"
   }
 }
