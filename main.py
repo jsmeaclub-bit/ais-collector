@@ -357,7 +357,7 @@ def get_spreadsheet_client():
   return gspread.authorize(Credentials.from_service_account_info(sa_info, scopes=scopes))
 
 def get_config_signature():
-  sig_obj = {'v': 22, 'manual': sorted(GLOBAL_MANUAL_ALGO_MAP.items()), 'avoid': sorted(list(GLOBAL_AVOID_NORTHERN)), 'buffer': OFFSHORE_BUFFER_DEG}
+  sig_obj = {'v': 23, 'manual': sorted(GLOBAL_MANUAL_ALGO_MAP.items()), 'avoid': sorted(list(GLOBAL_AVOID_NORTHERN)), 'buffer': OFFSHORE_BUFFER_DEG}
   raw = json.dumps(sig_obj, sort_keys=True)
   return hashlib.md5(raw.encode('utf-8')).hexdigest()
 
@@ -388,7 +388,7 @@ def load_persistent_route_cache():
           print(f'[INFO] C&D運河周辺の旧キャッシュを {purged} 件リフレッシュ対象にしました。', flush=True)
         print(f'[INFO] ルートキャッシュを読み込みました: {len(_PERSISTENT_ROUTE_CACHE)} 件', flush=True)
       else:
-        print('[INFO] ルール更新(v22)を検知したため、ルートキャッシュをリフレッシュします。', flush=True)
+        print('[INFO] ルール更新(v23)を検知したため、ルートキャッシュをリフレッシュします。', flush=True)
   except Exception:
     _PERSISTENT_ROUTE_CACHE = {}
 
@@ -1965,7 +1965,12 @@ def try_infer_segment_via_port(prev_p, curr_p, prev_dest, curr_dest, curr_raw_de
   c2_list = interpolate_sea_route_linear(port_approach, curr_p, is_port_route=True)
   if not c2_list:
     return None
-  return c1_list + c2_list[1:]
+  combined_port_route = c1_list + c2_list[1:]
+  # 紅海内部に実測端点がなく仕向港も紅海内部でないのにスエズ・バブエルマンデブを通過する推定ルートは採用しない
+  if (route_transits_suez_or_red_sea(combined_port_route) or route_transits_bab_el_mandeb(combined_port_route)):
+    if not (is_in_red_sea_or_suez_endpoint(prev_p) or is_in_red_sea_or_suez_endpoint(curr_p) or is_in_red_sea_or_suez_endpoint(raw_port_pos)):
+      return None
+  return combined_port_route
 
 def iter_parsed_history_rows(reader, header):
   """
@@ -2328,6 +2333,8 @@ def update_history_and_generate_tracks(live_ships, master_map, existing_latest, 
             gemini_err_rec = query_gemini_route_error_fallback(mmsi, ship_meta, prev_t, prev_p, curr_t, curr_p, err_info['code'], prev_dest=prev_d, curr_dest=curr_d)
             if gemini_err_rec:
               gemini_route = build_route_from_gemini_guidance(prev_p, curr_p, time_diff_hrs, gemini_err_rec, get_port_approach_point, leg_fn, reroute_via_cape_of_good_hope, nsr_fn, max_speed_knots=MAX_GENERAL_SPEED_KNOTS, mmsi=mmsi, ship_info=ship_meta)
+              if gemini_route and (route_transits_suez_or_red_sea(gemini_route) or route_transits_bab_el_mandeb(gemini_route)) and (not is_in_red_sea_or_suez_endpoint(prev_p)) and (not is_in_red_sea_or_suez_endpoint(curr_p)) and (not is_strictly_confirmed_suez_transit(gemini_err_rec, prev_p, curr_p, time_diff_hrs)):
+                gemini_route = None
               if gemini_route:
                 interpolated = finalize_endpoints(gemini_route, prev_p, curr_p)
                 curr_protect = True
