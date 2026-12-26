@@ -12463,5 +12463,688 @@
     ],
     "route_summary": "Following a departure from East Asian ports, PRESTIGE ACE rounded the Cape of Good Hope past South Africa on 2026-11-17, traversed the Atlantic northbound, entered the southern North Sea off Thorntonbank on 2026-12-03, and arrived at the Po",
     "queried_at": "2026-12-26 07:17:07"
+  },
+  "352898809|2026-11-19|-35.15,20.87->2026-12-07|1.27,104.0": {
+    "corridor": "CAPE",
+    "confidence": "high",
+    "waypoints": [],
+    "features": [
+      "cape_route",
+      "south_atlantic_to_singapore",
+      "direct_ocean_transit"
+    ],
+    "route_summary": "Following transit around the Cape of Good Hope past southern South Africa (-35.1547, 20.8688) on 2026-11-19, GCL DUNKIRK sailed across the southern Indian Ocean directly to the Singapore Strait / Singapore Anchorage (1.2704, 103.9965), arri",
+    "queried_at": "2026-12-26 15:28:03"
+  },
+  "352898809|2026-12-07|1.27,104.0->2026-12-19|35.43,139.83": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Singapore Port / Anchorage departure",
+        "lat": 1.2704,
+        "lng": 103.9965,
+        "timestamp": "2026-12-08 01:10"
+      },
+      {
+        "name": "Kimitsu Port / Tokyo Bay Arrival",
+        "lat": 35.4289,
+        "lng": 139.8303,
+        "timestamp": "2026-12-17 10:00"
+      }
+    ],
+    "features": [
+      "singapore_departure",
+      "south_china_sea_transit",
+      "tokyo_bay",
+      "kimitsu_arrival"
+    ],
+    "route_summary": "After completing a port/bunkering call at Singapore on 2026-12-08 01:10 UTC, GCL DUNKIRK sailed via the standard East Asian route across the South China Sea directly to Tokyo Bay, arriving at Kimitsu on 2026-12-17 around 10:00 UTC.",
+    "queried_at": "2026-12-26 15:28:14"
+  },
+  "431881000|2026-11-29|-34.36,18.19->2026-12-15|43.66,-9.47": {
+    "corridor": "CAPE",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Dakar, Senegal",
+        "lat": 14.6833,
+        "lng": -17.4333,
+        "timestamp": "2026-12-08 16:04"
+      },
+      {
+        "name": "Casablanca, Morocco",
+        "lat": 33.606,
+        "lng": -7.608,
+        "timestamp": "2026-12-12 16:28"
+      },
+      {
+        "name": "Vigo, Spain",
+        "lat": 42.2328,
+        "lng": -8.7205,
+        "timestamp": "2026-12-15 01:46"
+      }
+    ],
+    "features": [
+      "cape_of_good_hope_transit",
+      "west_africa_northbound",
+      "dakar_call",
+      "casablanca_call",
+      "vigo_call"
+    ],
+    "route_summary": "After rounding the Cape of Good Hope on 2026-11-29, RUBY ACE sailed northbound along the Atlantic coast of Africa, calling at Dakar (2026-12-08 to 2026-12-09) and Casablanca (2026-12-12 to 2026-12-13), before calling at Vigo, Spain on 2026-",
+    "queried_at": "2026-12-26 15:28:24"
+  },
+  "352006354|2026-11-22|-5.92,109.52->2026-12-17|-35.04,19.57": {
+    "corridor": "CAPE",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Richards Bay Anchorage / Port",
+        "lat": -28.8,
+        "lng": 32.08,
+        "timestamp": "2026-12-08 14:18"
+      },
+      {
+        "name": "Richards Bay (Departure)",
+        "lat": -28.8,
+        "lng": 32.08,
+        "timestamp": "2026-12-15 06:02"
+      }
+    ],
+    "features": [
+      "trans-indian-ocean",
+      "sunda-strait-transit",
+      "richards-bay-call",
+      "cape-route"
+    ],
+    "route_summary": "Departed Java Sea / Indonesia after 2026-11-22, sailed southwest across the southern Indian Ocean directly to Richards Bay (South Africa), calling from 2026-12-08 to 2026-12-15 before rounding the Cape of Good Hope toward the Atlantic.",
+    "queried_at": "2026-12-26 15:28:32"
+  },
+  "564561000|2026-11-18|-34.27,17.8->2026-12-12|36.55,14.07": {
+    "corridor": "CAPE",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Casablanca",
+        "lat": 33.606,
+        "lng": -7.608,
+        "timestamp": "2026-12-03 11:33"
+      },
+      {
+        "name": "Tarragona",
+        "lat": 41.072,
+        "lng": 1.208,
+        "timestamp": "2026-12-05 15:33"
+      },
+      {
+        "name": "Fos-sur-Mer",
+        "lat": 43.398,
+        "lng": 4.847,
+        "timestamp": "2026-12-07 19:06"
+      },
+      {
+        "name": "Civitavecchia",
+        "lat": 42.093,
+        "lng": 11.785,
+        "timestamp": "2026-12-10 11:13"
+      }
+    ],
+    "features": [
+      "cape_of_good_hope_transit",
+      "south_atlantic_northbound",
+      "casablanca_port_call",
+      "strait_of_gibraltar_entry",
+      "western_mediterranean_distribution"
+    ],
+    "route_summary": "Following departure from South Korea via the Cape of Good Hope (passing south of South Africa on 2026-11-18), SIRIUS sailed up the Atlantic to call Casablanca on 2026-12-03, entered the Mediterranean through the Strait of Gibraltar, and cal",
+    "queried_at": "2026-12-26 15:28:41"
+  },
+  "563158500|2026-11-19|29.52,-93.22->2026-12-23|1.26,104.05": {
+    "corridor": "CAPE",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Cameron / Lake Charles departure area",
+        "lat": 29.5158,
+        "lng": -93.225,
+        "timestamp": "2026-11-19 23:01"
+      },
+      {
+        "name": "Castries offshore / port call",
+        "lat": 14.0167,
+        "lng": -60.9833,
+        "timestamp": "2026-11-25 22:06"
+      },
+      {
+        "name": "Off Western Cape, South Africa / Cape of Good Hope transit",
+        "lat": -34.35,
+        "lng": 18.48,
+        "timestamp": "2026-12-08 06:00"
+      },
+      {
+        "name": "Indian Ocean transit",
+        "lat": -20.0,
+        "lng": 70.0,
+        "timestamp": "2026-12-09 12:00"
+      },
+      {
+        "name": "Singapore Eastern Anchorage / PGBG arrival",
+        "lat": 1.261,
+        "lng": 104.0501,
+        "timestamp": "2026-12-23 00:50"
+      }
+    ],
+    "features": [
+      "US_GULF_DEPARTURE",
+      "CARIBBEAN_STOP",
+      "CAPE_OF_GOOD_HOPE_TRANSIT",
+      "INDIAN_OCEAN_TRANSIT",
+      "SINGAPORE_STRAIT_ARRIVAL"
+    ],
+    "route_summary": "Departed Cameron/Lake Charles, transited the Caribbean with a brief call/stop at Castries on 2026-11-25, rounded the Cape of Good Hope off South Africa on 2026-12-08, crossed the southern Indian Ocean, and arrived at Singapore on 2026-12-23",
+    "queried_at": "2026-12-26 15:28:51"
+  },
+  "357458000|2026-11-19|-35.17,20.8->2026-12-16|22.11,114.19": {
+    "corridor": "CAPE",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Off Cape Agulhas, South Africa",
+        "lat": -35.1727,
+        "lng": 20.7964,
+        "timestamp": "2026-11-19 00:01"
+      },
+      {
+        "name": "Hong Kong anchorage / port waters",
+        "lat": 22.1106,
+        "lng": 114.1879,
+        "timestamp": "2026-12-16 00:26"
+      }
+    ],
+    "features": [
+      "cape_route",
+      "south_atlantic_to_far_east",
+      "indian_ocean_transit",
+      "hong_kong_call"
+    ],
+    "route_summary": "Following departure from Itaqui, Brazil in early November 2026, BULK ITALY rounded the Cape of Good Hope (recorded south of South Africa on 2026-11-19) and transited the Indian Ocean via the Cape route toward East Asia, arriving in Hong Kon",
+    "queried_at": "2026-12-26 15:29:05"
+  },
+  "352004321|2026-11-18|34.13,133.12->2026-12-09|1.21,103.81": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Port of Mizushima, Japan (arrival)",
+        "lat": 34.4791,
+        "lng": 133.693,
+        "timestamp": "2026-11-22 14:45"
+      },
+      {
+        "name": "Port of Mizushima, Japan (departure)",
+        "lat": 34.4791,
+        "lng": 133.693,
+        "timestamp": "2026-11-27 11:33"
+      }
+    ],
+    "features": [
+      "japan_seto_inland_sea",
+      "mizushima_port_call",
+      "south_china_sea_transit",
+      "singapore_strait"
+    ],
+    "route_summary": "After departing Chofu/western Seto Inland Sea, BRIGHT QUEEN arrived at the Port of Mizushima (Japan) on 2026-11-22, staying until departure on 2026-11-27. The vessel then completed an open-ocean transit across the East China Sea and South C",
+    "queried_at": "2026-12-26 15:29:23"
+  },
+  "352001856|2026-11-19|-33.76,17.05->2026-12-08|36.16,-5.42": {
+    "corridor": "CAPE",
+    "confidence": "high",
+    "waypoints": [],
+    "features": [
+      "cape_of_good_hope_route",
+      "south_atlantic_transit",
+      "north_atlantic_transit",
+      "algeciras_arrival"
+    ],
+    "route_summary": "Vessel KANKO MARU completed a non-stop open-ocean Atlantic passage from off the Cape of Good Hope (-33.7613, 17.0528) on 2026-11-19 to Algeciras/Strait of Gibraltar (36.1569, -5.4204) on 2026-12-08, covering approximately 5,300 nautical mil",
+    "queried_at": "2026-12-26 15:29:33"
+  },
+  "636021540|2026-11-19|-34.93,19.26->2026-12-19|33.5,136.17": {
+    "corridor": "CAPE",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Off South Africa (Cape of Good Hope route)",
+        "lat": -35.0526,
+        "lng": 22.8161,
+        "timestamp": "2026-11-20 12:00"
+      },
+      {
+        "name": "Pyeongtaek, South Korea",
+        "lat": 36.974,
+        "lng": 126.837,
+        "timestamp": "2026-12-11 02:21"
+      },
+      {
+        "name": "Masan, South Korea",
+        "lat": 35.197,
+        "lng": 128.583,
+        "timestamp": "2026-12-16 21:55"
+      }
+    ],
+    "features": [
+      "cape_of_good_hope_transit",
+      "indian_ocean_transit",
+      "south_korea_port_calls"
+    ],
+    "route_summary": "Following departure from Tema, Ghana, the vessel rounded the Cape of Good Hope, tracked along the southern coast of South Africa across the Indian Ocean to East Asia, arriving at Pyeongtaek on 2026-12-11, followed by a port call at Masan on",
+    "queried_at": "2026-12-26 15:29:39"
+  },
+  "374542000|2026-11-19|35.49,139.78->2026-12-10|1.26,104.03": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Oita, Japan (Departure)",
+        "lat": 33.27,
+        "lng": 131.68,
+        "timestamp": "2026-11-30 00:13"
+      },
+      {
+        "name": "Philippine Sea (south of Okinawa/Miyako)",
+        "lat": 23.5761,
+        "lng": 125.373,
+        "timestamp": "2026-12-02 13:38"
+      }
+    ],
+    "features": [
+      "oita_departure",
+      "philippine_sea_transit",
+      "southbound_to_malacca_anchorage",
+      "standard_east_asia_route"
+    ],
+    "route_summary": "After departing Tokyo Bay on 2026-11-19, ENEOS EARTH proceeded to Oita, Japan, departing Oita on 2026-11-30 00:13 UTC. It sailed southwest through the Philippine Sea (recorded at 23.576°N, 125.373°E on 2026-12-02 13:38 UTC), continuing alon",
+    "queried_at": "2026-12-26 15:29:51"
+  },
+  "311475000|2026-11-26|35.4,139.77->2026-12-14|-26.81,153.35": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Yokohama, Japan (Departure)",
+        "lat": 35.4422,
+        "lng": 139.6794,
+        "timestamp": "2026-11-27 08:20"
+      },
+      {
+        "name": "Port of Lae, Papua New Guinea (Arrival)",
+        "lat": -6.7413,
+        "lng": 146.986,
+        "timestamp": "2026-12-07 07:08"
+      },
+      {
+        "name": "Port of Lae, Papua New Guinea (Departure)",
+        "lat": -6.7413,
+        "lng": 146.986,
+        "timestamp": "2026-12-08 05:49"
+      },
+      {
+        "name": "Port Moresby, Papua New Guinea (Arrival)",
+        "lat": -9.4772,
+        "lng": 147.1509,
+        "timestamp": "2026-12-10 19:13"
+      },
+      {
+        "name": "Port Moresby, Papua New Guinea (Departure)",
+        "lat": -9.4772,
+        "lng": 147.1509,
+        "timestamp": "2026-12-11 11:21"
+      }
+    ],
+    "features": [
+      "yokohama_departure",
+      "western_pacific_transit",
+      "lae_port_call",
+      "port_moresby_port_call",
+      "coral_sea_passage",
+      "brisbane_arrival"
+    ],
+    "route_summary": "After completing operations in Yokohama, Japan on 2026-11-27, GLOBAL LEADER traversed south through the Western Pacific to Papua New Guinea, calling at the Port of Lae (Dec 7-8) and Port Moresby (Dec 10-11) before crossing the Coral Sea tow",
+    "queried_at": "2026-12-26 15:30:19"
+  },
+  "538009899|2026-11-27|34.6,134.72->2026-12-13|-31.52,153.1": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [],
+    "features": [
+      "trans-pacific",
+      "direct-transit",
+      "japan-to-australia"
+    ],
+    "route_summary": "Following departure from Kakogawa/Higashi-Harima, Japan on 2026-11-27, FJ ROSSA sailed a direct open-ocean route across the Western Pacific toward Newcastle, Australia, making no intermediate port calls before reaching the east coast of Aus",
+    "queried_at": "2026-12-26 15:30:34"
+  },
+  "309905000|2026-11-24|33.25,-117.94->2026-12-13|35.36,139.71": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Port of Los Angeles",
+        "lat": 33.74,
+        "lng": -118.26,
+        "timestamp": "2026-11-24 14:24"
+      },
+      {
+        "name": "Kawasaki",
+        "lat": 35.52,
+        "lng": 139.75,
+        "timestamp": "2026-12-08 22:33"
+      },
+      {
+        "name": "Toyohashi",
+        "lat": 34.73,
+        "lng": 137.32,
+        "timestamp": "2026-12-09 21:41"
+      },
+      {
+        "name": "Nagoya",
+        "lat": 35.05,
+        "lng": 136.85,
+        "timestamp": "2026-12-10 21:18"
+      },
+      {
+        "name": "Yokohama",
+        "lat": 35.44,
+        "lng": 139.65,
+        "timestamp": "2026-12-12 00:29"
+      }
+    ],
+    "features": [
+      "transpacific_westbound",
+      "us_west_coast",
+      "japan_port_calls"
+    ],
+    "route_summary": "Following departure from Southern California (Los Angeles) on 2026-11-25, GARNET LEADER completed a standard westbound transpacific transit to Japan, calling at Kawasaki, Toyohashi, Nagoya, and Yokohama between 2026-12-08 and 2026-12-13.",
+    "queried_at": "2026-12-26 15:30:42"
+  },
+  "309905000|2026-12-13|35.36,139.71->2026-12-22|21.23,-158.31": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [],
+    "features": [
+      "transpacific_direct",
+      "yokohama_to_honolulu"
+    ],
+    "route_summary": "Following departure from Yokohama, Japan on 2026-12-13 (~08:30 UTC), GARNET LEADER executed a direct open-ocean North Pacific crossing eastbound toward Honolulu, Hawaii, arriving off Oahu on 2026-12-22 with no intermediate port calls or can",
+    "queried_at": "2026-12-26 15:30:49"
+  },
+  "636022332|2026-11-22|33.44,136.48->2026-12-04|1.25,103.98": {
+    "corridor": "CHINA_COAST",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Nagoya, Japan",
+        "lat": 35.05,
+        "lng": 136.85,
+        "timestamp": "2026-11-22 10:29"
+      },
+      {
+        "name": "Hiroshima, Japan",
+        "lat": 34.35,
+        "lng": 132.45,
+        "timestamp": "2026-11-24 14:47"
+      },
+      {
+        "name": "Nakanoseki, Japan",
+        "lat": 34.015,
+        "lng": 131.572,
+        "timestamp": "2026-11-26 07:35"
+      },
+      {
+        "name": "Singapore Strait / Singapore Anchorage",
+        "lat": 1.248,
+        "lng": 103.9809,
+        "timestamp": "2026-12-04 07:35"
+      }
+    ],
+    "features": [
+      "japan_domestic_calls",
+      "south_china_sea_transit",
+      "singapore_arrival"
+    ],
+    "route_summary": "After departing Nagoya on 2026-11-22, JASMINE LEADER called at Hiroshima and Nakanoseki, Japan, before departing Nakanoseki on 2026-11-26 and sailing southwest through the East China Sea and South China Sea to arrive at Singapore on 2026-12",
+    "queried_at": "2026-12-26 15:30:55"
+  },
+  "636022332|2026-12-07|1.27,103.85->2026-12-22|-34.84,19.03": {
+    "corridor": "CAPE",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "South Indian Ocean",
+        "lat": -28.7367,
+        "lng": 38.2333,
+        "timestamp": "2026-12-19 12:23"
+      }
+    ],
+    "features": [
+      "singapore_departure",
+      "indian_ocean_transit",
+      "cape_of_good_hope_routing",
+      "europe_bound"
+    ],
+    "route_summary": "Departed Singapore on 2026-12-07, transiting across the southern Indian Ocean via the Cape route towards Sagunto, Spain, passing east of South Africa on 2026-12-19 before rounding the Cape of Good Hope.",
+    "queried_at": "2026-12-26 15:31:09"
+  },
+  "373768000|2026-11-19|-35.09,19.56->2026-12-08|1.25,104.1": {
+    "corridor": "CAPE",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Port Louis, Mauritius (Arrival)",
+        "lat": -20.15,
+        "lng": 57.49,
+        "timestamp": "2026-11-26 12:00"
+      },
+      {
+        "name": "Port Louis, Mauritius (Departure)",
+        "lat": -20.15,
+        "lng": 57.49,
+        "timestamp": "2026-11-27 20:55"
+      }
+    ],
+    "features": [
+      "cape_route",
+      "port_louis_call",
+      "bunkering",
+      "trans_indian_ocean",
+      "singapore_strait_approach"
+    ],
+    "route_summary": "Following its passage around the Cape of Good Hope off South Africa on 2026-11-19, MITAKE proceeded across the southwest Indian Ocean to Port Louis, Mauritius (MUPLU) for bunkering from 2026-11-26 to 2026-11-27, before continuing across the",
+    "queried_at": "2026-12-26 15:31:28"
+  },
+  "373768000|2026-12-08|1.25,104.1->2026-12-21|35.49,139.78": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Kiire Port / Oil Terminal, Japan (Arrival)",
+        "lat": 31.3833,
+        "lng": 130.55,
+        "timestamp": "2026-12-17 19:17"
+      },
+      {
+        "name": "Kiire Port / Oil Terminal, Japan (Departure)",
+        "lat": 31.3833,
+        "lng": 130.55,
+        "timestamp": "2026-12-17 21:01"
+      },
+      {
+        "name": "Kawasaki, Japan (Arrival)",
+        "lat": 35.4853,
+        "lng": 139.7849,
+        "timestamp": "2026-12-21 04:38"
+      }
+    ],
+    "features": [
+      "singapore_to_japan",
+      "south_china_sea_transit",
+      "kiire_terminal_call",
+      "kawasaki_discharge"
+    ],
+    "route_summary": "Following departure past Singapore on December 8, 2026, the VLCC crude oil tanker MITAKE transited northwards across the South China Sea directly to Japan via standard sea lanes. The vessel called at the Kiire crude terminal in Kagoshima Ba",
+    "queried_at": "2026-12-26 15:31:44"
+  },
+  "371516000|2026-11-19|33.55,136.49->2026-12-16|1.33,104.1": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Kashima Port, Japan",
+        "lat": 35.953,
+        "lng": 140.697,
+        "timestamp": "2026-11-21 06:21"
+      },
+      {
+        "name": "Masan, South Korea",
+        "lat": 35.193,
+        "lng": 128.575,
+        "timestamp": "2026-11-25 21:26"
+      },
+      {
+        "name": "Samalaju, Sarawak, Malaysia",
+        "lat": 3.585,
+        "lng": 113.134,
+        "timestamp": "2026-12-07 14:14"
+      },
+      {
+        "name": "Si Racha, Thailand",
+        "lat": 13.15,
+        "lng": 100.9,
+        "timestamp": "2026-12-11 14:05"
+      }
+    ],
+    "features": [
+      "japan_kashima_call",
+      "south_korea_masan_call",
+      "sarawak_samalaju_call",
+      "thailand_siracha_call",
+      "singapore_strait_arrival"
+    ],
+    "route_summary": "After departing central Japan waters, SERENITY BLUE called at Kashima, Japan, then transited to Masan, South Korea. From Masan, the vessel sailed south through the South China Sea to Samalaju (Sarawak, Malaysia), proceeded to Si Racha (Thai",
+    "queried_at": "2026-12-26 15:31:56"
+  },
+  "352044000|2026-11-28|34.15,-119.62->2026-12-14|33.34,136.29": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Port of Los Angeles (Departure)",
+        "lat": 33.74,
+        "lng": -118.26,
+        "timestamp": "2026-11-28 02:32"
+      },
+      {
+        "name": "Philippine Sea / off Shionomisaki",
+        "lat": 33.173,
+        "lng": 135.9041,
+        "timestamp": "2026-12-14 22:47"
+      }
+    ],
+    "features": [
+      "transpacific_direct",
+      "uslax_to_japan"
+    ],
+    "route_summary": "WISDOM ACE departed Los Angeles after a brief call on November 28, 2026, and performed a standard direct transpacific crossing to Japan, approaching Yokohama/Kii Channel on December 14, 2026.",
+    "queried_at": "2026-12-26 15:32:06"
+  },
+  "352004116|2026-11-19|34.77,134.62->2026-12-12|48.22,-123.84": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [],
+    "features": [
+      "transpacific_crossing",
+      "hirohata_to_vancouver"
+    ],
+    "route_summary": "Vessel departed Hirohata, Japan on 2026-11-19 and completed a standard open North Pacific transpacific passage, arriving at the entrance of the Strait of Juan de Fuca / Vancouver on 2026-12-12, with no intermediate terrestrial port calls or",
+    "queried_at": "2026-12-26 15:32:14"
+  },
+  "431191000|2026-11-19|1.2,103.86->2026-12-21|-33.95,17.98": {
+    "corridor": "CAPE",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Mozambique Channel",
+        "lat": -15.0,
+        "lng": 45.0,
+        "timestamp": "2026-12-12 00:00"
+      },
+      {
+        "name": "Port of Saldanha Bay",
+        "lat": -33.02,
+        "lng": 17.96,
+        "timestamp": "2026-12-19 04:40"
+      },
+      {
+        "name": "Port of Saldanha Bay (Departure)",
+        "lat": -33.02,
+        "lng": 17.96,
+        "timestamp": "2026-12-21 12:38"
+      }
+    ],
+    "features": [
+      "singapore_departure",
+      "indian_ocean_transit",
+      "mozambique_channel",
+      "cape_route",
+      "saldanha_bay_port_call"
+    ],
+    "route_summary": "Following departure from Singapore around 2026-11-19, the bulk carrier FRONTIER VISTA navigated westbound across the southern Indian Ocean and transited the Mozambique Channel (recorded around 15°S, 45°E on 2026-12-12) en route to South Afr",
+    "queried_at": "2026-12-26 15:32:21"
+  },
+  "352006496|2026-11-19|13.71,100.57->2026-12-16|35.4,139.82": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Gulf of Thailand (near Bangkok / Sriracha)",
+        "lat": 13.0842,
+        "lng": 100.5948,
+        "timestamp": "2026-11-20 09:28"
+      },
+      {
+        "name": "Sodegaura, Tokyo Bay, Japan",
+        "lat": 35.4333,
+        "lng": 139.95,
+        "timestamp": "2026-12-11 00:00"
+      }
+    ],
+    "features": [
+      "gulf_of_thailand",
+      "south_china_sea",
+      "tokyo_bay",
+      "japan_arrival"
+    ],
+    "route_summary": "Departed the Bangkok/Sriracha area via the Gulf of Thailand around 2026-11-20, traversed standard South China Sea / East Asia coastal routes to Japan, arriving at Sodegaura in Tokyo Bay on 2026-12-11 before shifting towards Kimitsu/Tokyo Ba",
+    "queried_at": "2026-12-26 15:32:33"
+  },
+  "431944000|2026-11-19|34.44,134.04->2026-12-09|1.27,103.93": {
+    "corridor": "CHINA_COAST",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Singapore Anchorage",
+        "lat": 1.2679,
+        "lng": 103.9291,
+        "timestamp": "2026-12-08 16:32"
+      }
+    ],
+    "features": [
+      "japan_to_singapore",
+      "southbound_transit",
+      "singapore_arrival"
+    ],
+    "route_summary": "Departed Japan (Seto Inland Sea / Fukuyama area) in late November 2026, transited southward via the standard East Asian / South China Sea coastal shipping corridor, arriving at Singapore anchorage on December 8, 2026 at 16:32 UTC.",
+    "queried_at": "2026-12-26 15:32:39"
   }
 }
