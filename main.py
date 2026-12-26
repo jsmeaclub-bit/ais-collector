@@ -35,7 +35,7 @@ try:
   from shapely.geometry import Point, mapping
   from shapely.ops import unary_union
 except ImportError:
-  subprocess.check_call([sys.executable, '-m', 'pip', 'install', 'searoute', 'igraph', 'shapely'])
+  subprocess.check_call([sys.executable, '-m', 'pip', 'install', 'searoute', 'shapely'])
   import searoute as sr
   from shapely.geometry import Point, mapping
   from shapely.ops import unary_union
@@ -847,33 +847,8 @@ def robust_parse_timestamp(ts_str):
   return datetime.min
 
 def generate_targeted_bboxes(master_map, existing_latest):
-  now_utc = datetime.now(timezone.utc).replace(tzinfo=None)
-  missing_or_old_ships = []
-  for mmsi in master_map.keys():
-    if mmsi not in existing_latest:
-      continue
-    ship = existing_latest[mmsi]
-    ts_str = ship.get('timestamp', '')
-    last_time = robust_parse_timestamp(ts_str)
-    if last_time == datetime.min:
-      continue
-    hours_offline = (now_utc - last_time).total_seconds() / 3600.0
-    if hours_offline > 24:
-      lat = ship.get('lat')
-      lng = ship.get('lng')
-      if lat is not None and lng is not None:
-        expansion = min(20.0, hours_offline * 0.35)
-        missing_or_old_ships.append((lat, lng, expansion))
-  targeted_bboxes = []
-  missing_or_old_ships.sort(key=lambda x: x[2], reverse=True)
-  for (lat, lng, exp) in missing_or_old_ships:
-    min_lat = max(-90, lat - exp - 2)
-    max_lat = min(90, lat + exp + 2)
-    min_lng = max(-180, lng - exp - 2)
-    max_lng = min(180, lng + exp + 2)
-    targeted_bboxes.append([[min_lat, min_lng], [max_lat, max_lng]])
-  base_bboxes = [[[-40, -20], [35, 60]], [[-15, 60], [30, 140]], [[-90, -180], [90, 180]]]
-  return targeted_bboxes[:5] + base_bboxes
+  # 複数BBox重複指定によるAISStream側の地域ストリーム欠落を防ぐため、常に全世界単一BBoxを使用する
+  return [[[-90, -180], [90, 180]]]
 
 async def process_message_queue(queue, target_mmsis, received):
   while True:
@@ -892,7 +867,8 @@ async def process_message_queue(queue, target_mmsis, received):
           if lat_v is not None and lng_v is not None and (not is_deep_inland(lat_v, lng_v)):
             received[mmsi]['lat'] = lat_v
             received[mmsi]['lng'] = lng_v
-            received[mmsi]['speed'] = round(pos.get('Sog', 0.0), 1)
+            raw_sog = float(pos.get('Sog', 0.0) or 0.0)
+            received[mmsi]['speed'] = 0.0 if raw_sog >= 102.0 else round(raw_sog, 1)
             if data.get('MetaData', {}).get('time_utc'):
               received[mmsi]['timestamp'] = data.get('MetaData', {}).get('time_utc')
         elif msg_type == 'ShipStaticData':
@@ -1041,45 +1017,71 @@ def route_transits_suez_or_red_sea(coords):
   if not coords:
     return False
   for pt in coords:
-    if 12.2 <= pt[0] <= 31.1 and 32.1 <= pt[1] <= 43.6:
+    if 12.2 <= pt[0] <= 31.25 and 32.1 <= pt[1] <= 43.6:
       return True
   return False
 
 def route_transits_bab_el_mandeb(coords):
-  """バブ・エル・マンデブ海峡（紅海南口〜アデン湾西端）を通過するか判定"""
   if not coords:
     return False
-  for pt in coords:
-    if 11.8 <= pt[0] <= 14.5 and 42.3 <= pt[1] <= 44.5:
+  for i in range(len(coords)):
+    pt = coords[i]
+    if 11.8 <= pt[0] <= 16.5 and 41.0 <= pt[1] <= 44.5:
       return True
+    if i > 0:
+      a, b = coords[i - 1], pt
+      dlng = wrapped_lng_diff(a[1], b[1])
+      steps = max(1, int(math.hypot(b[0] - a[0], dlng) / 0.5))
+      for s in range(1, steps):
+        t = s / float(steps)
+        la = a[0] + (b[0] - a[0]) * t
+        ln = wrap_lng(a[1] + dlng * t)
+        if 11.8 <= la <= 16.5 and 41.0 <= ln <= 44.5:
+          return True
   return False
 
 def is_in_red_sea_or_suez_endpoint(pt):
-  """
-  紅海内部・アカバ湾・スエズ湾南側（30.05N以南）のみを紅海内実測端点とみなす。
-  ポートサイド地中海側沖合（31.2N〜31.6N）は含めないことで、アジア<->ポートサイド間の
-  長距離空白区間が未検証のままスエズ直通になるのを防止する。
-  """
-  return 12.3 <= pt[0] <= 30.05 and 32.2 <= pt[1] <= 43.8
+  # ポートサイド沖の地中海側(>=31.20N)やキプロス等の東地中海を除外し、紅海内部およびスエズ運河内部(<=31.18N)のみを真の紅海・スエズ端点とする
+  if 12.1 <= pt[0] <= 29.95 and 32.2 <= pt[1] <= 43.8:
+    return True
+  if 29.95 < pt[0] <= 31.18 and 32.15 <= pt[1] <= 32.65:
+    return True
+  return False
 
-def is_strictly_confirmed_suez_transit(gemini_rec, p1, p2):
+def is_west_of_suez_or_med(pt):
+  # 大西洋・西/中央地中海(<31.5E)に加え、キプロス・ギリシャ・トルコ・レバント等の東地中海(>=31.20N, <=36.8E)を含める
+  if is_in_red_sea_or_suez_endpoint(pt):
+    return False
+  return pt[1] < 31.5 or (pt[0] >= 31.20 and pt[1] <= 36.8)
+
+def is_east_of_red_sea(pt):
+  if is_in_red_sea_or_suez_endpoint(pt) or is_west_of_suez_or_med(pt):
+    return False
+  return pt[1] > 44.5 or pt[1] < -150.0
+
+def is_strictly_confirmed_suez_transit(gemini_rec, p1, p2, time_diff_hrs):
   """
-  紅海内に実測端点がない長距離区間において、Gemini検索結果がスエズ・紅海通航を
-  十分な根拠（high信頼度、または紅海・スエズ内の中継waypoint付きmedium）で裏付けているか判定。
+  紅海・スエズ内に実測AIS点がない東西長距離空白区間において、真にスエズ通航と認める厳格条件。
+  直近の別航海(ポートサイド寄港等)の混同や低速すぎる不自然なスエズキャッシュ(例:36日で9.7kt)を棄却する。
   """
   if not gemini_rec or str(gemini_rec.get('corridor', '')).upper() != 'SUEZ':
     return False
-  conf = str(gemini_rec.get('confidence', '')).lower()
+  if str(gemini_rec.get('confidence', '')).lower() != 'high':
+    return False
   wps = gemini_rec.get('waypoints') or []
   has_red_sea_wp = any(
-    12.0 <= float(w.get('lat', 0)) <= 30.9 and 32.1 <= float(w.get('lng', 0)) <= 44.0
-    for w in wps if isinstance(w, dict) and w.get('lat') is not None and w.get('lng') is not None
+      12.1 <= float(w.get('lat', 0)) <= 31.20 and 32.1 <= float(w.get('lng', 0)) <= 43.8
+      for w in wps if isinstance(w, dict)
   )
-  # バブ・エル・マンデブを跨いでインド洋と地中海/大西洋を直結する区間は、紅海内の中継実績またはhigh信頼度を必須とする
-  crosses_full_red_sea = (p1[1] < 33.0 and p2[1] > 45.0) or (p1[1] > 45.0 and p2[1] < 33.0)
-  if crosses_full_red_sea:
-    return (conf == 'high' and has_red_sea_wp)
-  return conf == 'high' or (conf == 'medium' and has_red_sea_wp)
+  if not has_red_sea_wp:
+    return False
+  if time_diff_hrs and time_diff_hrs >= 144.0:
+    cape_est_nm = (haversine_nm(p1, CAPE_GOOD_HOPE) + haversine_nm(CAPE_GOOD_HOPE, p2)) * 1.08
+    cape_spd = cape_est_nm / time_diff_hrs
+    # 喜望峰経由の巡航速力が11.0〜18.5ktに綺麗に収まり、かつ経過日数が24日(576h)以上の長期空白は喜望峰迂回とみなす
+    if time_diff_hrs >= 576.0 and 11.0 <= cape_spd <= 18.5:
+      return False
+  return True
 
 def get_offshore_candidates(pt):
   candidates = []
@@ -1515,23 +1517,21 @@ def reroute_via_cape_of_good_hope(p1, p2):
   return None
 
 def should_divert_suez_to_cape(suez_coords, p1, p2, time_diff_hrs=None, prev_vec=None, next_vec=None, confirmed_suez=False):
-  # アカバ・紅海内部・スエズ湾南側（30.05N以南）に実測AIS端点がある短・中距離区間のみ保護
+  # スエズ運河内部・アカバ・紅海内部に実測AIS端点がある区間はそのまま維持
   if is_in_red_sea_or_suez_endpoint(p1) or is_in_red_sea_or_suez_endpoint(p2):
-    # ただし他端が東アジア（95E以東）でバブ・エル・マンデブを跨ぐ超長距離区間は保護しない
-    if not ((p1[1] > 95.0 or p2[1] > 95.0) and route_transits_bab_el_mandeb(suez_coords)):
-      return False
+    return False
   if confirmed_suez:
     return False
-  if not route_transits_suez_or_red_sea(suez_coords):
+  if not (route_transits_suez_or_red_sea(suez_coords) or route_transits_bab_el_mandeb(suez_coords)):
     return False
-  if p1[1] < 30.0 and p2[1] > 60.0 and (prev_vec is not None):
+  if is_west_of_suez_or_med(p1) and is_east_of_red_sea(p2) and (prev_vec is not None):
     if prev_vec[1] < -0.4:
       return True
-  if p1[1] > 60.0 and p2[1] < 30.0 and (next_vec is not None):
+  if is_east_of_red_sea(p1) and is_west_of_suez_or_med(p2) and (next_vec is not None):
     if p2[0] < 37.5 and p2[1] < 0.0 and (next_vec[1] > 0.4):
       return True
-  # ポートサイド地中海側（31.2N〜32.6E付近）を含む地中海/欧州側(<33.5E)とインド洋/アジア側(>44.5E)を跨ぐ区間は原則喜望峰迂回
-  crosses_east_west = (p1[1] < 33.5 and p2[1] > 44.5) or (p1[1] > 44.5 and p2[1] < 33.5)
+  # 紅海・スエズ内に実測点が1つもない東西長距離空白区間（キプロス等の東地中海を含む）は原則喜望峰迂回を優先
+  crosses_east_west = (is_west_of_suez_or_med(p1) and is_east_of_red_sea(p2)) or (is_east_of_red_sea(p1) and is_west_of_suez_or_med(p2))
   if crosses_east_west or route_transits_bab_el_mandeb(suez_coords):
     if not time_diff_hrs or time_diff_hrs <= 0:
       return True
@@ -1967,6 +1967,99 @@ def try_infer_segment_via_port(prev_p, curr_p, prev_dest, curr_dest, curr_raw_de
     return None
   return c1_list + c2_list[1:]
 
+def iter_parsed_history_rows(reader, header):
+  """
+  履歴CSVの列形式混在（13列形式・6列形式・8列形式、および改行欠落による18列結合行）を統一的にパースし、
+  (row_idx, ts_str, mmsi_str, lat_val, lng_val, spd_val, dest_str) を yield する。
+  """
+  (c_ts, c_mmsi, c_lat, c_lng, c_spd, c_dest) = (0, 1, 2, 3, 4, -1)
+  for (i, col_name) in enumerate(header or []):
+    c_name = col_name.strip().lower()
+    if 'lat' in c_name or '緯度' in c_name:
+      c_lat = i
+    elif 'lon' in c_name or 'lng' in c_name or '経度' in c_name:
+      c_lng = i
+    elif 'mmsi' in c_name:
+      c_mmsi = i
+    elif 'time' in c_name or 'date' in c_name or 'timestamp' in c_name or ('日付' in c_name):
+      c_ts = i
+    elif 'speed' in c_name or 'sog' in c_name or '速力' in c_name:
+      c_spd = i
+    elif 'dest' in c_name or '仕向' in c_name or '行先' in c_name:
+      c_dest = i
+
+  def _emit_tuple(idx_val, r_ts, r_mmsi, r_lat, r_lng, r_spd_raw, r_dest_raw):
+    m_str = str(r_mmsi).strip().split('.')[0]
+    if not m_str or m_str in ('0', 'nan', 'None', '-'):
+      return None
+    try:
+      la = float(r_lat)
+      ln = float(r_lng)
+      if not (-90.0 <= la <= 90.0 and -180.0 <= ln <= 180.0):
+        return None
+    except Exception:
+      return None
+    spd = 0.0
+    try:
+      if r_spd_raw not in ('', None):
+        spd_f = float(r_spd_raw)
+        spd = 0.0 if spd_f >= 102.0 else spd_f
+    except Exception:
+      spd = 0.0
+    d_str = str(r_dest_raw or '').strip().upper()
+    if d_str in INVALID_DEST_LABELS:
+      d_str = ''
+    return (idx_val, r_ts, m_str, la, ln, spd, d_str)
+
+  for (idx, row) in enumerate(reader):
+    n = len(row)
+    if n < 4:
+      continue
+    if n == 6 or n == 8:
+      rec = _emit_tuple(idx, row[0], row[1], row[2], row[3], row[4], row[6] if n == 8 else '')
+      if rec:
+        yield rec
+    elif n == 18:
+      # 13列形式(末尾空列1つ欠落の12列) + 6列形式が改行なしで結合された行を2レコードに分離
+      rec1 = _emit_tuple(idx, row[0], row[1], row[3], row[4], row[5], '')
+      if rec1:
+        yield rec1
+      rec2 = _emit_tuple(idx, row[12], row[13], row[14], row[15], row[16], '')
+      if rec2:
+        yield rec2
+    elif n > max(c_lat, c_lng, c_mmsi, c_ts):
+      r_spd_raw = row[c_spd] if n > c_spd else 0.0
+      r_dest_raw = row[c_dest] if (c_dest >= 0 and n > c_dest) else ''
+      rec = _emit_tuple(idx, row[c_ts], row[c_mmsi], row[c_lat], row[c_lng], r_spd_raw, r_dest_raw)
+      if rec:
+        yield rec
+
+def split_polyline_by_max_span(coords, max_span_deg=3.5, min_pts=2):
+  """
+  1つのセグメントが数千kmに跨って他海域の無関係な船を shared_mmsis に巻き込むのを防ぐため、
+  累積角度スパン max_span_deg ごとにポリラインを細分化する。
+  """
+  if not coords or len(coords) < 2:
+    return []
+  chunks = []
+  curr = [coords[0]]
+  acc_deg = 0.0
+  for i in range(1, len(coords)):
+    step_deg = geo_dist_deg(coords[i - 1], coords[i])
+    if step_deg > max_span_deg and len(curr) >= min_pts:
+      chunks.append(curr)
+      curr = [coords[i - 1]]
+      acc_deg = 0.0
+    curr.append(coords[i])
+    acc_deg += step_deg
+    if acc_deg >= max_span_deg and i < len(coords) - 1:
+      chunks.append(curr)
+      curr = [coords[i]]
+      acc_deg = 0.0
+  if len(curr) >= 2:
+    chunks.append(curr)
+  return chunks
+
 def register_segment_to_grid(p1, p2, mmsi, grid_map, grid_size):
   dlng = wrapped_lng_diff(p1[1], p2[1])
   dist = max(abs(p2[0] - p1[0]), abs(dlng))
@@ -1980,29 +2073,6 @@ def register_segment_to_grid(p1, p2, mmsi, grid_map, grid_size):
     grid_map[gk].add(mmsi)
     keys.add(gk)
   return list(keys)
-
-def split_polyline_by_max_span(coords, max_span_deg=3.5, max_pts=24):
-  """
-  1セグメントが数千kmに跨って別海域（例：ポートサイド沖やマラッカ海峡）の船舶まで
-  shared_mmsis に巻き込むのを防ぐため、角度距離ベースで細かくセグメント分割する。
-  """
-  if not coords or len(coords) < 2:
-    return []
-  chunks = []
-  curr = [coords[0]]
-  acc_deg = 0.0
-  for i in range(1, len(coords)):
-    d = geo_dist_deg(coords[i - 1], coords[i])
-    if len(curr) >= 2 and (acc_deg + d > max_span_deg or len(curr) >= max_pts):
-      chunks.append(curr)
-      curr = [coords[i - 1], coords[i]]
-      acc_deg = d
-    else:
-      curr.append(coords[i])
-      acc_deg += d
-  if len(curr) >= 2:
-    chunks.append(curr)
-  return chunks
 
 def update_history_and_generate_tracks(live_ships, master_map, existing_latest, port_dict):
   t_start = time.time()
@@ -2046,64 +2116,16 @@ def update_history_and_generate_tracks(live_ships, master_map, existing_latest, 
           header = next(reader, None)
           if not header:
             continue
-          (c_ts, c_mmsi, c_lat, c_lng, c_spd, c_dest) = (0, 1, 2, 3, 4, -1)
-          for (i, col_name) in enumerate(header):
-            c_name = col_name.strip().lower()
-            if 'lat' in c_name or '緯度' in c_name:
-              c_lat = i
-            elif 'lon' in c_name or 'lng' in c_name or '経度' in c_name:
-              c_lng = i
-            elif 'mmsi' in c_name:
-              c_mmsi = i
-            elif 'time' in c_name or 'date' in c_name or 'timestamp' in c_name or ('日付' in c_name):
-              c_ts = i
-            elif 'speed' in c_name or 'sog' in c_name or '速力' in c_name:
-              c_spd = i
-            elif 'dest' in c_name or '仕向' in c_name or '行先' in c_name:
-              c_dest = i
-          for (idx, row) in enumerate(reader):
-            if len(row) < 4:
-              continue
-            r_dest = ''
-            r_spd = 0.0
-            if len(row) == 6 or len(row) == 8:
-              (r_ts, r_mmsi, r_lat, r_lng) = (row[0], row[1], row[2], row[3])
-              try:
-                r_spd = float(row[4])
-              except Exception:
-                pass
-              if len(row) == 8:
-                r_dest = str(row[6]).strip().upper()
-            elif len(row) > max(c_lat, c_lng, c_mmsi, c_ts):
-              (r_ts, r_mmsi, r_lat, r_lng) = (row[c_ts], row[c_mmsi], row[c_lat], row[c_lng])
-              try:
-                if len(row) > c_spd:
-                  r_spd = float(row[c_spd])
-              except Exception:
-                pass
-              if c_dest >= 0 and len(row) > c_dest:
-                r_dest = str(row[c_dest]).strip().upper()
-            else:
-              continue
-            if r_dest in INVALID_DEST_LABELS:
-              r_dest = ''
-            mmsi_str = str(r_mmsi).strip().split('.')[0]
+          for (idx, r_ts, mmsi_str, lat_val, lng_val, r_spd, r_dest) in iter_parsed_history_rows(reader, header):
             if mmsi_str not in master_map:
               continue
-            try:
-              lat_val = float(r_lat)
-              lng_val = float(r_lng)
-              if not (-90.0 <= lat_val <= 90.0 and -180.0 <= lng_val <= 180.0):
-                continue
-              if is_deep_inland(lat_val, lng_val):
-                continue
-              ts = robust_parse_timestamp(r_ts)
-              if ts == datetime.min:
-                continue
-              pt = [round(lat_val, 4), round(lng_val, 4)]
-              tracks_map[mmsi_str].append((ts, pt, idx, r_dest, r_spd))
-            except Exception:
+            if is_deep_inland(lat_val, lng_val):
               continue
+            ts = robust_parse_timestamp(r_ts)
+            if ts == datetime.min:
+              continue
+            pt = [round(lat_val, 4), round(lng_val, 4)]
+            tracks_map[mmsi_str].append((ts, pt, idx, r_dest, r_spd))
       except Exception:
         pass
   effective_port_dict = infer_port_areas_from_fleet(tracks_map, port_dict)
@@ -2243,36 +2265,34 @@ def update_history_and_generate_tracks(live_ships, master_map, existing_latest, 
         interpolated = None
         ship_meta = master_map.get(mmsi, {})
         gemini_rec = None
+        nsr_fn = lambda a, b, extra_waypoints=None: reroute_via_northern_sea_route(a, b, query_valid_searoute, subdivide_long_segments, route_crosses_land, extra_waypoints=extra_waypoints)
+        leg_fn = lambda a, b: interpolate_sea_route_linear(a, b, is_port_route=True, mmsi=mmsi)
         sparse_zones = detect_sparse_regions_between(prev_p, curr_p, time_diff_hrs)
         if sparse_zones:
           gemini_rec = query_gemini_sparse_waypoints(mmsi, ship_meta, prev_t, prev_p, curr_t, curr_p, prev_d, curr_d, sparse_zones)
           if gemini_rec:
-            nsr_fn = lambda a, b, extra_waypoints=None: reroute_via_northern_sea_route(a, b, query_valid_searoute, subdivide_long_segments, route_crosses_land, extra_waypoints=extra_waypoints)
-            leg_fn = lambda a, b: interpolate_sea_route_linear(a, b, is_port_route=True, mmsi=mmsi)
-            gemini_route = build_route_from_gemini_guidance(prev_p, curr_p, time_diff_hrs, gemini_rec, get_port_approach_point, leg_fn, reroute_via_cape_of_good_hope, nsr_fn, max_speed_knots=MAX_GENERAL_SPEED_KNOTS, mmsi=mmsi)
-            # Gemini構築ルートがバブ・エル・マンデブ/紅海を通る場合も、厳格裏付けがなければ採用しない
-            if gemini_route and route_transits_suez_or_red_sea(gemini_route) and (not is_in_red_sea_or_suez_endpoint(prev_p)) and (not is_in_red_sea_or_suez_endpoint(curr_p)):
-              if not is_strictly_confirmed_suez_transit(gemini_rec, prev_p, curr_p):
+            gemini_route = build_route_from_gemini_guidance(prev_p, curr_p, time_diff_hrs, gemini_rec, get_port_approach_point, leg_fn, reroute_via_cape_of_good_hope, nsr_fn, max_speed_knots=MAX_GENERAL_SPEED_KNOTS, mmsi=mmsi, ship_info=ship_meta)
+            # Geminiキャッシュ経路が紅海・スエズを通過している場合も、厳格条件を満たさなければそのまま採用しない
+            if gemini_route:
+              if (route_transits_suez_or_red_sea(gemini_route) or route_transits_bab_el_mandeb(gemini_route)) and (not is_in_red_sea_or_suez_endpoint(prev_p)) and (not is_in_red_sea_or_suez_endpoint(curr_p)) and (not is_strictly_confirmed_suez_transit(gemini_rec, prev_p, curr_p, time_diff_hrs)):
                 gemini_route = None
             if gemini_route:
               interpolated = finalize_endpoints(gemini_route, prev_p, curr_p)
               curr_protect = True
               curr_searoute = True
               gemini_assisted_legs += 1
-        confirmed_suez_by_gemini = is_strictly_confirmed_suez_transit(gemini_rec, prev_p, curr_p)
+        confirmed_suez_by_gemini = is_strictly_confirmed_suez_transit(gemini_rec, prev_p, curr_p, time_diff_hrs)
         if not interpolated:
           err_info = {}
-          # スエズ通過の可能性がある区間が未照会なら先に個別照会して実績回廊(SUEZ/CAPE/NSR)を確認
+          # スエズ通過の可能性がある東西区間(東地中海を含む)が未照会なら先に個別照会
           if (not gemini_rec) and (not is_in_red_sea_or_suez_endpoint(prev_p)) and (not is_in_red_sea_or_suez_endpoint(curr_p)):
-            prelim_cross = (prev_p[1] < 33.5 and curr_p[1] > 44.5) or (prev_p[1] > 44.5 and curr_p[1] < 33.5)
+            prelim_cross = (is_west_of_suez_or_med(prev_p) and is_east_of_red_sea(curr_p)) or (is_east_of_red_sea(prev_p) and is_west_of_suez_or_med(curr_p))
             if prelim_cross:
               gemini_rec = query_gemini_suez_verification(mmsi, ship_meta, prev_t, prev_p, curr_t, curr_p, prev_dest=prev_d, curr_dest=curr_d)
-              confirmed_suez_by_gemini = is_strictly_confirmed_suez_transit(gemini_rec, prev_p, curr_p)
-              if gemini_rec and gemini_rec.get('corridor') != 'SUEZ':
-                nsr_fn = lambda a, b, extra_waypoints=None: reroute_via_northern_sea_route(a, b, query_valid_searoute, subdivide_long_segments, route_crosses_land, extra_waypoints=extra_waypoints)
-                leg_fn = lambda a, b: interpolate_sea_route_linear(a, b, is_port_route=True, mmsi=mmsi)
-                suez_alt_route = build_route_from_gemini_guidance(prev_p, curr_p, time_diff_hrs, gemini_rec, get_port_approach_point, leg_fn, reroute_via_cape_of_good_hope, nsr_fn, max_speed_knots=MAX_GENERAL_SPEED_KNOTS, mmsi=mmsi)
-                if suez_alt_route and (not route_transits_suez_or_red_sea(suez_alt_route)):
+              confirmed_suez_by_gemini = is_strictly_confirmed_suez_transit(gemini_rec, prev_p, curr_p, time_diff_hrs)
+              if gemini_rec and (not confirmed_suez_by_gemini):
+                suez_alt_route = build_route_from_gemini_guidance(prev_p, curr_p, time_diff_hrs, gemini_rec, get_port_approach_point, leg_fn, reroute_via_cape_of_good_hope, nsr_fn, max_speed_knots=MAX_GENERAL_SPEED_KNOTS, mmsi=mmsi, ship_info=ship_meta)
+                if suez_alt_route and (not route_transits_suez_or_red_sea(suez_alt_route)) and (not route_transits_bab_el_mandeb(suez_alt_route)):
                   interpolated = finalize_endpoints(suez_alt_route, prev_p, curr_p)
                   curr_protect = True
                   curr_searoute = True
@@ -2280,19 +2300,16 @@ def update_history_and_generate_tracks(live_ships, master_map, existing_latest, 
                   print(f"[INFO][GEMINI_SUEZ_VERIFY] MMSI={mmsi} スエズ案を {gemini_rec.get('corridor')} へ補正", flush=True)
           if not interpolated:
             interpolated = interpolate_sea_route_linear(prev_p, curr_p, time_diff_hrs=time_diff_hrs, prev_speed=prev_s, mmsi=mmsi, prev_vec=prev_vec, next_vec=next_vec, error_out=err_info, ship_info=ship_meta, gemini_rec=gemini_rec, confirmed_suez=confirmed_suez_by_gemini)
-          # 紅海内(30.05N以南)の実測端点がなくスエズ通過案が残った場合の最終検証・迂回フォールバック
-          red_sea_protected = (is_in_red_sea_or_suez_endpoint(prev_p) or is_in_red_sea_or_suez_endpoint(curr_p)) and not ((prev_p[1] > 95.0 or curr_p[1] > 95.0) and route_transits_bab_el_mandeb(interpolated or []))
-          if interpolated and route_transits_suez_or_red_sea(interpolated) and (not red_sea_protected) and (not confirmed_suez_by_gemini):
+          # sparse_zonesの有無にかかわらず、紅海内部端点がなくスエズ・バブエルマンデブ通過案が残った場合の最終検証・迂回フォールバック
+          if interpolated and (route_transits_suez_or_red_sea(interpolated) or route_transits_bab_el_mandeb(interpolated)) and (not is_in_red_sea_or_suez_endpoint(prev_p)) and (not is_in_red_sea_or_suez_endpoint(curr_p)) and (not confirmed_suez_by_gemini):
             suez_rec = gemini_rec or query_gemini_suez_verification(mmsi, ship_meta, prev_t, prev_p, curr_t, curr_p, prev_dest=prev_d, curr_dest=curr_d)
-            suez_confirmed = is_strictly_confirmed_suez_transit(suez_rec, prev_p, curr_p)
+            suez_confirmed = is_strictly_confirmed_suez_transit(suez_rec, prev_p, curr_p, time_diff_hrs)
             if not suez_confirmed:
-              nsr_fn = lambda a, b, extra_waypoints=None: reroute_via_northern_sea_route(a, b, query_valid_searoute, subdivide_long_segments, route_crosses_land, extra_waypoints=extra_waypoints)
-              leg_fn = lambda a, b: interpolate_sea_route_linear(a, b, is_port_route=True, mmsi=mmsi)
               suez_alt_route = None
-              if suez_rec and suez_rec.get('corridor') != 'SUEZ':
-                cand_alt = build_route_from_gemini_guidance(prev_p, curr_p, time_diff_hrs, suez_rec, get_port_approach_point, leg_fn, reroute_via_cape_of_good_hope, nsr_fn, max_speed_knots=MAX_GENERAL_SPEED_KNOTS, mmsi=mmsi)
-                if cand_alt and (not route_transits_suez_or_red_sea(cand_alt)):
-                  suez_alt_route = cand_alt
+              if suez_rec:
+                cand_g = build_route_from_gemini_guidance(prev_p, curr_p, time_diff_hrs, suez_rec, get_port_approach_point, leg_fn, reroute_via_cape_of_good_hope, nsr_fn, max_speed_knots=MAX_GENERAL_SPEED_KNOTS, mmsi=mmsi, ship_info=ship_meta)
+                if cand_g and (not route_transits_suez_or_red_sea(cand_g)) and (not route_transits_bab_el_mandeb(cand_g)):
+                  suez_alt_route = cand_g
               if not suez_alt_route:
                 if should_divert_to_nsr(interpolated, prev_p, curr_p, time_diff_hrs, nsr_fn, ship_info=ship_meta, prev_vec=prev_vec, next_vec=next_vec, gemini_rec=suez_rec):
                   suez_alt_route = nsr_fn(prev_p, curr_p)
@@ -2308,11 +2325,9 @@ def update_history_and_generate_tracks(live_ships, master_map, existing_latest, 
                 corr_lbl = (suez_rec or {}).get('corridor', 'CAPE/NSR')
                 print(f"[INFO][GEMINI_SUEZ_VERIFY] MMSI={mmsi} 未確認スエズ案を {corr_lbl} 迂回へ補正", flush=True)
           if not interpolated and err_info.get('code') in ('E_LAND_CROSS', 'E_NO_VALID_ROUTE'):
-            gemini_err_rec = query_gemini_route_error_fallback(mmsi, master_map.get(mmsi, {}), prev_t, prev_p, curr_t, curr_p, err_info['code'], prev_dest=prev_d, curr_dest=curr_d)
+            gemini_err_rec = query_gemini_route_error_fallback(mmsi, ship_meta, prev_t, prev_p, curr_t, curr_p, err_info['code'], prev_dest=prev_d, curr_dest=curr_d)
             if gemini_err_rec:
-              nsr_fn = lambda a, b, extra_waypoints=None: reroute_via_northern_sea_route(a, b, query_valid_searoute, subdivide_long_segments, route_crosses_land, extra_waypoints=extra_waypoints)
-              leg_fn = lambda a, b: interpolate_sea_route_linear(a, b, is_port_route=True, mmsi=mmsi)
-              gemini_route = build_route_from_gemini_guidance(prev_p, curr_p, time_diff_hrs, gemini_err_rec, get_port_approach_point, leg_fn, reroute_via_cape_of_good_hope, nsr_fn, max_speed_knots=MAX_GENERAL_SPEED_KNOTS, mmsi=mmsi)
+              gemini_route = build_route_from_gemini_guidance(prev_p, curr_p, time_diff_hrs, gemini_err_rec, get_port_approach_point, leg_fn, reroute_via_cape_of_good_hope, nsr_fn, max_speed_knots=MAX_GENERAL_SPEED_KNOTS, mmsi=mmsi, ship_info=ship_meta)
               if gemini_route:
                 interpolated = finalize_endpoints(gemini_route, prev_p, curr_p)
                 curr_protect = True
@@ -2374,8 +2389,7 @@ def update_history_and_generate_tracks(live_ships, master_map, existing_latest, 
     calculated_headings[mmsi] = heading
     segments = []
     for coords in processed_blocks:
-      fine_chunks = split_polyline_by_max_span(coords, max_span_deg=3.5, max_pts=24)
-      for sub_chunk in fine_chunks:
+      for sub_chunk in split_polyline_by_max_span(coords, max_span_deg=3.5):
         if len(sub_chunk) >= 2:
           chunk_g_keys = set()
           for k in range(len(sub_chunk) - 1):
@@ -2440,27 +2454,9 @@ def get_aisstream_history_mmsis_and_points():
           header = next(reader, None)
           if not header:
             continue
-          (c_mmsi, c_lat, c_lng) = (1, 2, 3)
-          for (i, col_name) in enumerate(header):
-            c_name = col_name.strip().lower()
-            if 'mmsi' in c_name:
-              c_mmsi = i
-            elif 'lat' in c_name or '緯度' in c_name:
-              c_lat = i
-            elif 'lon' in c_name or 'lng' in c_name or '経度' in c_name:
-              c_lng = i
-          for row in reader:
-            if len(row) <= max(c_mmsi, c_lat, c_lng):
-              continue
-            m_str = str(row[c_mmsi]).strip().split('.')[0]
-            if m_str:
-              hist_mmsis.add(m_str)
-            try:
-              la = round(float(row[c_lat]), 2)
-              ln = round(float(row[c_lng]), 2)
-              hist_coords_rounded.add((la, ln))
-            except Exception:
-              pass
+          for (_, _, m_str, la, ln, _, _) in iter_parsed_history_rows(reader, header):
+            hist_mmsis.add(m_str)
+            hist_coords_rounded.add((round(la, 2), round(ln, 2)))
       except Exception:
         pass
   return (hist_mmsis, hist_coords_rounded)
