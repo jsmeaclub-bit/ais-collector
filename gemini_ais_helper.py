@@ -48,15 +48,33 @@ GEMINI_ROUTE_FEATURES_LOG = os.path.join("data", "gemini_unseen_route_features.j
 
 CAPE_GOOD_HOPE = [-34.95, 19.00]
 
+# サハリン・オホーツク海発着船が北方領土回避エリア(43.2-45.6N, 144.9-149.0E)とサハリン・カムチャツカ陸地を避けて外洋に出る入口中継点
+NSR_OKHOTSK_EXIT_EAST_TO_WEST = [
+    [46.05, 142.85],   # アニワ湾出口
+    [45.78, 143.65],   # 中知床岬(46.02N)南沖・北方領土上限(45.60N)北側の安全回廊
+    [48.50, 150.50],   # オホーツク海中央
+    [49.85, 155.00],   # 第四千島海峡（幌筵島南方の広い水路）
+]
+
 NSR_WAYPOINTS_EAST_TO_WEST = [
-    [52.50, 160.00],
-    [65.80, -168.90],
-    [70.80, 165.00],
-    [77.95, 103.50],
-    [73.60, 70.00],
-    [70.70, 57.60],
-    [71.40, 25.80],
-    [62.50, 4.20],
+    [51.50, 159.50],   # カムチャツカ半島南東沖
+    [56.20, 165.20],   # カムチャツキー岬東方沖（コマンドルスキー諸島回避）
+    [61.50, 176.80],   # ベーリング海西部（ナヴァリン岬沖）
+    [64.10, -171.60],  # ベーリング海峡南アプローチ（チュクチ半島・セントローレンス島間）
+    [65.80, -168.95],  # ベーリング海峡中央水路
+    [67.85, -171.50],  # チュクチ海
+    [70.20, -178.50],  # ロング海峡（チュクチ本土68.9Nとウランゲリ島71.0Nの間）
+    [71.30, 170.00],   # 東シベリア海
+    [73.60, 152.00],   # ノヴォシビルスク諸島北東沖
+    [76.45, 140.00],   # コテリヌイ島北方沖
+    [77.83, 103.60],   # ヴィリキツキー海峡（チェリュスキン岬77.72Nとボリシェヴィク島77.93Nの間）
+    [76.80, 88.00],    # カラ海東部
+    [73.90, 70.00],    # ヤマル半島・ベールイ島北方沖（サベッタ沖合）
+    [77.30, 68.80],    # ノヴァヤゼムリャ北端（ジェラニヤ岬沖・大型砕氷LNG船標準航路）
+    [73.20, 42.00],    # バレンツ海中央
+    [71.45, 25.80],    # ノルウェー・ノールカップ北方沖
+    [69.50, 15.50],    # トロムソ・ロフォーテン沖
+    [62.80, 4.20],     # ノルウェー海（スタッド沖）
 ]
 
 SPARSE_AIS_ZONES = {
@@ -547,24 +565,38 @@ def search_unseen_vessels_fixed(
     )
     return located_ships
 
+def _is_okhotsk_or_sakhalin_point(pt):
+    return 45.5 <= pt[0] <= 55.5 and 140.0 <= pt[1] <= 155.5
+
 def reroute_via_northern_sea_route(p1, p2, query_searoute_fn, subdivide_fn, crosses_land_fn, extra_waypoints=None):
     east_to_west = (p1[1] > 90.0 or p1[1] < -150.0) and (-25.0 <= p2[1] <= 45.0)
-    base_wps = [list(w) for w in (NSR_WAYPOINTS_EAST_TO_WEST if east_to_west else reversed(NSR_WAYPOINTS_EAST_TO_WEST))]
+    if east_to_west:
+        prefix_wps = [list(w) for w in NSR_OKHOTSK_EXIT_EAST_TO_WEST] if _is_okhotsk_or_sakhalin_point(p1) else []
+        base_wps = prefix_wps + [list(w) for w in NSR_WAYPOINTS_EAST_TO_WEST]
+    else:
+        suffix_wps = [list(w) for w in reversed(NSR_OKHOTSK_EXIT_EAST_TO_WEST)] if _is_okhotsk_or_sakhalin_point(p2) else []
+        base_wps = [list(w) for w in reversed(NSR_WAYPOINTS_EAST_TO_WEST)] + suffix_wps
     if extra_waypoints:
         for wp in extra_waypoints:
-            if wp[0] >= 64.0:
+            if wp[0] >= 64.0 and base_wps:
                 best_pos = min(range(len(base_wps)), key=lambda idx: haversine_nm(base_wps[idx], wp))
                 base_wps.insert(best_pos + 1, list(wp))
-    trimmed_wps = [wp for wp in base_wps if haversine_nm(p1, wp) > 180.0 and haversine_nm(wp, p2) > 180.0]
+    trimmed_wps = []
+    for wp in base_wps:
+        min_clear = 20.0 if (45.5 <= wp[0] <= 52.0 and 142.0 <= wp[1] <= 160.0) else 150.0
+        if haversine_nm(p1, wp) > min_clear and haversine_nm(wp, p2) > min_clear:
+            trimmed_wps.append(wp)
     chain = [list(p1)] + trimmed_wps + [list(p2)]
     combined = [list(p1)]
     for idx in range(len(chain) - 1):
         a_pt, b_pt = chain[idx], chain[idx + 1]
         leg = None
-        if a_pt[0] < 64.0 and b_pt[0] < 64.0:
+        # オホーツク海脱出区間と高緯度北極圏(>=56N)は検証済みオフショア回廊を直線細分化で優先接続
+        is_okhotsk_corridor = (_is_okhotsk_or_sakhalin_point(a_pt) or _is_okhotsk_or_sakhalin_point(b_pt)) and (a_pt[0] >= 45.6 and b_pt[0] >= 45.6)
+        if not is_okhotsk_corridor and a_pt[0] < 56.0 and b_pt[0] < 56.0:
             leg = query_searoute_fn(a_pt, b_pt)
         if not leg:
-            sub_seg = subdivide_fn([a_pt, b_pt], 1.5)
+            sub_seg = subdivide_fn([a_pt, b_pt], 1.2)
             if not crosses_land_fn(sub_seg, use_buffer=False):
                 leg = sub_seg
             else:
@@ -643,22 +675,48 @@ def should_divert_to_nsr(base_coords, p1, p2, time_diff_hrs, nsr_builder_fn, shi
                     return True
     return False
 
+def _max_plausible_long_haul_speed(ship_info, default_max=25.0):
+    info = ship_info or {}
+    t_str = str(info.get("type", "")).upper()
+    if any(k in t_str for k in ("LNG", "TANKER", "BULK", "ORE", "WOOD", "CHIP", "GENERAL CARGO", "CHEMICAL", "LPG")):
+        return 21.5
+    if any(k in t_str for k in ("VEHICLE", "CAR", "RO-RO", "CONTAINER")):
+        return 24.5
+    return min(default_max, 25.0)
+
 def build_route_from_gemini_guidance(
     p1, p2, time_diff_hrs, gemini_rec,
     port_approach_fn, interpolate_leg_fn, cape_reroute_fn, nsr_reroute_fn,
-    max_speed_knots=26.0, mmsi="UNKNOWN"
+    max_speed_knots=26.0, mmsi="UNKNOWN", ship_info=None
 ):
-    if not gemini_rec:
+    is_asia_euro = (
+        (p1[0] >= 18.0 and (p1[1] >= 105.0 or p1[1] <= -160.0) and p2[0] >= 42.0 and -15.0 <= p2[1] <= 45.0) or
+        (p2[0] >= 18.0 and (p2[1] >= 105.0 or p2[1] <= -160.0) and p1[0] >= 42.0 and -15.0 <= p1[1] <= 45.0)
+    )
+    arctic_vessel = is_arctic_nsr_candidate_vessel(ship_info=ship_info, gemini_rec=gemini_rec)
+
+    if not gemini_rec and not (is_asia_euro and arctic_vessel):
         return None
-    corridor = str(gemini_rec.get("corridor", "UNKNOWN")).upper()
-    if is_arctic_nsr_candidate_vessel(gemini_rec=gemini_rec):
-        corridor = "NSR"
-    if gemini_rec.get("confidence") == "low" and corridor not in ("NSR", "CAPE"):
+    corridor = str((gemini_rec or {}).get("corridor", "UNKNOWN")).upper()
+    # 北極圏関連船(Arc7 LNG船等)のアジア<->欧州区間は、旧キャッシュがCAPE/SUEZ/STANDARDでもNSRが妥当速力ならNSRへ強制上書き
+    if is_asia_euro and arctic_vessel:
+        nsr_test = nsr_reroute_fn(p1, p2)
+        if nsr_test and time_diff_hrs and time_diff_hrs > 0:
+            nsr_spd = route_length_nm(nsr_test) / time_diff_hrs
+            if 5.0 <= nsr_spd <= 21.5:
+                corridor = "NSR"
+        elif nsr_test and (not time_diff_hrs or time_diff_hrs <= 0):
+            corridor = "NSR"
+
+    if gemini_rec and gemini_rec.get("confidence") == "low" and corridor not in ("NSR", "CAPE"):
         return None
-    raw_wps = gemini_rec.get("waypoints") or []
+
+    raw_wps = (gemini_rec or {}).get("waypoints") or []
     valid_wps = []
     for wp in raw_wps:
         pt = [wp["lat"], wp["lng"]]
+        if corridor == "NSR" and pt[0] < 45.0:
+            continue
         approach = port_approach_fn(pt) or pt
         if haversine_nm(p1, approach) > 18.0 and haversine_nm(approach, p2) > 18.0:
             if not valid_wps or haversine_nm(valid_wps[-1], approach) > 18.0:
@@ -699,8 +757,9 @@ def build_route_from_gemini_guidance(
         if time_diff_hrs and time_diff_hrs >= 1.0:
             total_nm = route_length_nm(candidate)
             req_spd = total_nm / time_diff_hrs
-            if req_spd > max_speed_knots + 1.5:
-                print(f"[WARN][GEMINI_AIS] 速度超過のため検索ルート棄却 MMSI={mmsi}: {req_spd:.1f}kt", flush=True)
+            limit_spd = _max_plausible_long_haul_speed(ship_info, max_speed_knots) if total_nm > 3000.0 else max_speed_knots
+            if req_spd > limit_spd:
+                print(f"[WARN][GEMINI_AIS] 速度超過のため検索ルート棄却 MMSI={mmsi}: {req_spd:.1f}kt (上限{limit_spd:.1f}kt)", flush=True)
                 return None
         return candidate
     return None
