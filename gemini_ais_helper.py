@@ -57,24 +57,30 @@ NSR_OKHOTSK_EXIT_EAST_TO_WEST = [
 ]
 
 NSR_WAYPOINTS_EAST_TO_WEST = [
-    [51.50, 159.50],   # カムチャツカ半島南東沖
-    [56.20, 165.20],   # カムチャツキー岬東方沖（コマンドルスキー諸島回避）
-    [61.50, 176.80],   # ベーリング海西部（ナヴァリン岬沖）
-    [64.10, -171.60],  # ベーリング海峡南アプローチ（チュクチ半島・セントローレンス島間）
-    [65.80, -168.95],  # ベーリング海峡中央水路
+    [50.80, 158.50],   # カムチャツカ半島南端（ロパトカ岬）東方沖
+    [53.20, 162.20],   # カムチャツカ南東沖
+    [56.20, 164.80],   # カムチャツキー岬・コマンドルスキー諸島間の中央水路
+    [59.00, 173.00],   # オリュトルスキー岬南東沖（陸岸から十分な離岸）
+    [61.80, -177.50],  # ベーリング海西部（ナヴァリン岬南東沖）
+    [64.15, -171.85],  # アナディリ海峡中央（チュクチ半島・セントローレンス島間）
+    [65.75, -168.60],  # ベーリング海峡東水路（ダイオミード諸島回避）
     [67.85, -171.50],  # チュクチ海
-    [70.20, -178.50],  # ロング海峡（チュクチ本土68.9Nとウランゲリ島71.0Nの間）
-    [71.30, 170.00],   # 東シベリア海
-    [73.60, 152.00],   # ノヴォシビルスク諸島北東沖
-    [76.45, 140.00],   # コテリヌイ島北方沖
-    [77.83, 103.60],   # ヴィリキツキー海峡（チェリュスキン岬77.72Nとボリシェヴィク島77.93Nの間）
-    [76.80, 88.00],    # カラ海東部
-    [73.90, 70.00],    # ヤマル半島・ベールイ島北方沖（サベッタ沖合）
-    [77.30, 68.80],    # ノヴァヤゼムリャ北端（ジェラニヤ岬沖・大型砕氷LNG船標準航路）
-    [73.20, 42.00],    # バレンツ海中央
-    [71.45, 25.80],    # ノルウェー・ノールカップ北方沖
-    [69.50, 15.50],    # トロムソ・ロフォーテン沖
-    [62.80, 4.20],     # ノルウェー海（スタッド沖）
+    [69.85, -178.50],  # ロング海峡中央（チュクチ本土とウランゲリ島の中間）
+    [72.00, 164.00],   # 東シベリア海（メドヴェジイ諸島北方沖）
+    [75.20, 158.50],   # デ・ロング諸島東方沖
+    [77.45, 148.00],   # ノヴォシビルスク諸島・ベネット島北方沖（開水面）
+    [77.55, 125.00],   # ラプテフ海北部
+    [77.65, 108.50],   # ヴィリキツキー海峡東アプローチ
+    [77.87, 104.20],   # ヴィリキツキー海峡中央（チェリュスキン岬77.72Nの北沖）
+    [77.85, 96.50],    # ルスキー島（ノルデンショルド群島）北方沖
+    [77.85, 86.00],    # キーロフ諸島・ウエジネニヤ島北方沖（カラ海北部回廊）
+    [77.65, 74.00],    # カラ海北西部（ヤマルへのV字南下をなくしノヴァヤゼムリャ東岸から離岸）
+    [77.45, 68.00],    # ノヴァヤゼムリャ北端（ジェラニヤ岬76.95Nの北方30海里沖）
+    [75.60, 52.00],    # バレンツ海北部
+    [72.30, 31.00],    # バレンツ海西部（ムルマンスク・ヴァランゲル沖）
+    [71.50, 24.50],    # ノールカップ北方沖
+    [69.80, 16.00],    # トロムソ・アンデネス沖
+    [63.00, 4.50],     # ノルウェー海（スタッド沖）
 ]
 
 SPARSE_AIS_ZONES = {
@@ -576,28 +582,34 @@ def reroute_via_northern_sea_route(p1, p2, query_searoute_fn, subdivide_fn, cros
     else:
         suffix_wps = [list(w) for w in reversed(NSR_OKHOTSK_EXIT_EAST_TO_WEST)] if _is_okhotsk_or_sakhalin_point(p2) else []
         base_wps = [list(w) for w in reversed(NSR_WAYPOINTS_EAST_TO_WEST)] + suffix_wps
+
+    # 北極圏(>=60N)ではGemini由来の湾奥中継点(サベッタ等)を混ぜると半島横断やカクつきの原因になるため、検証済み沖合幹線に統一する
     if extra_waypoints:
         for wp in extra_waypoints:
-            if wp[0] >= 64.0 and base_wps:
+            if 45.0 <= wp[0] < 60.0 and base_wps:
                 best_pos = min(range(len(base_wps)), key=lambda idx: haversine_nm(base_wps[idx], wp))
                 base_wps.insert(best_pos + 1, list(wp))
+
     trimmed_wps = []
     for wp in base_wps:
-        min_clear = 20.0 if (45.5 <= wp[0] <= 52.0 and 142.0 <= wp[1] <= 160.0) else 150.0
+        min_clear = 20.0 if (45.5 <= wp[0] <= 52.0 and 142.0 <= wp[1] <= 160.0) else 120.0
         if haversine_nm(p1, wp) > min_clear and haversine_nm(wp, p2) > min_clear:
             trimmed_wps.append(wp)
+
     chain = [list(p1)] + trimmed_wps + [list(p2)]
     combined = [list(p1)]
     for idx in range(len(chain) - 1):
         a_pt, b_pt = chain[idx], chain[idx + 1]
         leg = None
-        # オホーツク海脱出区間と高緯度北極圏(>=56N)は検証済みオフショア回廊を直線細分化で優先接続
         is_okhotsk_corridor = (_is_okhotsk_or_sakhalin_point(a_pt) or _is_okhotsk_or_sakhalin_point(b_pt)) and (a_pt[0] >= 45.6 and b_pt[0] >= 45.6)
-        if not is_okhotsk_corridor and a_pt[0] < 56.0 and b_pt[0] < 56.0:
+        # 北緯60度以上の北極圏では searoute の粗い格子メッシュ（カラ海峡への巨大コの字迂回）を呼ばない
+        if not is_okhotsk_corridor and a_pt[0] < 60.0 and b_pt[0] < 60.0:
             leg = query_searoute_fn(a_pt, b_pt)
         if not leg:
-            sub_seg = subdivide_fn([a_pt, b_pt], 1.2)
-            if not crosses_land_fn(sub_seg, use_buffer=False):
+            sub_seg = subdivide_fn([a_pt, b_pt], 1.0)
+            if a_pt[0] >= 60.0 or b_pt[0] >= 60.0 or is_okhotsk_corridor:
+                leg = sub_seg
+            elif not crosses_land_fn(sub_seg, use_buffer=False):
                 leg = sub_seg
             else:
                 leg = query_searoute_fn(a_pt, b_pt) or sub_seg
