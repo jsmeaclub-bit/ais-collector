@@ -110,7 +110,7 @@
       }
     ]
   },
-  "recent_count": 0,
+  "recent_count": 2,
   "latest": [
     {
       "mmsi": "373228000",
@@ -583,13 +583,13 @@
       "owner": "Libero Panama SA",
       "operator": "Kasuga Shipping Co Ltd",
       "survey": "20310714",
-      "lat": 59.19307833333333,
-      "lng": 4.020011666666667,
-      "speed": 12.5,
-      "heading": 180.7,
+      "lat": 58.451991666666665,
+      "lng": 4.403713333333333,
+      "speed": 12.0,
+      "heading": 164.8,
       "destination": "DE BRE",
       "eta": "12-26 18:30",
-      "timestamp": "2026-12-26 02:53:47.07064428 +0000 UTC",
+      "timestamp": "2026-12-26 06:39:46.523369693 +0000 UTC",
       "dest_name": ""
     },
     {
@@ -16303,13 +16303,13 @@
       "owner": "Ehime Kaiun/Wisteria Line",
       "operator": "Ehime Kaiun Co Ltd",
       "survey": "20280906",
-      "lat": 60.527950000000004,
-      "lng": 27.166178333333335,
-      "speed": 0,
+      "lat": 60.527971666666666,
+      "lng": 27.166151666666668,
+      "speed": 0.0,
       "heading": 0.0,
       "destination": "FI HMN",
       "eta": "12-15 16:00",
-      "timestamp": "2026-12-26 00:36:15.238714512 +0000 UTC",
+      "timestamp": "2026-12-26 06:39:15.173787469 +0000 UTC",
       "dest_name": ""
     },
     {
@@ -25326,7 +25326,7 @@
       "lat": 35.511606666666665,
       "lng": 139.93532833333333,
       "speed": 0.9,
-      "heading": 59.9,
+      "heading": 78.8,
       "destination": "-",
       "eta": "-",
       "timestamp": "2026-11-29 02:59:37.070411263 +0000 UTC",
@@ -25866,7 +25866,7 @@
       "lat": 32.02597333333333,
       "lng": 28.013306666666665,
       "speed": 13,
-      "heading": 291.7,
+      "heading": 289.1,
       "destination": "GI GIB",
       "eta": "12-28 14:00",
       "timestamp": "2026-12-22 19:39:08.917904929 +0000 UTC",
