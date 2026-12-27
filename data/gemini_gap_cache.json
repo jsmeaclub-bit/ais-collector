@@ -13799,5 +13799,516 @@
     ],
     "route_summary": "After departing the Singapore anchorage area following 2026-11-22, THOUSAND SPRING proceeded to the Muara Berau coal anchorage in East Kalimantan, Indonesia (arrived ~2026-12-04, departed 2026-12-06/07). The vessel subsequently traversed no",
     "queried_at": "2026-12-26 20:43:31"
+  },
+  "431327000|2026-11-22|34.16,134.98->2026-12-10|-26.39,153.91": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Sakai, Japan",
+        "lat": 34.58,
+        "lng": 135.45,
+        "timestamp": "2026-11-24 09:31"
+      }
+    ],
+    "features": [
+      "japan_to_australia",
+      "southbound_pacific_transit",
+      "direct_ocean_passage"
+    ],
+    "route_summary": "Departed the Sakai / Kii Channel region of Japan around 2026-11-24 heading south across the western Pacific Ocean towards the eastern coast of Australia (Newcastle).",
+    "queried_at": "2026-12-27 00:14:24"
+  },
+  "354013000|2026-11-22|1.25,103.96->2026-12-09|33.98,133.27": {
+    "corridor": "STANDARD",
+    "confidence": "low",
+    "waypoints": [],
+    "features": [
+      "singapore_strait_departure",
+      "south_china_sea_transit",
+      "japan_inland_sea_arrival"
+    ],
+    "route_summary": "PRT ACE departed Singapore Strait on 2026-11-22 and arrived at the Seto Inland Sea near Niihama/Imabari, Japan on 2026-12-09. No intermediate port calls or verified AIS position reports were publicly published for the transit period across ",
+    "queried_at": "2026-12-27 00:14:31"
+  },
+  "351893000|2026-11-22|-34.85,19.15->2026-12-17|38.93,-76.41": {
+    "corridor": "CAPE",
+    "confidence": "high",
+    "waypoints": [],
+    "features": [
+      "cape_route",
+      "transatlantic_transit",
+      "non_stop_ocean_passage",
+      "chesapeake_bay_approach"
+    ],
+    "route_summary": "After rounding the Cape of Good Hope off South Africa on 2026-11-22, AMAZING SALUTE completed a continuous, non-stop open-ocean transit across the South and North Atlantic Ocean directly to the US East Coast, reaching the Chesapeake Bay app",
+    "queried_at": "2026-12-27 00:14:40"
+  },
+  "538009954|2026-11-22|1.25,103.88->2026-12-11|34.0,134.97": {
+    "corridor": "CHINA_COAST",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "South China Sea",
+        "lat": 15.0675,
+        "lng": 118.6726,
+        "timestamp": "2026-11-26 09:18"
+      }
+    ],
+    "features": [
+      "singapore_to_japan",
+      "south_china_sea_transit",
+      "shanghai_destination_reported",
+      "sakai_senboku_arrival"
+    ],
+    "route_summary": "Departed Singapore waters on 2026-11-22 heading northeast across the South China Sea towards East Asia, broadcasting AIS off the western Philippines on 2026-11-26 (heading towards China/Japan), before reaching Japanese waters near Sakai-Sen",
+    "queried_at": "2026-12-27 00:14:46"
+  },
+  "373232000|2026-11-22|-34.98,19.05->2026-12-12|1.07,103.69": {
+    "corridor": "CAPE",
+    "confidence": "high",
+    "waypoints": [],
+    "features": [
+      "cape_of_good_hope_transit",
+      "south_atlantic_to_singapore_strait",
+      "trans_indian_ocean"
+    ],
+    "route_summary": "FRONTIER ASUKA rounded the Cape of Good Hope, South Africa on 2026-11-22, completed a non-stop transit across the southern and equatorial Indian Ocean bound for Singapore Strait, arriving near the western approaches to Singapore/Malacca Str",
+    "queried_at": "2026-12-27 00:14:51"
+  },
+  "352001206|2026-11-22|-34.87,18.88->2026-12-14|1.29,104.01": {
+    "corridor": "CAPE",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "South of Cape Agulhas",
+        "lat": -35.039,
+        "lng": 19.74,
+        "timestamp": "2026-11-23 04:00"
+      },
+      {
+        "name": "Singapore Anchorage",
+        "lat": 1.2914,
+        "lng": 104.0133,
+        "timestamp": "2026-12-14 00:19"
+      }
+    ],
+    "features": [
+      "cape_of_good_hope_route",
+      "south_indian_ocean_transit",
+      "singapore_anchorage_call"
+    ],
+    "route_summary": "After rounding the Cape of Good Hope past Cape Agulhas heading east-southeast at ~11 knots, RUBINA traversed the open southern Indian Ocean non-stop to the Malacca Strait, arriving at Singapore Anchorage on December 14, 2026, before proceed",
+    "queried_at": "2026-12-27 00:14:59"
+  },
+  "432495000|2026-11-26|46.55,142.86->2026-12-03|35.47,139.97": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Sakhalin LNG (Prigorodnoye)",
+        "lat": 46.5488,
+        "lng": 142.8616,
+        "timestamp": "2026-11-27 12:00"
+      }
+    ],
+    "features": [
+      "sakhalin_lng_shuttle",
+      "prigorodnoye_to_tokyo_bay",
+      "japan_coastal"
+    ],
+    "route_summary": "LNG carrier ENERGY ADVANCE loaded cargo at the Sakhalin LNG terminal (Prigorodnoye, Russia), departing on 2026-11-27 at 12:00 UTC, and navigated directly via standard Far East/Japan Sea coastal passages to Tokyo Bay, arriving at Anegasaki (",
+    "queried_at": "2026-12-27 00:15:25"
+  },
+  "432495000|2026-12-03|35.47,139.97->2026-12-17|46.57,142.86": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Prigorodnoye Anchorage / Port Approach",
+        "lat": 46.57,
+        "lng": 142.86,
+        "timestamp": "2026-12-16 12:00"
+      }
+    ],
+    "features": [
+      "japan_to_sakhalin",
+      "lng_import_route",
+      "direct_transit"
+    ],
+    "route_summary": "ENERGY ADVANCE departed Anegasaki, Japan (JP ANE) and sailed northbound along the standard Japan–Sakhalin coastal/regional corridor to Prigorodnoye, Russia (RU PGN), arriving at the Prigorodnoye LNG terminal area on December 16, 2026 at app",
+    "queried_at": "2026-12-27 00:15:36"
+  },
+  "538012707|2026-11-23|33.65,136.45->2026-12-14|-36.84,174.77": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Yokohama, Japan",
+        "lat": 35.4437,
+        "lng": 139.638,
+        "timestamp": "2026-11-28 22:00"
+      },
+      {
+        "name": "Tokyo Bay / Uraga Channel Departure",
+        "lat": 34.974,
+        "lng": 139.694,
+        "timestamp": "2026-11-29 07:00"
+      },
+      {
+        "name": "Port of Auckland, New Zealand",
+        "lat": -36.843,
+        "lng": 174.776,
+        "timestamp": "2026-12-12 10:15"
+      }
+    ],
+    "features": [
+      "trans-pacific_direct",
+      "japan_to_new_zealand",
+      "regular_car_carrier_service"
+    ],
+    "route_summary": "Following coastal transit in Japan after departing Sakai/Nagoya, DREAM ANGEL called at Yokohama on 2026-11-28, departed Tokyo Bay southward into the Western Pacific on 2026-11-29, and navigated directly across the South Pacific to arrive at",
+    "queried_at": "2026-12-27 00:15:41"
+  },
+  "373630000|2026-11-24|22.34,114.09->2026-12-07|33.38,135.84": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Hong Kong departure",
+        "lat": 22.3354,
+        "lng": 114.0906,
+        "timestamp": "2026-11-29 08:03"
+      },
+      {
+        "name": "Port of Omaezaki",
+        "lat": 34.606,
+        "lng": 138.225,
+        "timestamp": "2026-12-04 12:00"
+      },
+      {
+        "name": "Port of Kawasaki",
+        "lat": 35.522,
+        "lng": 139.755,
+        "timestamp": "2026-12-05 03:50"
+      }
+    ],
+    "features": [
+      "hong_kong_departure",
+      "taiwan_strait_transit",
+      "omaezaki_port_call",
+      "kawasaki_port_call",
+      "japan_south_coast_transit"
+    ],
+    "route_summary": "Departed Hong Kong anchorage on November 29, 2026, transited through the Taiwan Strait and East China Sea to Japan, calling at Omaezaki on December 4 and Kawasaki on December 5 before departing back towards the East China Sea.",
+    "queried_at": "2026-12-27 00:15:51"
+  },
+  "563331700|2026-11-24|35.83,28.2->2026-12-08|37.61,24.13": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Diliskelesi, Turkiye",
+        "lat": 40.776,
+        "lng": 29.544,
+        "timestamp": "2026-11-26 12:00"
+      },
+      {
+        "name": "Diliskelesi Departure, Sea of Marmara",
+        "lat": 40.77,
+        "lng": 29.53,
+        "timestamp": "2026-12-06 12:00"
+      }
+    ],
+    "features": [
+      "east_mediterranean",
+      "aegean_sea",
+      "dardanelles",
+      "sea_of_marmara",
+      "diliskelesi_port_call"
+    ],
+    "route_summary": "Following transit through the southeastern Aegean / Rhodes area on 2026-11-24, CECILIE F proceeded north through the Dardanelles into the Sea of Marmara, arriving at Diliskelesi (Türkiye) on 2026-11-26. After a 10-day stay discharging/loadi",
+    "queried_at": "2026-12-27 00:16:02"
+  },
+  "352006279|2026-11-28|29.74,-95.12->2026-12-14|51.09,1.75": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [],
+    "features": [
+      "transatlantic",
+      "us_gulf_to_europe",
+      "gulf_of_mexico",
+      "english_channel"
+    ],
+    "route_summary": "Direct North Atlantic crossing from the Houston Ship Channel (US Gulf Coast) to the English Channel/Dover Strait en route to Terneuzen, Netherlands, without intermediate port calls.",
+    "queried_at": "2026-12-27 00:16:10"
+  },
+  "373226000|2026-11-25|-34.61,-58.24->2026-12-21|38.24,24.72": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Río de la Plata (off Buenos Aires)",
+        "lat": -34.6119,
+        "lng": -58.2351,
+        "timestamp": "2026-11-25 23:06"
+      },
+      {
+        "name": "Ceuta Anchorage, Spain (Strait of Gibraltar)",
+        "lat": 35.892,
+        "lng": -5.316,
+        "timestamp": "2026-12-15 16:00"
+      },
+      {
+        "name": "Ceuta Departure",
+        "lat": 35.895,
+        "lng": -5.305,
+        "timestamp": "2026-12-16 15:40"
+      },
+      {
+        "name": "Aegean Sea (off Euboea / Skyros channel)",
+        "lat": 38.237,
+        "lng": 24.7221,
+        "timestamp": "2026-12-21 18:18"
+      }
+    ],
+    "features": [
+      "transatlantic_crossing",
+      "strait_of_gibraltar",
+      "ceuta_bunkering",
+      "mediterranean_transit",
+      "aegean_sea_approach"
+    ],
+    "route_summary": "Departed San Lorenzo down the Río de la Plata, crossed the Atlantic Ocean directly to the Strait of Gibraltar, made a brief bunkering call at Ceuta Anchorage (Dec 15–16), and proceeded through the Mediterranean and Aegean Seas towards Thess",
+    "queried_at": "2026-12-27 00:16:18"
+  },
+  "477327300|2026-11-25|46.58,142.62->2026-12-18|43.36,-3.1": {
+    "corridor": "NSR",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Bering Strait / Chukchi Sea approach",
+        "lat": 64.2731,
+        "lng": -171.7846,
+        "timestamp": "2026-11-30 23:05"
+      },
+      {
+        "name": "Port of Sabetta (Yamal LNG)",
+        "lat": 71.27,
+        "lng": 72.07,
+        "timestamp": "2026-12-08 08:05"
+      },
+      {
+        "name": "Port of Sabetta (Yamal LNG)",
+        "lat": 71.27,
+        "lng": 72.07,
+        "timestamp": "2026-12-09 09:29"
+      },
+      {
+        "name": "Puerto de Bilbao",
+        "lat": 43.3679,
+        "lng": -3.0901,
+        "timestamp": "2026-12-17 02:18"
+      }
+    ],
+    "features": [
+      "Northern Sea Route westbound transit",
+      "Bering Strait transit",
+      "Yamal LNG Sabetta call",
+      "Discharge at Bilbao"
+    ],
+    "route_summary": "Following departure from the Far East (passing Sakhalin on 2026-11-25), the Arc7 ice-class LNG tanker transited north through the Bering Strait into the Arctic Northern Sea Route, calling at Port Sabetta (Yamal LNG) between December 8 and D",
+    "queried_at": "2026-12-27 00:16:31"
+  },
+  "431051000|2026-11-26|1.16,103.76->2026-12-16|-34.69,18.29": {
+    "corridor": "CAPE",
+    "confidence": "high",
+    "waypoints": [],
+    "features": [
+      "trans-indian-ocean",
+      "singapore-to-west-africa",
+      "cape-of-good-hope-transit"
+    ],
+    "route_summary": "Following departure from Singapore Anchorage on 2026-11-26, the vessel transited westward across the southern Indian Ocean directly to the waters off the Cape of Good Hope, South Africa en route to Conakry, Guinea, without intermediate port",
+    "queried_at": "2026-12-27 00:16:41"
+  },
+  "352929000|2026-11-27|35.38,139.71->2026-12-22|-34.93,19.31": {
+    "corridor": "CAPE",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Yokohama / Tokyo Bay",
+        "lat": 35.3807,
+        "lng": 139.7057,
+        "timestamp": "2026-11-27 07:32"
+      },
+      {
+        "name": "Singapore Anchorage",
+        "lat": 1.25,
+        "lng": 103.85,
+        "timestamp": "2026-12-09 19:25"
+      },
+      {
+        "name": "Off Cape Agulhas / South Africa",
+        "lat": -34.927,
+        "lng": 19.311,
+        "timestamp": "2026-12-22 19:44"
+      }
+    ],
+    "features": [
+      "cape_of_good_hope_route",
+      "singapore_port_call",
+      "indian_ocean_transit"
+    ],
+    "route_summary": "Departed Tokyo Bay (Yokohama) on 2026-11-27, sailed southwest to Singapore departing on 2026-12-09, and proceeded across the southern Indian Ocean towards the Cape of Good Hope en route to Bristol/Portbury, UK.",
+    "queried_at": "2026-12-27 00:16:47"
+  },
+  "538012679|2026-11-26|33.31,136.24->2026-12-10|33.62,-118.21": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [],
+    "features": [
+      "transpacific_crossing",
+      "direct_ocean_transit",
+      "south_korea_to_us_west_coast"
+    ],
+    "route_summary": "Following departure from Masan, South Korea on 2026-11-24, GRAND CHOICE transited south of Japan into the North Pacific on 2026-11-26, proceeding on a direct transpacific voyage to Los Angeles/Long Beach, arriving on 2026-12-10 without inte",
+    "queried_at": "2026-12-27 00:16:54"
+  },
+  "431458000|2026-11-26|-9.84,122.86->2026-12-23|35.58,140.1": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Port Hedland",
+        "lat": -20.3167,
+        "lng": 118.576,
+        "timestamp": "2026-12-03 00:00"
+      },
+      {
+        "name": "Port Hedland Departure",
+        "lat": -20.3167,
+        "lng": 118.576,
+        "timestamp": "2026-12-06 00:00"
+      }
+    ],
+    "features": [
+      "australia_japan_iron_ore_trade",
+      "savu_sea_transit",
+      "port_hedland_call"
+    ],
+    "route_summary": "After transiting south past the Savu Sea/Ombai Strait area in late November 2026, SG TWILIGHT called at Port Hedland, Australia, arriving on 2026-12-03 to load cargo, and departed on 2026-12-06 on a direct laden voyage back to Chiba, Japan.",
+    "queried_at": "2026-12-27 00:17:01"
+  },
+  "352004447|2026-11-28|14.54,120.88->2026-12-09|1.46,104.01": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Tanjung Langsat, Singapore Strait",
+        "lat": 1.4571,
+        "lng": 104.0119,
+        "timestamp": "2026-12-09 13:11"
+      }
+    ],
+    "features": [
+      "manila_port_call",
+      "south_china_sea_transit",
+      "singapore_strait_arrival",
+      "tanjung_langsat_call"
+    ],
+    "route_summary": "After waiting at Manila anchorage on 2026-11-28, BELLE CHANCE called at Manila port (arrival 2026-12-01 13:54 UTC, departure 2026-12-02 10:35 UTC) before completing a standard South China Sea crossing to Tanjung Langsat in the Singapore Str",
+    "queried_at": "2026-12-27 00:17:23"
+  },
+  "636024759|2026-11-26|-10.35,122.68->2026-12-06|34.47,134.53": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [],
+    "features": [
+      "australia_to_japan",
+      "indonesian_archipelagic_waters",
+      "philippine_sea",
+      "seto_inland_sea_transit"
+    ],
+    "route_summary": "The vessel transited directly from northern Australia / Indonesian archipelagic waters (Savu/Banda Sea corridor) across the western Pacific to Mizushima, Japan, entering the Seto Inland Sea without calling at any intermediate ports.",
+    "queried_at": "2026-12-27 00:17:32"
+  },
+  "538009965|2026-11-26|-35.09,19.43->2026-12-18|1.27,103.98": {
+    "corridor": "CAPE",
+    "confidence": "high",
+    "waypoints": [],
+    "features": [
+      "cape_of_good_hope_transit",
+      "south_atlantic_to_indian_ocean",
+      "trans_indian_ocean",
+      "singapore_strait_arrival"
+    ],
+    "route_summary": "Bulk carrier FIRST ETERNITY navigated eastwards past the Cape of Good Hope on 2026-11-26 and crossed the southern and equatorial Indian Ocean directly toward the Malacca/Singapore Strait, arriving off Singapore on 2026-12-18 without interme",
+    "queried_at": "2026-12-27 00:17:38"
+  },
+  "352004080|2026-11-27|-35.13,19.48->2026-12-17|-34.51,-58.35": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "South Atlantic Ocean off South Africa",
+        "lat": -35.2612,
+        "lng": 18.1446,
+        "timestamp": "2026-11-27 12:55"
+      }
+    ],
+    "features": [
+      "transoceanic_transit",
+      "south_atlantic_crossing",
+      "cape_to_rio_de_la_plata"
+    ],
+    "route_summary": "Following departure around the Cape of Good Hope area off South Africa on 2026-11-27, the vessel transited directly west-southwest across the South Atlantic Ocean towards the Recalada pilot station and the Río de la Plata estuary, reaching ",
+    "queried_at": "2026-12-27 00:17:43"
+  },
+  "374069000|2026-11-29|35.46,139.7->2026-12-10|21.31,-157.88": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [],
+    "features": [
+      "transpacific_transit",
+      "direct_open_ocean",
+      "nonstop_japan_to_hawaii"
+    ],
+    "route_summary": "Following departure from Yokohama, Japan on 2026-11-29, VICTORIA HIGHWAY completed a direct non-stop transpacific voyage across the North Pacific to Honolulu, Hawaii, arriving on 2026-12-10 with no intermediate port calls or canal transits.",
+    "queried_at": "2026-12-27 00:17:54"
+  },
+  "311000580|2026-12-01|29.78,-93.34->2026-12-18|50.24,-0.4": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Cameron LNG / Calcasieu Pass departure",
+        "lat": 29.7752,
+        "lng": -93.3411,
+        "timestamp": "2026-12-02 20:46"
+      }
+    ],
+    "features": [
+      "transatlantic",
+      "us-gulf-to-northwest-europe",
+      "lng-export",
+      "cameron-lng",
+      "english-channel-transit"
+    ],
+    "route_summary": "SOHSHU MARU loaded at Cameron LNG / Calcasieu Pass, departing on 2026-12-02 at 20:46 UTC. It completed a standard North Atlantic transatlantic crossing heading east-northeast towards Northwest Europe, entering the English Channel by 2026-12",
+    "queried_at": "2026-12-27 00:18:05"
+  },
+  "374814000|2026-12-04|33.44,136.41->2026-12-22|49.33,-123.22": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [],
+    "features": [
+      "transpacific_transit",
+      "japan_to_canada",
+      "great_circle_route",
+      "direct_ocean_crossing"
+    ],
+    "route_summary": "Vessel completed a standard non-stop transpacific voyage across the North Pacific Ocean from off the southeast coast of Honshu, Japan to Roberts Bank / Vancouver, British Columbia, Canada without entering low-coverage chokepoint or transit ",
+    "queried_at": "2026-12-27 00:18:12"
   }
 }
