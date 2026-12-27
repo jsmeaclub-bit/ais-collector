@@ -14310,5 +14310,164 @@
     ],
     "route_summary": "Vessel completed a standard non-stop transpacific voyage across the North Pacific Ocean from off the southeast coast of Honshu, Japan to Roberts Bank / Vancouver, British Columbia, Canada without entering low-coverage chokepoint or transit ",
     "queried_at": "2026-12-27 00:18:12"
+  },
+  "538012636|2026-12-07|33.76,136.41->2026-12-17|1.28,103.75": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Naha, Okinawa (offshore South)",
+        "lat": 25.75,
+        "lng": 127.68,
+        "timestamp": "2026-12-10 07:52"
+      },
+      {
+        "name": "Singapore",
+        "lat": 1.2829,
+        "lng": 103.7515,
+        "timestamp": "2026-12-16 06:10"
+      }
+    ],
+    "features": [
+      "japan_to_singapore",
+      "south_china_sea_transit",
+      "non_stop_direct_voyage"
+    ],
+    "route_summary": "Following departure from Japan (Nishinomiya/Kobe area), GRAND PHOENIX sailed southbound through the Nansei Islands/Philippine Sea past Okinawa on December 10, transiting through the South China Sea directly to Singapore without calling at i",
+    "queried_at": "2026-12-27 06:41:19"
+  },
+  "351737000|2026-12-10|1.28,103.91->2026-12-22|-26.68,153.22": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [],
+    "features": [
+      "singapore_to_brisbane",
+      "indonesian_waters_transit",
+      "torres_strait_approach",
+      "direct_passage"
+    ],
+    "route_summary": "Following departure from Chittagong and transit past the Singapore Strait on 2026-12-10, CELESTIAL BLUE sailed on a standard eastbound voyage to Brisbane (AUBNE), transiting Indonesian waters and the Torres Strait/Coral Sea corridor to arri",
+    "queried_at": "2026-12-27 06:41:38"
+  },
+  "538012280|2026-12-10|27.88,-97.27->2026-12-21|38.29,-31.45": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "North Atlantic Ocean (mid-Atlantic transit towards Azores)",
+        "lat": 34.876,
+        "lng": -38.9633,
+        "timestamp": "2026-12-20 23:05"
+      }
+    ],
+    "features": [
+      "transatlantic_crossing",
+      "corpus_christi_departure",
+      "gulf_of_mexico_to_europe"
+    ],
+    "route_summary": "Departed Corpus Christi / Ingleside area on December 10, transited through the Straits of Florida across the North Atlantic towards Northwest Europe (Dunkirk), passing west of the Azores around December 20–21.",
+    "queried_at": "2026-12-27 06:41:43"
+  },
+  "636021627|2026-12-13|34.08,134.93->2026-12-22|1.29,104.11": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "East China Sea / Ryukyu Islands",
+        "lat": 27.0,
+        "lng": 129.0,
+        "timestamp": "2026-12-15 12:00"
+      }
+    ],
+    "features": [
+      "kii_channel_departure",
+      "east_china_sea_transit",
+      "south_china_sea_corridor",
+      "singapore_arrival"
+    ],
+    "route_summary": "Departed the Kii Channel / Seto Inland Sea region on 2026-12-13, transiting southbound through the East China Sea past the Ryukyu Islands (observed near 27°N, 129°E en route to Singapore), continuing along the standard South China Sea shipp",
+    "queried_at": "2026-12-27 06:42:02"
+  },
+  "431662000|2026-12-12|37.76,11.65->2026-12-22|31.59,28.26": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Sidi Kerir Anchorage, Egypt",
+        "lat": 31.1247,
+        "lng": 29.63,
+        "timestamp": "2026-12-16 18:32"
+      },
+      {
+        "name": "Sidi Kerir Terminal, Egypt",
+        "lat": 31.1247,
+        "lng": 29.6311,
+        "timestamp": "2026-12-22 05:19"
+      }
+    ],
+    "features": [
+      "mediterranean_transit",
+      "sidi_kerir_port_call",
+      "crude_oil_offloading"
+    ],
+    "route_summary": "Following transit through the Mediterranean Sea past the Strait of Sicily, SUZUKASAN arrived at Sidi Kerir Anchorage, Egypt on 2026-12-16, called at the terminal through 2026-12-22, and subsequently departed westward across the Mediterranea",
+    "queried_at": "2026-12-27 06:42:08"
+  },
+  "431705000|2026-12-12|35.49,139.89->2026-12-22|1.31,104.08": {
+    "corridor": "STANDARD",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Tokyo Bay Exit / Uraga Channel",
+        "lat": 34.9818,
+        "lng": 139.6354,
+        "timestamp": "2026-12-13 03:00"
+      },
+      {
+        "name": "South China Sea",
+        "lat": 8.2681,
+        "lng": 109.3285,
+        "timestamp": "2026-12-19 08:07"
+      }
+    ],
+    "features": [
+      "japan_to_singapore",
+      "south_china_sea_transit",
+      "standard_vlcc_route"
+    ],
+    "route_summary": "Departed Anegasaki (Tokyo Bay, Japan) on December 13 following crude discharge, transited the South China Sea south-southwestward, and arrived at Singapore Anchorage on December 21-22, 2026.",
+    "queried_at": "2026-12-27 06:42:21"
+  },
+  "352001435|2026-12-12|1.28,103.97->2026-12-22|22.4,113.88": {
+    "corridor": "CHINA_COAST",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Singapore Anchorage",
+        "lat": 1.2832,
+        "lng": 103.9749,
+        "timestamp": "2026-12-12 22:26"
+      },
+      {
+        "name": "South China Sea, SE of Hong Kong",
+        "lat": 21.9,
+        "lng": 114.5,
+        "timestamp": "2026-12-21 13:27"
+      },
+      {
+        "name": "Chiwan / Mawan Pt, China",
+        "lat": 22.4024,
+        "lng": 113.8844,
+        "timestamp": "2026-12-22 12:08"
+      }
+    ],
+    "features": [
+      "singapore_departure",
+      "south_china_sea_transit",
+      "pearl_river_delta_arrival",
+      "chiwan_destination"
+    ],
+    "route_summary": "AQUARUBY departed Singapore Anchorage on 2026-12-12 around 22:26 UTC, transited standard northbound lanes through the South China Sea, was recorded passing southeast of Hong Kong on 2026-12-21 at 13:27 UTC, and arrived at the Chiwan/Mawan p",
+    "queried_at": "2026-12-27 06:42:29"
   }
 }
