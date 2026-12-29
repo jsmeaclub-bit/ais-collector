@@ -14469,5 +14469,38 @@
     ],
     "route_summary": "AQUARUBY departed Singapore Anchorage on 2026-12-12 around 22:26 UTC, transited standard northbound lanes through the South China Sea, was recorded passing southeast of Hong Kong on 2026-12-21 at 13:27 UTC, and arrived at the Chiwan/Mawan p",
     "queried_at": "2026-12-27 06:42:29"
+  },
+  "477150100|2026-12-20|69.56,14.63->2026-12-29|72.03,25.5": {
+    "corridor": "NSR",
+    "confidence": "high",
+    "waypoints": [
+      {
+        "name": "Barents Sea (off Varanger Peninsula)",
+        "lat": 71.0473,
+        "lng": 30.4675,
+        "timestamp": "2026-12-21 09:00"
+      },
+      {
+        "name": "Barents Sea (off Rybachy Peninsula)",
+        "lat": 70.3779,
+        "lng": 32.1951,
+        "timestamp": "2026-12-21 11:59"
+      },
+      {
+        "name": "Port of Sabetta (Yamal)",
+        "lat": 71.2812,
+        "lng": 72.0737,
+        "timestamp": "2026-12-27 00:05"
+      }
+    ],
+    "features": [
+      "barents_sea_transit",
+      "kara_sea_transit",
+      "sabetta_port_call",
+      "yamal_lng_terminal",
+      "ais_gap_in_arctic"
+    ],
+    "route_summary": "Vessel transited eastward through the Barents Sea past northern Norway and the Kola coast on 2026-12-21, entered the Kara Sea to call at the Sabetta LNG terminal on the Yamal Peninsula, departed Sabetta on 2026-12-27, and returned westbound",
+    "queried_at": "2026-12-29 22:44:08"
   }
 }
